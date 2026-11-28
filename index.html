@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌴 RIO TA NA MÃO 👽 Digital - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
+<title> 🌴 RIO TA NA MÃO 👽 Digital - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#0a0a0a;color:#fff;text-align:center;padding-bottom:90px}
@@ -381,7 +381,7 @@ function pagarCartao(){
 function pay(p){abrirPagamento(p,{'A':'39,99','B':'69,99','C':'179,99','A_DESC':'19,99','B_DESC':'34,99','C_DESC':'89,99'}[p]||'39,99');}
 function liberarComCodigo(){let c=(document.getElementById('codigoLiberacao').value||'').trim().toUpperCase();if(['RIO-TESTE','RIO-VIP','RIO-30DIAS','RIO-2026'].includes(c)||c.startsWith('RIO-')){liberarApp(planoAtual||'PLANO ATIVO - MANUAL');}else{toast('❌ Código inválido!');}}
 function minhaLocalizacao(){if(!navigator.geolocation){document.getElementById('minhaPos').innerText='Seu celular não deixou pegar GPS.';return;}navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lng=p.coords.longitude;document.getElementById('minhaPos').innerHTML='📍 Você tá aqui: '+lat.toFixed(5)+', '+lng.toFixed(5)+'<br><a class="maplink" href="https://www.google.com/maps?q='+lat+','+lng+'" target="_blank">👉 ABRIR MEU LOCAL NO MAPA</a>';},()=>{document.getElementById('minhaPos').innerText='Ativa o GPS e tenta de novo.';});}
-function compartilharApp(){let txt='🌴 RIO MAP - Rio na Mão com Thiago Alien 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/';if(navigator.share){navigator.share({title:'Rio Map',text:txt});}else{navigator.clipboard.writeText(txt).then(()=>toast('📤 Link copiado!'));}}
+function compartilharApp(){let txt='🌴 RIO TA NA MÃO - Digital 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/';if(navigator.share){navigator.share({title:'Rio Map',text:txt});}else{navigator.clipboard.writeText(txt).then(()=>toast('📤 Link copiado!'));}}
 // === PAINEL ADMIN - JS ===
 function registrarClick(nome){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');c[nome]=(c[nome]||0)+1;localStorage.setItem('rio_clicks',JSON.stringify(c));}
 function renderAdmin(){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');let total=Object.values(c).reduce((a,b)=>a+b,0);document.getElementById('adminTotal').innerText=total;document.getElementById('adminHoje').innerText=total;let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'-';document.getElementById('adminTop').innerText=top;document.getElementById('adminLista').innerHTML=Object.keys(c).map(k=>'<p>'+k+': <b>'+c[k]+'</b></p>').join('')||'<p>Nenhum clique ainda</p>';}
