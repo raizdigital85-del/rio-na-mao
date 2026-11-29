@@ -50,6 +50,13 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 .admin-hidden{display:none!important}
 /* === PAINEL ADMIN - FIM === */
 .status-auto{background:#0d2a16;border:2px solid #00ff88;padding:15px;border-radius:12px;max-width:430px;margin:15px auto}
+  /* === EMBAIXADOR XANDAO - INICIO === */
+.emba-badge{background:linear-gradient(135deg,#ffcc00,#ff00cc);color:#000;padding:12px 16px;border-radius:20px;display:inline-block;font-weight:900;margin:10px auto}
+.emba-box{background:#1a1a1a;border:2px solid #ffcc00;padding:20px;border-radius:16px;max-width:430px;margin:15px auto;text-align:center}
+.emba-qr-box{background:#fff;color:#000;padding:24px 14px;border-radius:18px;max-width:430px;margin:15px auto;text-align:center}
+.emba-qr-box img{width:260px;height:260px;max-width:90%}
+.emba-hidden{display:none!important}
+/* === EMBAIXADOR XANDAO - FIM === */
 </style>
 </head>
 <body>
@@ -90,6 +97,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 </div></div>
 <div id="menu" style="display:none;padding:80px 15px 10px">
 <h2>🔓 VOCÊ ESTÁ NO MODO GRÁTIS</h2><p style="color:#00ff88;font-weight:bold" id="menuStatus">Aproveita!</p>
+<div id="embaMenuBox" class="emba-box emba-hidden"><div class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</div><p style="color:#ffcc00;font-weight:900">Seu código: XANDAO10</p><button class="btn-green" onclick="openPage('embaixador')">📱 MEU QR DE EMBAIXADOR</button><p style="color:#ccc;font-size:13px">Mostra em tela cheia pro turista escanear na praia. Sem papel!</p></div>
 <div id="aguardandoPagamento" style="display:none;background:#ffcc00;color:#000;padding:15px;border-radius:12px;max-width:430px;margin:15px auto;font-weight:900">⏳ AGUARDANDO PAGAMENTO...<br><span style="font-weight:normal;font-size:14px">Você pagou? O sistema verifica a cada 10 segundos e libera sozinho! Não fecha o app!</span><br><button onclick="verificarPagamentoAgora()" style="background:#000;color:#ffcc00;border:none;padding:10px 15px;border-radius:10px;font-weight:900;margin-top:10px;cursor:pointer">🔄 VERIFICAR AGORA</button></div>
 <div class="tabs">
 <div class="tab" onclick="openPage('festas')">🎉 Festas</div>
@@ -228,6 +236,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <button class="btn-ghost" onclick="limparFavs()">🗑️ LIMPAR FAVORITOS</button>
 </div>
 <div id="page-perfil" class="page"><div style="padding:80px 15px 10px"><h2>👤 MEU PERFIL</h2></div>
+<div id="embaPerfilBox" class="emba-box emba-hidden"><div class="emba-badge">👽 XANDÃO - EMBAIXADOR</div><p style="color:#fff">Código: <b style="color:#ffcc00">XANDAO10</b></p><p style="color:#ccc;font-size:13px">Mostra seu QR na praia e ganha comissão.</p><button class="btn-green" onclick="openPage('embaixador')">📱 ABRIR MEU QR</button></div>
 <div class="card"><p><b>Nome:</b> <span id="perfilNome">Visitante</span><br><b>E-mail:</b> <span id="perfilEmail">-</span><br><b>WhatsApp:</b> <span id="perfilWhats">-</span><br><b>Idioma:</b> <span id="perfilIdioma">Português</span><br><b>Plano:</b> <span id="perfilPlano">Grátis - 30 min</span><br><b>Favoritos:</b> <span id="perfilFavs">0</span><br><b>Liberação:</b> <span id="perfilLiberacao">Manual / Aguardando pagamento</span></p></div>
 <h3>✏️ EDITAR PERFIL</h3>
 <input id="editNome" placeholder="Seu nome">
@@ -244,7 +253,10 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
   <button id="btnAdmin" class="btn-ghost admin-hidden" onclick="openPage('admin')">👽 PAINEL ADMIN</button>
 </div>
   <!-- === PAGINA ADMIN - INICIO === -->
-<div id="page-admin" class="page">
+<!-- === PAGINA EMBAIXADOR - INICIO === -->
+<div id="page-embaixador" class="page"><div style="padding:80px 15px 10px"><h2>👽 XANDÃO - EMBAIXADOR OFICIAL</h2><p style="color:#ffcc00">Mostra essa tela pro turista escanear!</p></div><div class="emba-qr-box"><h3 style="margin:0">ESCANEIA E LIBERA O RIO NA MÃO</h3><p style="font-size:13px;color:#666">Código do Embaixador: <b>XANDAO10</b></p><img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://del-rio-na-mao.github.io/rio-na-mao/?ref=XANDAO10" alt="QR Xandao"><p style="font-weight:900">📱 APONTA A CÂMERA AQUI</p><p style="font-size:13px;color:#666">Abre o app na hora, já com o código do Xandão.</p></div><div class="emba-box"><p style="color:#fff">Compartilha teu link:</p><p style="color:#ffcc00;word-break:break-all;font-size:13px">https://del-rio-na-mao.github.io/rio-na-mao/?ref=XANDAO10</p><button class="btn-green" onclick="copiarLinkEmba()">📋 COPIAR LINK</button><br><br><button class="btn-ghost" onclick="openPage('menu')">⬅ VOLTAR</button></div></div>
+<!-- === PAGINA EMBAIXADOR - FIM === -->
+  <div id="page-admin" class="page">
   <div style="padding:80px 15px 10px"><h2>👽 PAINEL ADMIN - THIAGO</h2><p>Só você vê isso</p></div>
   <div class="admin-card"><p>HOJE</p><div class="admin-num" id="adminHoje">0</div></div>
   <div class="admin-card"><p>ESSE MÊS - TOTAL</p><div class="admin-num" id="adminTotal">0</div></div>
@@ -382,7 +394,12 @@ function pay(p){abrirPagamento(p,{'A':'39,99','B':'69,99','C':'179,99','A_DESC':
 function liberarComCodigo(){let c=(document.getElementById('codigoLiberacao').value||'').trim().toUpperCase();if(['RIO-TESTE','RIO-VIP','RIO-30DIAS','RIO-2026'].includes(c)||c.startsWith('RIO-')){liberarApp(planoAtual||'PLANO ATIVO - MANUAL');}else{toast('❌ Código inválido!');}}
 function minhaLocalizacao(){if(!navigator.geolocation){document.getElementById('minhaPos').innerText='Seu celular não deixou pegar GPS.';return;}navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lng=p.coords.longitude;document.getElementById('minhaPos').innerHTML='📍 Você tá aqui: '+lat.toFixed(5)+', '+lng.toFixed(5)+'<br><a class="maplink" href="https://www.google.com/maps?q='+lat+','+lng+'" target="_blank">👉 ABRIR MEU LOCAL NO MAPA</a>';},()=>{document.getElementById('minhaPos').innerText='Ativa o GPS e tenta de novo.';});}
 function compartilharApp(){let txt='🌴 RIO TA NA MÃO - Digital 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/';if(navigator.share){navigator.share({title:'Rio Map',text:txt});}else{navigator.clipboard.writeText(txt).then(()=>toast('📤 Link copiado!'));}}
-// === PAINEL ADMIN - JS ===
+// === EMBAIXADOR XANDAO - JS - INICIO ===
+function copiarLinkEmba(){let l='https://del-rio-na-mao.github.io/rio-na-mao/?ref=XANDAO10';navigator.clipboard.writeText(l).then(()=>toast('📋 Link do Xandão copiado!'));}
+function verificarEmbaixador(){let u=new URLSearchParams(window.location.search);let r=u.get('ref');if(r){localStorage.setItem('rio_emba',r);}let emba=localStorage.getItem('rio_emba');if(emba==='XANDAO10'){let m=document.getElementById('embaMenuBox');if(m)m.classList.remove('emba-hidden');let p=document.getElementById('embaPerfilBox');if(p)p.classList.remove('emba-hidden');}}
+setTimeout(verificarEmbaixador,500);
+// === EMBAIXADOR XANDAO - JS - FIM ===
+  // === PAINEL ADMIN - JS ===
 function registrarClick(nome){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');c[nome]=(c[nome]||0)+1;localStorage.setItem('rio_clicks',JSON.stringify(c));}
 function renderAdmin(){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');let total=Object.values(c).reduce((a,b)=>a+b,0);document.getElementById('adminTotal').innerText=total;document.getElementById('adminHoje').innerText=total;let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'-';document.getElementById('adminTop').innerText=top;document.getElementById('adminLista').innerHTML=Object.keys(c).map(k=>'<p>'+k+': <b>'+c[k]+'</b></p>').join('')||'<p>Nenhum clique ainda</p>';}
 function limparClicks(){localStorage.setItem('rio_clicks','{}');renderAdmin();toast('Zerado!');}
