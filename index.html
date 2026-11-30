@@ -473,8 +473,7 @@ function registrarClick(nome){let c=JSON.parse(localStorage.getItem('rio_clicks'
 function renderAdmin(){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');let total=Object.values(c).reduce((a,b)=>a+b,0);document.getElementById('adminTotal').innerText=total;document.getElementById('adminHoje').innerText=total;let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'-';document.getElementById('adminTop').innerText=top;document.getElementById('adminLista').innerHTML=Object.keys(c).map(k=>'<p>'+k+': <b>'+c[k]+'</b></p>').join('')||'<p>Nenhum clique ainda</p>';}
 function limparClicks(){localStorage.setItem('rio_clicks','{}');renderAdmin();toast('Zerado!');}
 // Mostra botão admin só pra você
-if(if(JSON.stringify(localStorage).includes('Thiago') || location.href.includes('thiago')){ ){document.getElementById('btnAdmin')?.classList.remove('admin-hidden');}
-// Libera admin pra você ver mesmo sem pagar
+if((perfil && perfil.nome && perfil.nome.includes('Thiago')) || location.href.includes('thiago')){document.getElementById('btnAdmin')?.classList.remove('hidden');}
 let openPageOriginal = openPage;
 openPage = function(name){ if(name==='admin'){ hideAll(); document.getElementById('page-admin').style.display='block'; document.getElementById('backBtn').style.display='block'; document.getElementById('bottombar').style.display='flex'; historyStack.push(name); renderAdmin(); window.scrollTo(0,0); return; } openPageOriginal(name); }
 if(perfil.nome)atualizarTopo();atualizarFavs();if(liberado){document.getElementById('statusPlano').innerText='PLANO ATIVO - '+planoSalvo;}else if(perfil.email){verificarPagamentoAgora();iniciarVerificacaoAutomatica();}
