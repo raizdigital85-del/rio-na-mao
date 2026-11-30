@@ -305,6 +305,24 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 // ⚠️ TROCA ESSA URL PELA URL DO TEU SERVIDOR NO RENDER!
 // Ex: https://rio-map-servidor.onrender.com
 const URL_SERVIDOR = 'https://rio-map-servidor.onrender.com';
+ // === CODIGO 1 - TRADUCAO MENU - INICIO ===
+const TRAD_MENU = {
+pt: {festas:'🎉 Festas',raves:'🔊 Raves / Techno',comer:'🍽️ Onde Comer',hosp:'🏨 Hospedagem',tattoos:'💉 Tattoos / Parceiros',artesanato:'🎨 Artes / Artesanatos da Orla de Copa',tur:'🗽 Turísticos',praias:'🏖️ Praias',pilar:'✨ Passeio com Guia',quiosques:'🍹 Quiosques',mapa:'🗺️ Mapa',risco:'⚠️ Área de Risco',favoritos:'❤️ Favoritos',perfil:'👤 Perfil'},
+es: {festas:'🎉 Fiestas',raves:'🔊 Raves / Techno',comer:'🍽️ Dónde Comer',hosp:'🏨 Hospedaje',tattoos:'💉 Tatuajes / Socios',artesanato:'🎨 Arte / Artesanías de Copacabana',tur:'🗽 Turísticos',praias:'🏖️ Playas',pilar:'✨ Paseo con Guía',quiosques:'🍹 Quioscos',mapa:'🗺️ Mapa',risco:'⚠️ Zona de Riesgo',favoritos:'❤️ Favoritos',perfil:'👤 Perfil'},
+en: {festas:'🎉 Parties',raves:'🔊 Raves / Techno',comer:'🍽️ Where to Eat',hosp:'🏨 Stay',tattoos:'💉 Tattoos / Partners',artesanato:'🎨 Art / Crafts from Copacabana',tur:'🗽 Sights',praias:'🏖️ Beaches',pilar:'✨ Tour with Guide',quiosques:'🍹 Kiosks',mapa:'🗺️ Map',risco:'⚠️ Risk Area',favoritos:'❤️ Favorites',perfil:'👤 Profile'}
+};
+function traduzirMenu(){
+let lang = (perfil && perfil.idioma) || 'pt'; if(!TRAD_MENU[lang]) lang='pt';
+document.querySelectorAll('.tab, .bottombar button').forEach(function(el){
+let oc = el.getAttribute('onclick')||''; let m = oc.match(/'([^']+)'/); if(!m) return; let key=m[1];
+if(TRAD_MENU[lang][key]){
+if(key==='favoritos'){ el.innerHTML = TRAD_MENU[lang][key] + ' <span id="favCount">'+(favs?favs.length:0)+'</span>'; }
+else { el.innerHTML = TRAD_MENU[lang][key]; }
+}
+});
+}
+setInterval(traduzirMenu, 1000);
+// === CODIGO 1 - FIM ===
 let seconds=30*60,timerInterval,started=false,planoAtual=null,valorAtual='0',intervalVerificacao=null;
 let historyStack=['home'];
 let favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
