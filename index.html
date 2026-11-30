@@ -433,7 +433,7 @@ document.addEventListener('click', function(e){
 });
 // === PATCH GRINGO + PRECO - INICIO ===
 function ehGringo(){
-  var idi = (perfil && perfil.idioma) || document.getElementById('loginIdioma')?.value || '';
+  var idi = document.getElementById('loginIdioma')?.value || (perfil && perfil.idioma) || '';
   if(idi==='en') return true;
   if(idi==='pt' || idi==='es') return false;
   return (navigator.language||'').toLowerCase().indexOf('en')===0;
@@ -462,6 +462,7 @@ function aplicarModoGringo(){
 }
 document.addEventListener('DOMContentLoaded', aplicarModoGringo);
 setTimeout(aplicarModoGringo, 500);
+ setInterval(aplicarModoGringo, 1000);
 // === PATCH GRINGO + PRECO - FIM ===
 </script>
   <audio id="musica" src="agorasi.mp3" loop></audio>
