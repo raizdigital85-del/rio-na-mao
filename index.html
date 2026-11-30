@@ -541,6 +541,14 @@ function traduzir(){
   });
 }
 document.addEventListener('DOMContentLoaded', traduzir);
+ // === MOSTRAR ADMIN - THIAGO ===
+(function(){
+  var nome = (perfil && perfil.nome || '').toLowerCase();
+  if(nome.includes('thiago') || nome.includes('tiago') || location.href.toLowerCase().includes('thiago')){
+    var b = document.getElementById('btnAdmin');
+    if(b) b.classList.remove('admin-hidden');
+  }
+})();
 </script>
 
 
