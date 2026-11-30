@@ -636,5 +636,60 @@ try{
   };
 }catch(e){}
 </script>
+<script>
+// BLOCO FINAL - TRADUCAO COMPLETA - RODA POR ULTIMO
+(function(){
+  const DIC = {
+    "Seu guia digital na palma da mão": "Your digital guide in the palm of your hand",
+    "PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP": "EXCLUSIVE 50% OFF PROMO - ONLY INSIDE THE APP",
+    "O QUE VOCÊ QUER FAZER": "WHAT DO YOU WANT TO DO",
+    "O QUE VOCÊ QUER FAZER?": "WHAT DO YOU WANT TO DO?",
+    "Onde Comer": "Where to Eat",
+    "Onde Ficar": "Where to Stay",
+    "Passeios": "Tours",
+    "Transporte": "Transport",
+    "Segurança": "Safety",
+    "Praias": "Beaches",
+    "Como Usar o App": "How to Use the App",
+    "Passo a Passo": "Step by Step",
+    "O que está dentro do App": "What's Inside the App",
+    "PAGAMENTO SEGURO": "SECURE PAYMENT",
+    "SEU ACESSO": "YOUR ACCESS",
+    "TEMPO GRÁTIS": "FREE TIME",
+    "Seu guia": "Your guide",
+    "Guia": "Guide"
+  };
+
+  function getLang(){
+    return (localStorage.getItem('lang') || localStorage.getItem('idioma') || 'pt').toLowerCase();
+  }
+  function traduzir(){
+    if(getLang() !== 'en' && getLang() !== 'english' && getLang() !== 'en-us') return;
+    document.querySelectorAll('body *').forEach(el=>{
+      if(el.children.length===0 && el.textContent && el.textContent.trim()){
+        let t = el.textContent.trim();
+        for(let pt in DIC){
+          if(t.includes(pt)){
+            el.textContent = el.textContent.replace(pt, DIC[pt]);
+          }
+        }
+      }
+    });
+    // Abinhas por texto também
+    document.querySelectorAll('button, a, div, span').forEach(el=>{
+      let t = (el.textContent||'').trim();
+      if(DIC[t]) el.textContent = DIC[t];
+    });
+  }
+  // Roda agora, daqui a pouco, e sempre que a página mudar
+  traduzir();
+  setTimeout(traduzir, 500);
+  setTimeout(traduzir, 1500);
+  setTimeout(traduzir, 3000);
+  new MutationObserver(()=>traduzir()).observe(document.body, {childList:true, subtree:true});
+  // Quando trocar o idioma, traduz de novo
+  document.addEventListener('click', ()=> setTimeout(traduzir, 300));
+})();
+</script>
 </body>
 </html>
