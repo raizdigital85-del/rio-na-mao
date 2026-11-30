@@ -540,5 +540,36 @@ setInterval(aplicarModoGringo, 1000);
   if(m.paused){ m.play(); b.innerText='⏸️ PARAR MÚSICA'; }
 else{ m.pause(); b.innerText='🎵 TOCAR MÚSICA'; }
 }</script>
+<script>
+// TRADUCAO DAS ABINHAS - COLAR SO AQUI NO FINAL
+const DIC = {
+  "Onde Comer": "Where to Eat",
+  "Hospedagem": "Accommodation",
+  "Tattoos / Parceiros": "Tattoos / Partners",
+  "Artes / Artesanatos da Orla de Copa": "Arts / Crafts",
+  "Turísticos": "Tourist Spots",
+  "Beaches": "Beaches",
+  "Passeio com Guia": "Guided Tour",
+  "Quiosques": "Kiosks",
+  "Mapa": "Map",
+  "Área de Risco": "Risk Area",
+  "Favoritos": "Favorites",
+  "Perfil": "Profile",
+  "VOCÊ ESTÁ NO MODO GRÁTIS": "YOU ARE IN FREE MODE",
+  "TEMPO GRÁTIS": "FREE TIME"
+};
+
+function traduzirAbas() {
+  let lang = localStorage.getItem('idioma') || 'pt';
+  if (lang !== 'en') return;
+  document.querySelectorAll('*').forEach(el => {
+    if (el.children.length === 0 && el.textContent.trim() in DIC) {
+      el.textContent = DIC[el.textContent.trim()];
+    }
+  });
+}
+setInterval(traduzirAbas, 500);
+</script>
+
 </body>
 </html>
