@@ -609,6 +609,32 @@ function traduzirV2() {
 }
 setInterval(traduzirV2, 500);
 </script>
-
+<script>
+// FIX FINAL - lingua + caixinha verde
+try{
+  // se escolher English na tela dos planos, salva pra tela de dentro lembrar
+  document.addEventListener('change', function(e){
+    if(e.target.tagName==='SELECT'){
+      localStorage.setItem('rio_idioma', e.target.value);
+      localStorage.setItem('idioma', e.target.value);
+    }
+  });
+  // completa a caixinha verde que faltou
+  if(window.DIC2){
+    DIC2["LIBERAÇÃO AUTOMÁTICA ATIVA"] = "AUTOMATIC RELEASE ACTIVE";
+    DIC2["Pagou? O app libera sozinho, sem precisar falar com ninguém."] = "Paid? The app unlocks automatically, no need to talk to anyone.";
+    DIC2["Hospedagem"] = "Accommodation";
+    DIC2["Onde Comer"] = "Where to Eat";
+    DIC2["Área de Risco"] = "Risk Area";
+  }
+  // faz a tela de dentro lembrar que tá em inglês
+  var _oldIsEnglish = window.isEnglish;
+  window.isEnglish = function(){
+    if(localStorage.getItem('rio_idioma')==='en' || localStorage.getItem('idioma')==='en') return true;
+    if(_oldIsEnglish) return _oldIsEnglish();
+    return false;
+  };
+}catch(e){}
+</script>
 </body>
 </html>
