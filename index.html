@@ -489,65 +489,7 @@ document.addEventListener('click', function(e){
   var nome = h ? h.innerText.trim() : 'Parceiro';
   if(typeof registrarClick === 'function') registrarClick(nome);
 });
-// === PATCH GRINGO + PRECO - INICIO ===
-function ehGringo(){ return true; }
-function aplicarModoGringo(){
-  if(!ehGringo()) return;
-  document.body.classList.add('modo-gringo');
-  var t = [
-    ['QUERO MEU ACESSO GRÁTIS - 30 MIN','GET MY FREE ACCESS - 30 MIN'],
-    ['QUERO CONTINUAR - VER PLANOS','CONTINUE - SEE PLANS'],
-    ['COMPARTILHAR APP','SHARE APP'],
-    ['DESCONTO APP: 5%','PRICE ON WHATSAPP'],
-    ['DESCONTO APP: 10%','PRICE ON WHATSAPP - TALK TO HOST'],
-    ['DESCONTO APP: 15%','PRICE: $95 - Boat Tour'],
-    ["Seu guia digital na palma da mão","Your digital guide in the palm of your hand"],
-["Hospedagens","Stays"],
-["Festas","Parties"],
-["Gastronomia","Food"],
-["Praias","Beaches"],
-["Turismo","Tourism"],
-["DESCONTOS","DISCOUNTS"],
-["30 MINUTOS GRÁTIS PARA TESTAR","30 FREE MINUTES TO TRY"],
-["COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO","FOR THE PRICE OF A CAIPIRINHA, GET OUR PLAN"],
-["É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.","That's right. For the price of a caipirinha on the beach, you get the best of Rio in the palm of your hand."],
-["CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS","CLICK HERE AND GET YOUR FREE ACCESS"],
-   ['ENTRAR E SALVAR MEU PERFIL','ENTER AND SAVE MY PROFILE'],
-['IMPORTANTE','IMPORTANT'],
-['Use o MESMO e-mail no pagamento','Use the SAME email at checkout'],
-['LIBERAÇÃO AUTOMÁTICA ATIVA','AUTOMATIC UNLOCK ACTIVE'],
-['Pagou? O app libera sozinho em até 10 segundos','Paid? The app unlocks automatically in up to 10 seconds'],
-['Não precisa colar código','No need to paste any code'],
-['ESCOLHA SEU PLANO - TRAVADO','CHOOSE YOUR PLAN - LOCKED'],
-['PLANO A - 1 DIA','PLAN A - 1 DAY'],
-['Vale por 24h','Valid for 24h'],
-['PLANO B - 7 DIAS','PLAN B - 7 DAYS'],
-['MAIS ESCOLHIDO','MOST POPULAR'],
-['PLANO C - 30 DIAS','PLAN C - 30 DAYS'],
-['QUERO PAGAR - PIX / CARTÃO','I WANT TO PAY - PIX / CARD'],
-['COM CUPOM RIO50','WITH COUPON RIO50'],
-['Orla de Copacabana Posto 4','Copacabana Beach - Post 4'],
-['Tabacaria','Smoke Shop'],
-['Acessórios','Accessories'],
-['Lado do quiosque Nativo','Next to Nativo kiosk'],
-['VER NO MAPA','VIEW ON MAP'],
-["PARAR MÚSICA","STOP MUSIC"], ];
-  document.querySelectorAll('button, a, h2, h3, div, span, p').forEach(function(el){
-    if(el.children.length>0) return;
-    var txt = el.innerText ? el.innerText.trim() : '';
-    if(!txt) return;
-    for(var i=0;i<t.length;i++){
-      if(txt.indexOf(t[i][0])>-1){ el.innerText = t[i][1]; break; }
-    }
-  });
-  document.querySelectorAll('.plan').forEach(function(el){
-    if(el.innerText.indexOf('COM DESCONTO')>-1) el.style.display='none';
-  });
-}
-document.addEventListener('DOMContentLoaded', aplicarModoGringo);
-setTimeout(aplicarModoGringo, 500);
-setInterval(aplicarModoGringo, 1000);
-// === PATCH GRINGO + PRECO - FIM ===
+
 </script>
   <audio id="musica" src="agorasi.mp3" loop></audio>
 
@@ -560,136 +502,31 @@ setInterval(aplicarModoGringo, 1000);
 else{ m.pause(); b.innerText='🎵 TOCAR MÚSICA'; }
 }</script>
 <script>
-<script>
-// TRADUCAO V2 - CORRIGE EMOJI + TEMPO
-const DIC2 = {
-  "VOCÊ ESTÁ NO MODO GRÁTIS": "YOU ARE IN FREE MODE",
-  "TEMPO GRÁTIS": "FREE TIME",
-  "MODO GRÁTIS": "FREE MODE",
-  "Artes / Artesanatos da Orla de Copa": "Arts / Crafts of Copa Beachfront",
-  "Tattoos / Parceiros": "Tattoos / Partners",
-  "Passeio com Guia": "Guided Tour",
-  "Onde Comer": "Where to Eat",
-  "Hospedagem": "Accommodation",
-  "Área de Risco": "Risk Area",
-  "Quiosques": "Kiosks",
-  "Turísticos": "Tourist Spots",
-  "Favoritos": "Favorites",
-  "Aproveita!": "Enjoy!",
-  "Perfil": "Profile",
-  "Mapa": "Map"
+// TRADUCAO FINAL - LIMPA
+const DIC = {
+"Buscar parceiros":"Search partners",
+"Parceiros":"Partners",
+"Plano Ativo":"Active Plan",
+"Parar Música":"Stop Music",
+"Tocar Música":"Play Music"
 };
-
-function isEnglish() {
-  try {
-    let p = JSON.parse(localStorage.getItem('rio_perfil') || '{}');
-    if (p.idioma === 'en' || p.lang === 'en' || p.language === 'en') return true;
-  } catch(e){}
-  for (let k of ['idioma','lang','language','rio_idioma','rio_lang']) {
-    if (localStorage.getItem(k) === 'en') return true;
-  }
-  let sel = document.querySelector('select');
-  if (sel && sel.value === 'en') return true;
-  // Se o botão já está em inglês, é porque o usuário escolheu inglês
-  if (document.body.innerText.includes('CONTINUE - SEE PLANS')) return true;
-  return false;
+function getLang(){
+  return (localStorage.getItem('lang') || 'pt').toLowerCase();
 }
-
-function traduzirV2() {
-  if (!isEnglish()) return;
-  let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let node;
-  while (node = walker.nextNode()) {
-    let t = node.nodeValue;
-    for (let pt in DIC2) {
-      if (t.includes(pt)) t = t.replace(pt, DIC2[pt]);
-    }
-    if (t !== node.nodeValue) node.nodeValue = t;
-  }
-}
-setInterval(traduzirV2, 500);
-</script>
-<script>
-// FIX FINAL - lingua + caixinha verde
-try{
-  // se escolher English na tela dos planos, salva pra tela de dentro lembrar
-  document.addEventListener('change', function(e){
-    if(e.target.tagName==='SELECT'){
-      localStorage.setItem('rio_idioma', e.target.value);
-      localStorage.setItem('idioma', e.target.value);
+function traduzir(){
+  if(getLang() === 'pt') return;
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.children.length===0 && el.textContent.trim()){
+      let t = el.textContent.trim();
+      if(DIC[t]) el.textContent = DIC[t];
     }
   });
-  // completa a caixinha verde que faltou
-  if(window.DIC2){
-    DIC2["LIBERAÇÃO AUTOMÁTICA ATIVA"] = "AUTOMATIC RELEASE ACTIVE";
-    DIC2["Pagou? O app libera sozinho, sem precisar falar com ninguém."] = "Paid? The app unlocks automatically, no need to talk to anyone.";
-    DIC2["Hospedagem"] = "Accommodation";
-    DIC2["Onde Comer"] = "Where to Eat";
-    DIC2["Área de Risco"] = "Risk Area";
-  }
-  // faz a tela de dentro lembrar que tá em inglês
-  var _oldIsEnglish = window.isEnglish;
-  window.isEnglish = function(){
-    if(localStorage.getItem('rio_idioma')==='en' || localStorage.getItem('idioma')==='en') return true;
-    if(_oldIsEnglish) return _oldIsEnglish();
-    return false;
-  };
-}catch(e){}
+}
+document.addEventListener('DOMContentLoaded', traduzir);
 </script>
-<script>
-// BLOCO FINAL - TRADUCAO COMPLETA - RODA POR ULTIMO
-(function(){
-  const DIC = {
-    "Seu guia digital na palma da mão": "Your digital guide in the palm of your hand",
-    "PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP": "EXCLUSIVE 50% OFF PROMO - ONLY INSIDE THE APP",
-    "O QUE VOCÊ QUER FAZER": "WHAT DO YOU WANT TO DO",
-    "O QUE VOCÊ QUER FAZER?": "WHAT DO YOU WANT TO DO?",
-    "Onde Comer": "Where to Eat",
-    "Onde Ficar": "Where to Stay",
-    "Passeios": "Tours",
-    "Transporte": "Transport",
-    "Segurança": "Safety",
-    "Praias": "Beaches",
-    "Como Usar o App": "How to Use the App",
-    "Passo a Passo": "Step by Step",
-    "O que está dentro do App": "What's Inside the App",
-    "PAGAMENTO SEGURO": "SECURE PAYMENT",
-    "SEU ACESSO": "YOUR ACCESS",
-    "TEMPO GRÁTIS": "FREE TIME",
-    "Seu guia": "Your guide",
-    "Guia": "Guide"
-  };
 
-  function getLang(){
-    return (localStorage.getItem('lang') || localStorage.getItem('idioma') || 'pt').toLowerCase();
-  }
-  function traduzir(){
-    if(getLang() !== 'en' && getLang() !== 'english' && getLang() !== 'en-us') return;
-    document.querySelectorAll('body *').forEach(el=>{
-      if(el.children.length===0 && el.textContent && el.textContent.trim()){
-        let t = el.textContent.trim();
-        for(let pt in DIC){
-          if(t.includes(pt)){
-            el.textContent = el.textContent.replace(pt, DIC[pt]);
-          }
-        }
-      }
-    });
-    // Abinhas por texto também
-    document.querySelectorAll('button, a, div, span').forEach(el=>{
-      let t = (el.textContent||'').trim();
-      if(DIC[t]) el.textContent = DIC[t];
-    });
-  }
-  // Roda agora, daqui a pouco, e sempre que a página mudar
-  traduzir();
-  setTimeout(traduzir, 500);
-  setTimeout(traduzir, 1500);
-  setTimeout(traduzir, 3000);
-  new MutationObserver(()=>traduzir()).observe(document.body, {childList:true, subtree:true});
-  // Quando trocar o idioma, traduz de novo
-  document.addEventListener('click', ()=> setTimeout(traduzir, 300));
-})();
-</script>
+
+
+
 </body>
 </html>
