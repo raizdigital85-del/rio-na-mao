@@ -433,28 +433,34 @@ document.addEventListener('click', function(e){
 });
 // === PATCH GRINGO + PRECO - INICIO ===
 function ehGringo(){
-  var idi = document.getElementById('loginIdioma')?.value || (perfil && perfil.idioma) || '';
-  if(idi==='en') return true;
-  if(idi==='pt' || idi==='es') return false;
+  try{
+    var v = document.getElementById('loginIdioma')?.value;
+    if(v==='en') return true;
+    if(v==='pt' || v==='es') return false;
+    var p = JSON.parse(localStorage.getItem('perfil')||'{}');
+    if(p.idioma==='en') return true;
+    if(p.idioma) return false;
+  }catch(e){}
   return (navigator.language||'').toLowerCase().indexOf('en')===0;
 }
 function aplicarModoGringo(){
   if(!ehGringo()) return;
   document.body.classList.add('modo-gringo');
-  var t = {
-    'QUERO MEU ACESSO GRÁTIS - 30 MIN':'GET MY FREE ACCESS - 30 MIN',
-    'QUERO CONTINUAR - VER PLANOS':'CONTINUE - SEE PLANS',
-    'COMPARTILHAR APP':'SHARE APP'
-  };
-  document.querySelectorAll('button, a, h2, h3').forEach(function(el){
-    var txt = el.innerText.trim();
-    if(t[txt]) el.innerText = t[txt];
-  });
-  document.querySelectorAll('.preco').forEach(function(el){
-    var x = el.innerText;
-    if(x.indexOf('DESCONTO APP: 5%')>-1) el.innerText = 'PRICE ON WHATSAPP';
-    if(x.indexOf('DESCONTO APP: 10%')>-1) el.innerText = 'PRICE ON WHATSAPP - TALK TO HOST';
-    if(x.indexOf('DESCONTO APP: 15%')>-1) el.innerText = 'PRICE: $95 - Boat Tour';
+  var t = [
+    ['QUERO MEU ACESSO GRÁTIS - 30 MIN','GET MY FREE ACCESS - 30 MIN'],
+    ['QUERO CONTINUAR - VER PLANOS','CONTINUE - SEE PLANS'],
+    ['COMPARTILHAR APP','SHARE APP'],
+    ['DESCONTO APP: 5%','PRICE ON WHATSAPP'],
+    ['DESCONTO APP: 10%','PRICE ON WHATSAPP - TALK TO HOST'],
+    ['DESCONTO APP: 15%','PRICE: $95 - Boat Tour']
+  ];
+  document.querySelectorAll('button, a, h2, h3, div, span, p').forEach(function(el){
+    if(el.children.length>0) return;
+    var txt = el.innerText ? el.innerText.trim() : '';
+    if(!txt) return;
+    for(var i=0;i<t.length;i++){
+      if(txt.indexOf(t[i][0])>-1){ el.innerText = t[i][1]; break; }
+    }
   });
   document.querySelectorAll('.plan').forEach(function(el){
     if(el.innerText.indexOf('COM DESCONTO')>-1) el.style.display='none';
@@ -462,7 +468,7 @@ function aplicarModoGringo(){
 }
 document.addEventListener('DOMContentLoaded', aplicarModoGringo);
 setTimeout(aplicarModoGringo, 500);
- setInterval(aplicarModoGringo, 1000);
+setInterval(aplicarModoGringo, 1000);
 // === PATCH GRINGO + PRECO - FIM ===
 </script>
   <audio id="musica" src="agorasi.mp3" loop></audio>
@@ -476,4 +482,4 @@ setTimeout(aplicarModoGringo, 500);
 else{ m.pause(); b.innerText='🎵 TOCAR MÚSICA'; }
 }</script>
 </body>
-</html>  
+</html>
