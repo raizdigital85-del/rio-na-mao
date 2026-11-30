@@ -541,34 +541,54 @@ setInterval(aplicarModoGringo, 1000);
 else{ m.pause(); b.innerText='🎵 TOCAR MÚSICA'; }
 }</script>
 <script>
-// TRADUCAO DAS ABINHAS - COLAR SO AQUI NO FINAL
-const DIC = {
+<script>
+// TRADUCAO V2 - CORRIGE EMOJI + TEMPO
+const DIC2 = {
+  "VOCÊ ESTÁ NO MODO GRÁTIS": "YOU ARE IN FREE MODE",
+  "TEMPO GRÁTIS": "FREE TIME",
+  "MODO GRÁTIS": "FREE MODE",
+  "Artes / Artesanatos da Orla de Copa": "Arts / Crafts of Copa Beachfront",
+  "Tattoos / Parceiros": "Tattoos / Partners",
+  "Passeio com Guia": "Guided Tour",
   "Onde Comer": "Where to Eat",
   "Hospedagem": "Accommodation",
-  "Tattoos / Parceiros": "Tattoos / Partners",
-  "Artes / Artesanatos da Orla de Copa": "Arts / Crafts",
-  "Turísticos": "Tourist Spots",
-  "Beaches": "Beaches",
-  "Passeio com Guia": "Guided Tour",
-  "Quiosques": "Kiosks",
-  "Mapa": "Map",
   "Área de Risco": "Risk Area",
+  "Quiosques": "Kiosks",
+  "Turísticos": "Tourist Spots",
   "Favoritos": "Favorites",
+  "Aproveita!": "Enjoy!",
   "Perfil": "Profile",
-  "VOCÊ ESTÁ NO MODO GRÁTIS": "YOU ARE IN FREE MODE",
-  "TEMPO GRÁTIS": "FREE TIME"
+  "Mapa": "Map"
 };
 
-function traduzirAbas() {
-  let lang = localStorage.getItem('idioma') || 'pt';
-  if (lang !== 'en') return;
-  document.querySelectorAll('*').forEach(el => {
-    if (el.children.length === 0 && el.textContent.trim() in DIC) {
-      el.textContent = DIC[el.textContent.trim()];
-    }
-  });
+function isEnglish() {
+  try {
+    let p = JSON.parse(localStorage.getItem('rio_perfil') || '{}');
+    if (p.idioma === 'en' || p.lang === 'en' || p.language === 'en') return true;
+  } catch(e){}
+  for (let k of ['idioma','lang','language','rio_idioma','rio_lang']) {
+    if (localStorage.getItem(k) === 'en') return true;
+  }
+  let sel = document.querySelector('select');
+  if (sel && sel.value === 'en') return true;
+  // Se o botão já está em inglês, é porque o usuário escolheu inglês
+  if (document.body.innerText.includes('CONTINUE - SEE PLANS')) return true;
+  return false;
 }
-setInterval(traduzirAbas, 500);
+
+function traduzirV2() {
+  if (!isEnglish()) return;
+  let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while (node = walker.nextNode()) {
+    let t = node.nodeValue;
+    for (let pt in DIC2) {
+      if (t.includes(pt)) t = t.replace(pt, DIC2[pt]);
+    }
+    if (t !== node.nodeValue) node.nodeValue = t;
+  }
+}
+setInterval(traduzirV2, 500);
 </script>
 
 </body>
