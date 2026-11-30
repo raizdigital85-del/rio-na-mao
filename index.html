@@ -314,7 +314,7 @@ en: {festas:'🎉 Parties',raves:'🔊 Raves / Techno',comer:'🍽️ Where to E
 function traduzirMenu(){
 let lang = (perfil && perfil.idioma) || 'pt'; if(!TRAD_MENU[lang]) lang='pt';
 document.querySelectorAll('.tab, .bottombar button').forEach(function(el){
-let oc = el.getAttribute('onclick')||''; let m = oc.match(/'([^']+)'/); if(!m) return; let key=m[1];
+ let oc = el.getAttribute('onclick')||''; let m = oc.match(/'([^']+)'/); if(!m) return; let key=m[1];
 if(TRAD_MENU[lang][key]){
 if(key==='favoritos'){ el.innerHTML = TRAD_MENU[lang][key] + ' <span id="favCount">'+(favs?favs.length:0)+'</span>'; }
 else { el.innerHTML = TRAD_MENU[lang][key]; }
@@ -323,6 +323,46 @@ else { el.innerHTML = TRAD_MENU[lang][key]; }
 }
 setInterval(traduzirMenu, 1000);
 // === CODIGO 1 - FIM ===
+ // === CODIGO 2 - TRADUCAO TITULOS E BOTOES - INICIO ===
+const TRAD_TXT = {
+pt: {'Festas':'Festas','Raves / Techno':'Raves / Techno','Onde Comer':'Onde Comer','Hospedagem':'Hospedagem','Tattoos / Parceiros':'Tattoos / Parceiros','Artes / Artesanatos da Orla de Copa':'Artes / Artesanatos da Orla de Copa','Turísticos':'Turísticos','Praias':'Praias','Passeio com Guia':'Passeio com Guia','Quiosques':'Quiosques','Mapa':'Mapa','Área de Risco':'Área de Risco','Favoritos':'Favoritos','Perfil':'Perfil','Salvar Perfil':'Salvar Perfil','Voltar':'Voltar','Buscar...':'Buscar...','Nome':'Nome','Idioma':'Idioma','O que você procura?':'O que você procura?'},
+es: {'Festas':'Fiestas','Raves / Techno':'Raves / Techno','Onde Comer':'Dónde Comer','Hospedagem':'Hospedaje','Tattoos / Parceiros':'Tatuajes / Socios','Artes / Artesanatos da Orla de Copa':'Arte / Artesanías de Copacabana','Turísticos':'Turísticos','Praias':'Playas','Passeio com Guia':'Paseo con Guía','Quiosques':'Quioscos','Mapa':'Mapa','Área de Risco':'Zona de Riesgo','Favoritos':'Favoritos','Perfil':'Perfil','Salvar Perfil':'Guardar Perfil','Voltar':'Volver','Buscar...':'Buscar...','Nome':'Nombre','Idioma':'Idioma','O que você procura?':'¿Qué buscas?'},
+en: {'Festas':'Parties','Raves / Techno':'Raves / Techno','Onde Comer':'Where to Eat','Hospedagem':'Stay','Tattoos / Parceiros':'Tattoos / Partners','Artes / Artesanatos da Orla de Copa':'Art / Crafts from Copacabana','Turísticos':'Sights','Praias':'Beaches','Passeio com Guia':'Tour with Guide','Quiosques':'Kiosks','Mapa':'Map','Área de Risco':'Risk Area','Favoritos':'Favorites','Perfil':'Profile','Salvar Perfil':'Save Profile','Voltar':'Back','Buscar...':'Search...','Nome':'Name','Idioma':'Language','O que você procura?':'What are you looking for?'}
+};
+function traduzirTextos(){
+let lang=(perfil&&perfil.idioma)||'pt'; if(!TRAD_TXT[lang]) lang='pt';
+document.querySelectorAll('h2,h3,label,button').forEach(function(el){
+if(el.closest('.tab')||el.closest('.bottombar')) return;
+let t=(el.innerText||'').trim(); if(TRAD_TXT[lang][t]) el.innerText=TRAD_TXT[lang][t];
+});
+document.querySelectorAll('input[placeholder]').forEach(function(el){
+let p=el.getAttribute('placeholder'); if(TRAD_TXT[lang][p]) el.setAttribute('placeholder',TRAD_TXT[lang][p]);
+});
+}
+setInterval(traduzirTextos,1000);
+// === CODIGO 2 - FIM ===
+ // === CODIGO 3 - TRADUCAO CARDS - INICIO ===
+const TRAD_CARDS = {
+es: {
+'Baile Funk':'Baile Funk','Rave':'Rave','Samba':'Samba','Pagode':'Pagode','Forró':'Forró','Rock':'Rock','Eletrônica':'Electrónica','Praia':'Playa','Quiosque':'Quiosco','Restaurante':'Restaurante','Hotel':'Hotel','Hostel':'Hostel','Pousada':'Posada','Tattoo':'Tatuaje','Artesanato':'Artesanía','Museu':'Museo','Trilha':'Sendero','Passeio':'Paseo','Feira':'Feria','Show':'Show','Festa':'Fiesta','Gratuito':'Gratis','Pago':'De pago','Aberto':'Abierto','Fechado':'Cerrado'
+},
+en: {
+'Baile Funk':'Funk Party','Rave':'Rave','Samba':'Samba','Pagode':'Pagode','Forró':'Forró','Rock':'Rock','Eletrônica':'Electronic','Praia':'Beach','Quiosque':'Kiosk','Restaurante':'Restaurant','Hotel':'Hotel','Hostel':'Hostel','Pousada':'Guesthouse','Tattoo':'Tattoo','Artesanato':'Crafts','Museu':'Museum','Trilha':'Trail','Passeio':'Tour','Feira':'Fair','Show':'Show','Festa':'Party','Gratuito':'Free','Pago':'Paid','Aberto':'Open','Fechado':'Closed'
+}
+};
+function traduzirCards(){
+let lang=(perfil&&perfil.idioma)||'pt'; if(lang==='pt') return;
+let dict=TRAD_CARDS[lang]; if(!dict) return;
+document.querySelectorAll('.card, .item, .place, [class*="card"]').forEach(function(card){
+card.querySelectorAll('p,span,small,div').forEach(function(el){
+if(el.children.length>0) return;
+let t=(el.innerText||'').trim();
+if(dict[t]) el.innerText=dict[t];
+});
+});
+}
+setInterval(traduzirCards,1500);
+// === CODIGO 3 - FIM ===
 let seconds=30*60,timerInterval,started=false,planoAtual=null,valorAtual='0',intervalVerificacao=null;
 let historyStack=['home'];
 let favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
