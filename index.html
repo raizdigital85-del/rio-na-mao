@@ -432,17 +432,7 @@ document.addEventListener('click', function(e){
   if(typeof registrarClick === 'function') registrarClick(nome);
 });
 // === PATCH GRINGO + PRECO - INICIO ===
-function ehGringo(){
-  try{
-    var v = document.getElementById('loginIdioma')?.value;
-    if(v==='en') return true;
-    if(v==='pt' || v==='es') return false;
-    var p = JSON.parse(localStorage.getItem('perfil')||'{}');
-    if(p.idioma==='en') return true;
-    if(p.idioma) return false;
-  }catch(e){}
-  return (navigator.language||'').toLowerCase().indexOf('en')===0;
-}
+function ehGringo(){ return true; }
 function aplicarModoGringo(){
   if(!ehGringo()) return;
   document.body.classList.add('modo-gringo');
