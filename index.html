@@ -496,12 +496,16 @@ function copiarLinkEmba(){let l='https://raizdigital85-del.github.io/rio-na-mao/
 function verificarEmbaixador(){let u=new URLSearchParams(window.location.search);let r=u.get('ref');if(r){localStorage.setItem('rio_emba',r);}let emba=localStorage.getItem('rio_emba');if(emba==='RIO-TESTE'){let m=document.getElementById('embaMenuBox');if(m)m.classList.remove('emba-hidden');let p=document.getElementById('embaPerfilBox');if(p)p.classList.remove('emba-hidden');}}
 setTimeout(verificarEmbaixador,500);
 // === EMBAIXADOR XANDAO - JS - FIM ===
-  // === PAINEL ADMIN - JS ===
-function registrarClick(nome){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');c[nome]=(c[nome]||0)+1;localStorage.setItem('rio_clicks',JSON.stringify(c));}
-function renderAdmin(){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');let total=Object.values(c).reduce((a,b)=>a+b,0);document.getElementById('adminTotal').innerText=total;document.getElementById('adminHoje').innerText=total;let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'-';document.getElementById('adminTop').innerText=top;document.getElementById('adminLista').innerHTML=Object.keys(c).map(k=>'<p>'+k+': <b>'+c[k]+'</b></p>').join('')||'<p>Nenhum clique ainda</p>';}
-function limparClicks(){localStorage.setItem('rio_clicks','{}');renderAdmin();toast('Zerado!');}
+// === MOSTRAR ADMIN - THIAGO ===
+(function(){
+  var email = (perfil && perfil.email || '').toLowerCase();
+  if(email === 'tdreadd@hotmail.com'){
+    var b = document.getElementById('btnAdmin');
+    if(b) b.classList.remove('admin-hidden');
+  }
+})();
 // Mostra botão admin só pra você
-if((perfil && perfil.nome && perfil.nome.includes('Thiago')) || location.href.includes('thiago')){document.getElementById('btnAdmin')?.classList.remove('hidden');}
+if((perfil && perfil.email && perfil.email.toLowerCase() === 'tdreadd@hotmail.com')){document.getElementById('btnAdmin')?.classList.remove('admin-hidden');}
 let openPageOriginal = openPage;
 openPage = function(name){ if(name==='admin'){ hideAll(); document.getElementById('page-admin').style.display='block'; document.getElementById('backBtn').style.display='block'; document.getElementById('bottombar').style.display='flex'; historyStack.push(name); renderAdmin(); window.scrollTo(0,0); return; } openPageOriginal(name); }
 if(perfil.nome)atualizarTopo();atualizarFavs();if(liberado){document.getElementById('statusPlano').innerText='PLANO ATIVO - '+planoSalvo;}else if(perfil.email){verificarPagamentoAgora();iniciarVerificacaoAutomatica();}
