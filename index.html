@@ -365,7 +365,27 @@ if(dict[t]) el.innerText=dict[t];
 }
 setInterval(traduzirCards,1500);
 // === CODIGO 3 - FIM ===
-let seconds=30*60,timerInterval,started=false,planoAtual=null,valorAtual='0',intervalVerificacao=null;
+// === TRAVA 30 MIN POR E-MAIL - SUPABASE ===
+const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
+const SUP_HEADERS = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+async function checarTrial30Min(email){
+  email = email.toLowerCase().trim();
+  let r = await fetch(SUPABASE_URL + '/rest/v1/trials?email=eq.' + encodeURIComponent(email) + '&select=*&limit=1', { headers: SUP_HEADERS });
+  let dados = await r.json();
+  let agora = new Date();
+  if(dados && dados.length > 0){
+    let fim = new Date(dados[0].trial_end);
+    let falta = Math.floor((fim - agora) / 1000);
+    if(falta <= 0) return 0;
+    return falta;
+  } else {
+    let fim = new Date(agora.getTime() + 30*60*1000);
+    await fetch(SUPABASE_URL + '/rest/v1/trials', { method: 'POST', headers: SUP_HEADERS, body: JSON.stringify({ user_id: crypto.randomUUID(), email: email, trial_start: agora.toISOString(), trial_end: fim.toISOString(), status: 'active' }) });
+    return 30*60;
+  }
+}
+ let seconds=30*60,timerInterval,started=false,planoAtual=null,valorAtual='0',intervalVerificacao=null;
 let historyStack=['home'];
 let favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
 let perfil=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
@@ -376,10 +396,15 @@ function hideAll(){document.querySelectorAll('.page').forEach(p=>p.style.display
 function openPage(name){if(name!=='perfil' && name!=='pagamento' && !liberado && started && seconds<=0){showLock();return;} hideAll();let el=document.getElementById('page-'+name);if(el)el.style.display='block';else if(name==='menu'){document.getElementById('menu').style.display='block';} document.getElementById('backBtn').style.display='block';document.getElementById('bottombar').style.display='flex';historyStack.push(name);if(name==='favoritos')renderFavs();if(name==='perfil')renderPerfil();window.scrollTo(0,0);}
 function openPageFromLock(){document.getElementById('lock').style.display='none';openPage('perfil');}
 function goBack(){historyStack.pop();let prev=historyStack[historyStack.length-1]||'home';hideAll();if(prev==='home'){document.getElementById('page-home').style.display='block'; var m2=document.querySelector('.main'); if(m2) m2.style.display='block';;document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';}else if(prev==='menu'){document.getElementById('menu').style.display='block';}else{let el=document.getElementById('page-'+prev);if(el)el.style.display='block';}window.scrollTo(0,0);}
-function startFree(){
+async function startFree(){
 let _n = (perfil.nome || document.getElementById('loginNome')?.value || '').trim();
 let _w = (perfil.whats || document.getElementById('loginWhats')?.value || '').trim();
-if(!_n || !_w){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, primeiro preenche seu Nome + WhatsApp ali em cima!'); return; }
+let _e = (perfil.email || document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
+if(!_n || !_w || !_e){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, preenche Nome + WhatsApp + E-mail!'); return; }
+perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
+let tempoRestante = await checarTrial30Min(_e);
+if(tempoRestante <= 0){ alert('⏰ Seus 30 minutos já acabaram! Escolhe um plano pra continuar.'); showLock(); return; }
+seconds = tempoRestante;
 if(liberado){ openPage('menu'); return; }
 if(started){ openPage('menu'); return; }
 started=true;
@@ -393,7 +418,8 @@ historyStack.push('menu');
 iniciarVerificacaoAutomatica();
 timerInterval=setInterval(()=>{seconds--;let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('time').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);if(seconds<=0){clearInterval(timerInterval);showLock();}},1000);
 }
-function showLock(){if(liberado)return;hideAll();document.getElementById('timer').style.display='none';document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';document.getElementById('lock').style.display='block';window.scrollTo(0,0);}
+
+ function showLock(){if(liberado)return;hideAll();document.getElementById('timer').style.display='none';document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';document.getElementById('lock').style.display='block';window.scrollTo(0,0);}
 // ===== LIBERAÇÃO AUTOMÁTICA - O CORAÇÃO DO SISTEMA =====
 async function verificarPagamentoAgora(){
   let email = perfil.email || document.getElementById('loginEmail')?.value || '';
