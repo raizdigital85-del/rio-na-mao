@@ -458,6 +458,8 @@ localStorage.setItem('rio_trial_aparelho_fim', fim);
 let tempoRestante = await checarTrial30Min(_e);
 if(tempoRestante<=0){ alert('⏰ Seus 30 minutos já acabaram! Escolhe um plano pra continuar.'); showLock(); return; }
 started=true; seconds=tempoRestante;
+  if(timerInterval) clearInterval(timerInterval);
+timerInterval=setInterval(()=>{seconds--;let m=Math.floor(seconds/60);let s=seconds%60;document.getElementById('time').innerText=m+':'+String(s).padStart(2,'0');if(seconds<=0){clearInterval(timerInterval);showLock();}},1000);
 document.getElementById('lock').style.display='none';
 document.getElementById('timer').style.display='block';
 openPage('menu');
