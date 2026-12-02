@@ -1,16 +1,14 @@
-p <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> 🌴 RIO TA NA MÃO 👽 Digital - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
- <style>
-/* === PATCH GRINGO - INICIO === */
-body.modo-gringo .esconde-gringo{display:none!important}
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+<title>RIO MAP 👽 SPACE 4:20 - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#0a0a0a;color:#fff;text-align:center;padding-bottom:90px}
 .header{background:linear-gradient(135deg,#00ff88,#00ccff,#ff00cc);padding:28px 15px;color:#000}
-.header h1{font-size:44px;line-height:1.1}.header p{font-weight:bold;margin-top:8px}
+.header h1{font-size:36px;line-height:1.1}.header p{font-weight:bold;margin-top:8px}
 .badge{background:#000;color:#00ff88;padding:10px 16px;border-radius:20px;display:inline-block;margin-top:12px;font-weight:bold}
 .timer{position:fixed;top:0;left:0;right:0;background:#ff0000;color:#fff;padding:13px;font-size:20px;font-weight:bold;z-index:9999;display:none}
 .topbar{position:fixed;top:0;left:0;right:0;background:#111;padding:10px;display:none;justify-content:space-between;align-items:center;z-index:998;border-bottom:2px solid #00ff88}
@@ -52,13 +50,6 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 .admin-hidden{display:none!important}
 /* === PAINEL ADMIN - FIM === */
 .status-auto{background:#0d2a16;border:2px solid #00ff88;padding:15px;border-radius:12px;max-width:430px;margin:15px auto}
-  /* === EMBAIXADOR XANDAO - INICIO === */
-.emba-badge{background:linear-gradient(135deg,#ffcc00,#ff00cc);color:#000;padding:12px 16px;border-radius:20px;display:inline-block;font-weight:900;margin:10px auto}
-.emba-box{background:#1a1a1a;border:2px solid #ffcc00;padding:20px;border-radius:16px;max-width:430px;margin:15px auto;text-align:center}
-.emba-qr-box{background:#fff;color:#000;padding:24px 14px;border-radius:18px;max-width:430px;margin:15px auto;text-align:center}
-.emba-qr-box img{width:260px;height:260px;max-width:90%}
-.emba-hidden{display:none!important}
-/* === EMBAIXADOR XANDAO - FIM === */
 </style>
 </head>
 <body>
@@ -67,14 +58,12 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <button id="backBtn" class="back" onclick="goBack()">⬅️</button>
 <div id="toast" class="toast"></div>
 <div id="page-home" class="page" style="display:block">
-<div class="header">
-<h1>🌴 RIO TA NA MÃO DIGITAL 👽</h1>
-<p>Seu guia turístico digital na palma da mão</p>
-<p>Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatoo • DESCONTOS</p>
-<div class="badge">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div></div>
+<div class="header"><h1>🌴 RIO TA NA MÃO DIGITAL 👽<br>Seu guia digital na palma da mão</h1><p>
+</p><p>Hospedagens • Festas • Gastronomia• Praias • Turismo • Tatoo • DESCONTOS</p><div class="badge">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div></div>
+<div class="main">
 <h2>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹</h2>
-<p style="color:#ffffff;margin-top:8px;font-size:18px;font-weight:900;line-height:1.6">É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.</p>
- <p style="color:#ccc;margin-top:8px">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
+<p style="color:#ccc;margin-top:8px">É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.</p>
+<p style="color:#ccc;margin-top:8px">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a nossa  guia parceira, onde se hospedar, os melhores quiosques, os pontos turísticos e mais, DESCONTOS em diversos estabelecimentos comorando pelo nosso app. Pra fechar, o mapa completo pra você não se perder.</p>
 <p style="color:#00ff88;font-weight:bold;margin-top:10px">Praias • Festas • Baile Funk • Onde Comer • Hospedagem • Turísticos • Quiosques • Mapa • Passeio com Guia</p>
 <p style="color:#ffcc00;font-weight:900;margin-top:12px">🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!</p>
 <p style="color:#ccc;margin-top:8px">Usa o cupom <b style="color:#00ff88">ALIEN50</b> e paga metade: Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99. Desconto de outro planeta 👽</p>
@@ -96,12 +85,11 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="plan" style="border:3px solid #ff00cc"><h3>PLANO A - COM DESCONTO</h3><div class="price">R$ 19,99</div><button class="btn-pay" onclick="abrirPagamento('A_DESC','19,99')">QUERO COM DESCONTO</button></div>
 <div class="plan" style="border:3px solid #ff00cc"><h3>PLANO B - COM DESCONTO</h3><div class="price">R$ 34,99</div><button class="btn-pay" onclick="abrirPagamento('B_DESC','34,99')">QUERO COM DESCONTO</button></div>
 <div class="plan" style="border:3px solid #ff00cc"><h3>PLANO C - COM DESCONTO</h3><div class="price">R$ 89,99</div><button class="btn-pay" onclick="abrirPagamento('C_DESC','89,99')">QUERO COM DESCONTO</button></div>
-<div class="space-box"><h2>👽 SPACE 4:20 HEADSHOP</h2><p>📍Orla de Copacabana Posto 4 , Rio de Janeiro - RJ</p><p>🔥 Headshop • Tabacaria • Acessórios</p><p>⭐ 4.9 - Lado do quiosque Nativo</p><br><a href="https://www.google.com/maps/search/?api=1&query=Space+420+Headshop+Catete+Rio+de+Janeiro" target="_blank">📍 VER NO MAPA</a></div>
+<div class="space-box"><h2>👽 SPACE 4:20 HEADSHOP</h2><p>📍 Rua do Catete, Rio de Janeiro - RJ</p><p>🔥 Headshop • Tabacaria • Acessórios</p><p>⭐ 4.9 - Aberto agora • Perto do Metrô Catete</p><br><a href="https://www.google.com/maps/search/?api=1&query=Space+420+Headshop+Catete+Rio+de+Janeiro" target="_blank">📍 VER NO MAPA</a></div>
 <button class="btn-green" onclick="startFree()">QUERO MEU ACESSO GRÁTIS - 30 MIN</button>
 </div></div>
 <div id="menu" style="display:none;padding:80px 15px 10px">
 <h2>🔓 VOCÊ ESTÁ NO MODO GRÁTIS</h2><p style="color:#00ff88;font-weight:bold" id="menuStatus">Aproveita!</p>
-<div id="embaMenuBox" class="emba-box emba-hidden"><div class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</div><p style="color:#ffcc00;font-weight:900">Seu código: XANDAO10</p><button class="btn-green" onclick="openPage('embaixador')">📱 MEU QR DE EMBAIXADOR</button><p style="color:#ccc;font-size:13px">Mostra em tela cheia pro turista escanear na praia. Sem papel!</p></div>
 <div id="aguardandoPagamento" style="display:none;background:#ffcc00;color:#000;padding:15px;border-radius:12px;max-width:430px;margin:15px auto;font-weight:900">⏳ AGUARDANDO PAGAMENTO...<br><span style="font-weight:normal;font-size:14px">Você pagou? O sistema verifica a cada 10 segundos e libera sozinho! Não fecha o app!</span><br><button onclick="verificarPagamentoAgora()" style="background:#000;color:#ffcc00;border:none;padding:10px 15px;border-radius:10px;font-weight:900;margin-top:10px;cursor:pointer">🔄 VERIFICAR AGORA</button></div>
 <div class="tabs">
 <div class="tab" onclick="openPage('festas')">🎉 Festas</div>
@@ -109,7 +97,6 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="tab" onclick="openPage('comer')">🍽️ Onde Comer</div>
 <div class="tab" onclick="openPage('hosp')">🏨 Hospedagem</div>
 <div class="tab" onclick="openPage('tattoos')">💉 Tattoos / Parceiros</div>
-<div class="tab" onclick="openPage('artesanato')">🎨 Artes / Artesanatos da Orla de Copa</div>
 <div class="tab" onclick="openPage('tur')">🗽 Turísticos</div>
 <div class="tab" onclick="openPage('praias')">🏖️ Praias</div>
 <div class="tab" onclick="openPage('pilar')">✨ Passeio com Guia</div>
@@ -132,7 +119,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="card" data-id="lapa"><button class="fav" onclick="toggleFav('lapa','Lapa Arcos')">❤️</button><h3>Lapa - Arcos da Lapa - Centro</h3><p>Samba, Forró, Rua</p><span class="preco">GRÁTIS 0800</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Arcos+da+Lapa+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 <div class="card" data-id="feira-gloria"><button class="fav" onclick="toggleFav('feira-gloria','Feira da Glória')">❤️</button><h3>Feira da Glória - Glória</h3><p>Domingo - Feira + Samba</p><span class="preco">GRÁTIS 0800</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Feira+da+Gloria+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 <div class="card" data-id="santa-teresa"><button class="fav" onclick="toggleFav('santa-teresa','Samba Guimarães')">❤️</button><h3>Santa Teresa - Samba dos Guimarães</h3><p>Sábado - Samba</p><span class="preco">GRÁTIS 0800</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Largo+dos+Guimaraes+Santa+Teresa+Rio" target="_blank">📍 COMO CHEGAR - GPS</a></div>
-<div class="section-title">🔥 BAILES / FAVELA - SÓ COM GUIA PARCEIRA</div>
+<div class="section-title">🔥 BAILES / FAVELA - SÓ COM GUIA LOCAL</div>
 <div class="pilar"><b>⚠️ SÓ COM GUIA LOCAL - FALAR COM PILAR</b><p>Baile de favela SÓ COM A PILAR como guia.</p><a class="wa" href="https://wa.me/5521988906447?text=Ol%C3%A1%2C%20estou%20vindo%20pelo%20app%20do%20Thiago!" target="_blank">💬 FALAR COM A PILAR - 98890-6447</a></div>
 <div class="card"><h3>Baile da Gaiola - Vila Cruzeiro - Penha</h3><p>Funk 150 BPM - Sábado - SÓ COM A PILAR</p></div>
 <div class="card"><h3>Baile da Nova Holanda - Complexo da Maré</h3><p>Funk - Sábado - SÓ COM A PILAR</p></div>
@@ -150,14 +137,6 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="card" data-id="tattoo-1"><button class="fav" onclick="toggleFav('tattoo-1','Tatuador Parceiro 1')">❤️</button><h3>Tatuador Parceiro 1 - Copacabana</h3><p>Fine Line / Blackwork / Realismo - Atendimento com hora marcada</p><span class="preco">ORÇAMENTO NO WHATSAPP</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Estudio+Tatuagem+Copacabana+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 <div class="card" data-id="tattoo-2"><button class="fav" onclick="toggleFav('tattoo-2','Tatuador Parceiro 2')">❤️</button><h3>Tatuador Parceiro 2 - Centro / Lapa</h3><p>Old School / Tradicional / Colorida - Atendimento com hora marcada</p><span class="preco">ORÇAMENTO NO WHATSAPP</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Estudio+Tatuagem+Lapa+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 <div class="card" data-id="tattoo-3"><button class="fav" onclick="toggleFav('tattoo-3','Tatuador Parceiro 3')">❤️</button><h3>Tatuador Parceiro 3 - Zona Sul</h3><p>Minimalista / Escrita / Pequenas - Walk-in e hora marcada</p><span class="preco">ORÇAMENTO NO WHATSAPP</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Estudio+Tatuagem+Zona+Sul+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a></div>
-</div>
-<div id="page-artesanato" class="page"><div style="padding:80px 15px 10px"><h2>🎨 ARTES / ARTESANATOS DA ORLA DE COPA 🖌️🖼️</h2><p style="color:#ccc;margin-top:10px;line-height:1.6">Feira da orla, arte de rua e peças feitas à mão em Copacabana.</p></div>
-<div class="section-title">🖼️ FEIRA / ARTESANATO - ORLA DE COPA</div>
-<div class="card" data-id="arte-orla-1"><button class="fav" onclick="toggleFav('arte-orla-1','Feirinha da Orla de Copa')">❤️</button><h3>Feirinha da Orla de Copa - Posto 5 / Posto 6</h3><p>Quadros, pinturas, arte praiana e lembranças do Rio</p><div class="prato"><b>🖼️ VALOR:</b> Quadros R$ 30-150 | Lembranças R$ 10-40</div><span class="preco">SEX A DOM - 16h às 23h</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Feirinha+Orla+Copacabana+Posto+5" target="_blank">📍 COMO CHEGAR - GPS</a></div>
-<div class="card" data-id="junior-rasta"><button class="fav" onclick="toggleFav('junior-rasta','Junior Rasta')">❤️</button><h3>🌿 JUNIOR RASTA - PANO ARTES</h3><p>Artesanato feito a mao - Pulseiras, colares, aneis e brincos - Parceiro oficial 👽</p><div style="display:flex;gap:8px"><img src="junior-1.jpg" style="width:50%;border-radius:10px"><img src="junior-2.jpg" style="width:50%;border-radius:10px"></div><p>📍 Copacabana Posto 4 - 12h as 24h<br>🎶 Pedra do Sal - Segunda - 18h as 01h<br>📱 WhatsApp: 88 99370-3979<br>📸 Instagram: @pano.artess</p><span class="preco">Pulseiras R$ 20-50 | Colares R$ 40-120</span><br><br><a class="wa" href="https://wa.me/5588993703979?text=OLA%20BOA%20NOITE%20JUNIOR%2C%20ESTOU%20VINDO%20PELO%20APP%20RIO%20TA%20NA%20M%C3%83O%20COM%20MEU%20CUPON%20DE%20DESCONTO%20DE%205%25%2C%20QUERO%20VER%20SUAS%20ARTES%20! " target="_blank">💬 CHAMAR JUNIOR NO WHATSAPP</a><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Copacabana+Posto+4" target="_blank">📍 COMO CHEGAR - POSTO 4</a><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Pedra+do+Sal" target="_blank">📍 COMO CHEGAR - PEDRA DO SAL</a></div>
-<div class="card" data-id="arte-orla-2"><button class="fav" onclick="toggleFav('arte-orla-2','Artesanato Local - Pulseiras')">❤️</button><h3>Artesanato Local - Pulseiras e Colares - Calçadão de Copa</h3><p>Feito à mão por artesãos locais. Peça única, preço direto com o artista.</p><div class="prato"><b>🧶 VALOR:</b> Pulseiras R$ 10-30 | Colares R$ 20-50</div><span class="preco">TODOS OS DIAS - NA ORLA</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Artesanato+Copacabana+Calcadao" target="_blank">📍 COMO CHEGAR - GPS</a></div>
-<div class="card" data-id="arte-orla-3"><button class="fav" onclick="toggleFav('arte-orla-3','Artistas de Rua - Retrato')">❤️</button><h3>Artistas de Rua - Retrato e Caricatura - Perto do Forte</h3><p>Retrato na hora, caricatura e pintura ao vivo. Ótimo pra levar de lembrança.</p><div class="prato"><b>🎨 VALOR:</b> Retrato R$ 50-120 | Caricatura R$ 40-80</div><span class="preco">FIM DE SEMANA - NA ORLA</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Forte+de+Copacabana" target="_blank">📍 COMO CHEGAR - GPS</a></div>
-<div class="card" data-id="arte-orla-4"><button class="fav" onclick="toggleFav('arte-orla-4','Souvenirs do Rio')">❤️</button><h3>Souvenirs do Rio - Camisas, Imãs e Quadros - Av. Atlântica</h3><p>Pra quem quer levar o Rio pra casa sem pagar caro.</p><div class="prato"><b>🛍️ VALOR:</b> Imãs R$ 10-20 | Camisas R$ 40-80 | Quadros R$ 30-100</div><span class="preco">LOJAS DA ORLA</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Av+Atlantica+Copacabana+Lojas" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 </div>
 <div id="page-comer" class="page"><div style="padding:80px 15px 10px"><h2>🍽️ ONDE COMER / GASTRONOMIA</h2></div>
 <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px"></div>
@@ -199,11 +178,12 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="card" data-id="fairmont"><button class="fav" onclick="toggleFav('fairmont','Fairmont Rio')">❤️</button><h3>Fairmont Rio - Copacabana</h3><p>Piscina, vista mar</p><div class="prato"><b>🛏️ QUARTO:</b> Vista Mar R$ 1.200-2.200 / noite</div><span class="preco">R$ 1.200-2.200 / NOITE</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Fairmont+Rio+Copacabana" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 <div class="card" data-id="hilton"><button class="fav" onclick="toggleFav('hilton','Hilton Copacabana')">❤️</button><h3>Hilton Rio - Copacabana</h3><p>Piscina, perto do metrô</p><div class="prato"><b>🛏️ QUARTO:</b> Standard R$ 900-1.600 / noite</div><span class="preco">R$ 900-1.600 / NOITE</span><br><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hilton+Rio+Copacabana" target="_blank">📍 COMO CHEGAR - GPS</a></div>
 </div>
-<div id="page-tur" class="page"><div style="padding:80px 15px 10px"><h2> LUGARES TURÍSTICOS</h2></div>
-<div class="card" data-id="saveiros-tour"><button class="fav" onclick="toggleFav('saveiros-tour','Saveiros Tour')">❤️</button><h3>🚤 SAVEIROS TOUR - Marina da Glória</h3><p>Passeio de barco pela Baía de Guanabara - Pão de Açúcar, Cristo, Niterói - Parceiro oficial do app 👽</p><div class="prato"><b>🚤 PASSEIO:</b> Barco Saveiro saindo da Marina da Glória - Av. Infante Dom Henrique, Glória</div><span class="preco">DESCONTO APP: 15% OFF. De 95$ por 75$ - Todos os dias. Inicio do Embarque: 09:00 hr e inicio do passeio as 09:30</span><br><br><a class="wa" href="https://wa.me/5521994656620?text=OLA%20SAVEIRO%2C%20ESTOU%20VINDO%20ATRAVEZ%20DO%20APP%20RIO%20TA%20NA%20MAO%20COM%20MEU%20DESCONTO%20DE%2015%25%2C%2C%20QUERO%20SABER%20DOS%20PASSEIOS." target="_blank" style="display:block;background:#25D366;color:#fff;padding:12px;text-align:center;border-radius:10px;font-weight:900;text-decoration:none;margin:8px 0">💬 CHAMAR NO WHATSAPP - SAVEIROS TOUR</a><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Marina+da+Gloria+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a><br><a class="maplink" href="https://saveiros.com.br/home/" target="_blank">🌐 SITE OFICIAL SAVEIROS</a></div>
+<div id="page-tur" class="page"><div style="padding:80px 15px 10px"><h2>🗽 LUGARES TURÍSTICOS</h2></div>
+<div class="card" data-id="saveiros-tour"><button class="fav" onclick="toggleFav('saveiros-tour','Saveiros Tour')">❤️</button><h3>🚤 SAVEIROS TOUR - Marina da Glória</h3><p>Passeio de barco pela Baía de Guanabara - Pão de Açúcar, Cristo, Niterói - Parceiro oficial do app 👽</p><div class="prato"><b>🚤 PASSEIO:</b> Barco Saveiro saindo da Marina da Glória - Av. Infante Dom Henrique, Glória</div><span class="preco">DESCONTO APP: 15% OFF - Consulte valores e horários</span><br><br><a class="wa" href="https://wa.me/5521994656620?text=OLA%20SAVEIRO%2C%20ESTOU%20VINDO%20ATRAVEZ%20DO%20APP%20RIO%20TA%20NA%20MAO%20COM%20MEU%20DESCONTO%20DE%2015%25%2C%2C%20QUERO%20SABER%20DOS%20PASSEIOS." target="_blank" style="display:block;background:#25D366;color:#fff;padding:12px;text-align:center;border-radius:10px;font-weight:900;text-decoration:none;margin:8px 0">💬 CHAMAR NO WHATSAPP - SAVEIROS TOUR</a><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Marina+da+Gloria+Rio+de+Janeiro" target="_blank">📍 COMO CHEGAR - GPS</a><br><a class="maplink" href="https://saveiros.com.br/home/" target="_blank">🌐 SITE OFICIAL SAVEIROS</a></div>
 <div class="card" data-id="pao-acucar"><button class="fav" onclick="toggleFav('pao-acucar','Pão de Açúcar')">❤️</button><h3>Pão de Açúcar - Bondinho - Urca</h3><p>Vista 360 - Vai no fim da tarde</p><div class="prato"><b>🎟️ INGRESSO:</b> Bondinho R$ 160-200</div><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Pao+de+Acucar+Urca" target="_blank">📍 COMO CHEGAR - GPS</a></div>
-🌴
-<div class="card" class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bondinho+Santa+Teresa" target="_blank">📍 COMO CHEGAR - GPS</a></div>
+<div class="card" data-id="cristo"><button class="fav" onclick="toggleFav('cristo','Cristo Redentor')">❤️</button><h3>Cristo Redentor - Corcovado</h3><p>Vai cedo, antes das 9h</p><div class="prato"><b>🎟️ INGRESSO:</b> Van + ingresso R$ 90-130</div><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Cristo+Redentor+Corcovado" target="_blank">📍 COMO CHEGAR - GPS</a></div>
+<div class="card" data-id="bondinho"><button class="fav" onclick="toggleFav('bondinho','Bondinho Santa Teresa')">❤️</button><h3>Bondinho de Santa Teresa</h3><p>Bairro histórico</p><div class="prato"><b>🎟️ PASSEIO:</b> Bondinho R$ 20-30</div><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bondinho+Santa+Teresa" target="_blank">📍 COMO CHEGAR - GPS</a></div>
+<div class="gold" onclick="openPage('pilar')">✨ Passeio com a Nossa Guia Parceira Pilar ✨<br>Passeios Exclusivos que só ela faz - CLIQUE AQUI</div>
 </div>
 <div id="page-praias" class="page"><div style="padding:80px 15px 10px"><h2>🏖️ PRAIAS</h2></div>
 <div class="card" data-id="leme"><button class="fav" onclick="toggleFav('leme','Praia do Leme')">❤️</button><h3>Leme - Posto 1 e Posto 2</h3><p>Ref: RASTA BEACH - Galera nova, alternativa, reggae</p><div class="prato"><b>🍹 QUIOSQUE:</b> Rasta Beach - Caipirinha R$ 25-35 - Porção R$ 45-70</div><br><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Praia+do+Leme+Posto+1" target="_blank">📍 COMO CHEGAR - GPS</a></div>
@@ -249,7 +229,6 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <button class="btn-ghost" onclick="limparFavs()">🗑️ LIMPAR FAVORITOS</button>
 </div>
 <div id="page-perfil" class="page"><div style="padding:80px 15px 10px"><h2>👤 MEU PERFIL</h2></div>
-<div id="embaPerfilBox" class="emba-box emba-hidden"><div class="emba-badge">👽 XANDÃO - EMBAIXADOR</div><p style="color:#fff">Código: <b style="color:#ffcc00">XANDAO10</b></p><p style="color:#ccc;font-size:13px">Mostra seu QR na praia e ganha comissão.</p><button class="btn-green" onclick="openPage('embaixador')">📱 ABRIR MEU QR</button></div>
 <div class="card"><p><b>Nome:</b> <span id="perfilNome">Visitante</span><br><b>E-mail:</b> <span id="perfilEmail">-</span><br><b>WhatsApp:</b> <span id="perfilWhats">-</span><br><b>Idioma:</b> <span id="perfilIdioma">Português</span><br><b>Plano:</b> <span id="perfilPlano">Grátis - 30 min</span><br><b>Favoritos:</b> <span id="perfilFavs">0</span><br><b>Liberação:</b> <span id="perfilLiberacao">Manual / Aguardando pagamento</span></p></div>
 <h3>✏️ EDITAR PERFIL</h3>
 <input id="editNome" placeholder="Seu nome">
@@ -266,11 +245,8 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
   <button id="btnAdmin" class="btn-ghost admin-hidden" onclick="openPage('admin')">👽 PAINEL ADMIN</button>
 </div>
   <!-- === PAGINA ADMIN - INICIO === -->
-<!-- === PAGINA EMBAIXADOR - INICIO === -->
-<div id="page-embaixador" class="page"><div style="padding:80px 15px 10px"><h2>👽 XANDÃO - EMBAIXADOR OFICIAL</h2><p style="color:#ffcc00">Mostra essa tela pro turista escanear!</p></div><div class="emba-qr-box"><h3 style="margin:0">ESCANEIA E LIBERA O RIO NA MÃO</h3><p style="font-size:13px;color:#666">Código do Embaixador: <b>RIO-TESTE</b></p><img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=RIO-TESTE" alt="QR Xandao"><p style="font-weight:900">📱 APONTA A CÂMERA AQUI</p><p style="font-size:13px;color:#666">Abre o app na hora, já com o código do Xandão.</p></div><div class="emba-box"><p style="color:#fff">Compartilha teu link:</p><p style="color:#ffcc00;word-break:break-all;font-size:13px">https://raizdigital85-del.github.io/rio-na-mao/?ref=RIO-TESTE</p><button class="btn-green" onclick="copiarLinkEmba()">📋 COPIAR LINK</button><br><br><button class="btn-ghost" onclick="openPage('menu')">⬅ VOLTAR</button></div></div>
-<!-- === PAGINA EMBAIXADOR - FIM === -->
-  <div id="page-admin" class="page">
-  <div style="padding:80px 15px 10px"><h2>👽 PAINEL ADMIN - THIAGO</h2><p>Só você vê isso</p></div>
+<div id="page-admin" class="page">
+  <div style="padding:80px 15px 10px"><h2>👽 PAINEL ADMIN - THIAGO</h2><p>Só você vê isso!</p></div>
   <div class="admin-card"><p>HOJE</p><div class="admin-num" id="adminHoje">0</div></div>
   <div class="admin-card"><p>ESSE MÊS - TOTAL</p><div class="admin-num" id="adminTotal">0</div></div>
   <div class="admin-card"><p>PARCEIRO TOP</p><div class="admin-num" id="adminTop" style="font-size:22px">-</div></div>
@@ -307,185 +283,35 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 // ⚠️ TROCA ESSA URL PELA URL DO TEU SERVIDOR NO RENDER!
 // Ex: https://rio-map-servidor.onrender.com
 const URL_SERVIDOR = 'https://rio-map-servidor.onrender.com';
- window.onerror = function(m){ alert('ERRO REAL: ' + m); };
- document.addEventListener('click', function(){ alert('CLICOU EM ALGUM LUGAR'); });
- // === CODIGO 1 - TRADUCAO MENU - INICIO ===
-const TRAD_MENU = {
-pt: {festas:'🎉 Festas',raves:'🔊 Raves / Techno',comer:'🍽️ Onde Comer',hosp:'🏨 Hospedagem',tattoos:'💉 Tattoos / Parceiros',artesanato:'🎨 Artes / Artesanatos da Orla de Copa',tur:'🗽 Turísticos',praias:'🏖️ Praias',pilar:'✨ Passeio com Guia',quiosques:'🍹 Quiosques',mapa:'🗺️ Mapa',risco:'⚠️ Área de Risco',favoritos:'❤️ Favoritos',perfil:'👤 Perfil'},
-es: {festas:'🎉 Fiestas',raves:'🔊 Raves / Techno',comer:'🍽️ Dónde Comer',hosp:'🏨 Hospedaje',tattoos:'💉 Tatuajes / Socios',artesanato:'🎨 Arte / Artesanías de Copacabana',tur:'🗽 Turísticos',praias:'🏖️ Playas',pilar:'✨ Paseo con Guía',quiosques:'🍹 Quioscos',mapa:'🗺️ Mapa',risco:'⚠️ Zona de Riesgo',favoritos:'❤️ Favoritos',perfil:'👤 Perfil'},
-en: {festas:'🎉 Parties',raves:'🔊 Raves / Techno',comer:'🍽️ Where to Eat',hosp:'🏨 Stay',tattoos:'💉 Tattoos / Partners',artesanato:'🎨 Art / Crafts from Copacabana',tur:'🗽 Sights',praias:'🏖️ Beaches',pilar:'✨ Tour with Guide',quiosques:'🍹 Kiosks',mapa:'🗺️ Map',risco:'⚠️ Risk Area',favoritos:'❤️ Favorites',perfil:'👤 Profile'}
-};
-function traduzirMenu(){
-let lang = (perfil && perfil.idioma) || 'pt'; if(!TRAD_MENU[lang]) lang='pt';
-document.querySelectorAll('.tab, .bottombar button').forEach(function(el){
- let oc = el.getAttribute('onclick')||''; let m = oc.match(/'([^']+)'/); if(!m) return; let key=m[1];
-if(TRAD_MENU[lang][key]){
-if(key==='favoritos'){ el.innerHTML = TRAD_MENU[lang][key] + ' <span id="favCount">'+(favs?favs.length:0)+'</span>'; }
-else { el.innerHTML = TRAD_MENU[lang][key]; }
-}
-});
-}
-setInterval(traduzirMenu, 1000);
-// === CODIGO 1 - FIM ===
- // === CODIGO 2 - TRADUCAO TITULOS E BOTOES - INICIO ===
-const TRAD_TXT = {
-pt: {'Festas':'Festas','Raves / Techno':'Raves / Techno','Onde Comer':'Onde Comer','Hospedagem':'Hospedagem','Tattoos / Parceiros':'Tattoos / Parceiros','Artes / Artesanatos da Orla de Copa':'Artes / Artesanatos da Orla de Copa','Turísticos':'Turísticos','Praias':'Praias','Passeio com Guia':'Passeio com Guia','Quiosques':'Quiosques','Mapa':'Mapa','Área de Risco':'Área de Risco','Favoritos':'Favoritos','Perfil':'Perfil','Salvar Perfil':'Salvar Perfil','Voltar':'Voltar','Buscar...':'Buscar...','Nome':'Nome','Idioma':'Idioma','O que você procura?':'O que você procura?'},
-es: {'Festas':'Fiestas','Raves / Techno':'Raves / Techno','Onde Comer':'Dónde Comer','Hospedagem':'Hospedaje','Tattoos / Parceiros':'Tatuajes / Socios','Artes / Artesanatos da Orla de Copa':'Arte / Artesanías de Copacabana','Turísticos':'Turísticos','Praias':'Playas','Passeio com Guia':'Paseo con Guía','Quiosques':'Quioscos','Mapa':'Mapa','Área de Risco':'Zona de Riesgo','Favoritos':'Favoritos','Perfil':'Perfil','Salvar Perfil':'Guardar Perfil','Voltar':'Volver','Buscar...':'Buscar...','Nome':'Nombre','Idioma':'Idioma','O que você procura?':'¿Qué buscas?'},
-en: {'Festas':'Parties','Raves / Techno':'Raves / Techno','Onde Comer':'Where to Eat','Hospedagem':'Stay','Tattoos / Parceiros':'Tattoos / Partners','Artes / Artesanatos da Orla de Copa':'Art / Crafts from Copacabana','Turísticos':'Sights','Praias':'Beaches','Passeio com Guia':'Tour with Guide','Quiosques':'Kiosks','Mapa':'Map','Área de Risco':'Risk Area','Favoritos':'Favorites','Perfil':'Profile','Salvar Perfil':'Save Profile','Voltar':'Back','Buscar...':'Search...','Nome':'Name','Idioma':'Language','O que você procura?':'What are you looking for?'}
-};
-function traduzirTextos(){
-let lang=(perfil&&perfil.idioma)||'pt'; if(!TRAD_TXT[lang]) lang='pt';
-document.querySelectorAll('h2,h3,label,button').forEach(function(el){
-if(el.closest('.tab')||el.closest('.bottombar')) return;
-let t=(el.innerText||'').trim(); if(TRAD_TXT[lang][t]) el.innerText=TRAD_TXT[lang][t];
-});
-document.querySelectorAll('input[placeholder]').forEach(function(el){
-let p=el.getAttribute('placeholder'); if(TRAD_TXT[lang][p]) el.setAttribute('placeholder',TRAD_TXT[lang][p]);
-});
-}
-setInterval(traduzirTextos,1000);
-// === CODIGO 2 - FIM ===
- // === CODIGO 3 - TRADUCAO CARDS - INICIO ===
-const TRAD_CARDS = {
-es: {
-'Baile Funk':'Baile Funk','Rave':'Rave','Samba':'Samba','Pagode':'Pagode','Forró':'Forró','Rock':'Rock','Eletrônica':'Electrónica','Praia':'Playa','Quiosque':'Quiosco','Restaurante':'Restaurante','Hotel':'Hotel','Hostel':'Hostel','Pousada':'Posada','Tattoo':'Tatuaje','Artesanato':'Artesanía','Museu':'Museo','Trilha':'Sendero','Passeio':'Paseo','Feira':'Feria','Show':'Show','Festa':'Fiesta','Gratuito':'Gratis','Pago':'De pago','Aberto':'Abierto','Fechado':'Cerrado'
-},
-en: {
-'Baile Funk':'Funk Party','Rave':'Rave','Samba':'Samba','Pagode':'Pagode','Forró':'Forró','Rock':'Rock','Eletrônica':'Electronic','Praia':'Beach','Quiosque':'Kiosk','Restaurante':'Restaurant','Hotel':'Hotel','Hostel':'Hostel','Pousada':'Guesthouse','Tattoo':'Tattoo','Artesanato':'Crafts','Museu':'Museum','Trilha':'Trail','Passeio':'Tour','Feira':'Fair','Show':'Show','Festa':'Party','Gratuito':'Free','Pago':'Paid','Aberto':'Open','Fechado':'Closed'
-}
-};
-function traduzirCards(){
-let lang=(perfil&&perfil.idioma)||'pt'; if(lang==='pt') return;
-let dict=TRAD_CARDS[lang]; if(!dict) return;
-document.querySelectorAll('.card, .item, .place, [class*="card"]').forEach(function(card){
-card.querySelectorAll('p,span,small,div').forEach(function(el){
-if(el.children.length>0) return;
-let t=(el.innerText||'').trim();
-if(dict[t]) el.innerText=dict[t];
-});
-});
-}
-setInterval(traduzirCards,1500);
-// === CODIGO 3 - FIM ===
-// === TRAVA 30 MIN POR E-MAIL - SUPABASE ===
-const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnp.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
-const SUP_HEADERS = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
-async function checarTrial30Min(email){
-  try{
-    email = email.toLowerCase().trim();
-    let r = await fetch(SUPABASE_URL + '/rest/v1/trials?email=eq.' + encodeURIComponent(email) + '&select=*&limit=1', { headers: SUP_HEADERS });
-    let dados = await r.json();
-    let agora = new Date();
-    if(dados && dados.length > 0){
-      let fim = new Date(dados[0].trial_end);
-      let falta = Math.floor((fim - agora) / 1000);
-      if(falta <= 0) return 0;
-      return falta;
-    } else {
-      let fim = new Date(agora.getTime() + 30*60*1000);
-      await fetch(SUPABASE_URL + '/rest/v1/trials', { method: 'POST', headers: SUP_HEADERS, body: JSON.stringify({ user_id: crypto.randomUUID(), email: email, trial_start: agora.toISOString(), trial_end: fim.toISOString(), status: 'active' }) });
-      return 30*60;
-    }
-  }catch(e){
-    alert('Erro no trial, mas vou liberar mesmo assim: ' + e.message);
-    return 30*60;
-  }
-}
-
- let seconds=30*60,timerInterval,started=false,planoAtual=null,valorAtual='0',intervalVerificacao=null;
+let seconds=30*60,timerInterval,started=false,planoAtual=null,valorAtual='0',intervalVerificacao=null;
 let historyStack=['home'];
 let favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
 let perfil=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
 let liberado=localStorage.getItem('rio_liberado')==='1';
 let planoSalvo=localStorage.getItem('rio_plano')||'';
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
-function hideAll(){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('menu').style.display='none';document.getElementById('lock').style.display='none';var m=document.querySelector('.main'); if(m) m.style.display='none'; }
-async function podeContinuar(){
-  if(liberado) return true;
-  let email = (perfil.email || '').toLowerCase().trim();
-  if(!email) return false;
-  let falta = await checarTrial30Min(email);
-  let trialAparelho = localStorage.getItem('rio_trial_aparelho_fim');
-  if(trialAparelho && new Date(trialAparelho) < new Date()) return false;
-  if(falta <= 0) return false;
-  seconds = falta;
-  return true;
-}
-
-async function openPage(name){
-  if(name !== 'perfil' && name !== 'pagamento' && name !== 'home'){
-    let ok = await podeContinuar();
-    if(!ok){ showLock(); return; }
-  }
-  hideAll();
-  let el = document.getElementById('page-'+name);
-  if(el) el.style.display='block';
-  else if(name==='menu'){ document.getElementById('menu').style.display='block'; }
-  document.getElementById('backBtn').style.display='block';
-  document.getElementById('bottombar').style.display='flex';
-  historyStack.push(name);
-  if(name==='favoritos') renderFavs();
-  if(name==='perfil') renderPerfil();
-  window.scrollTo(0,0);
-}
-function goBack(){
-  if(!liberado && started && seconds <= 0){ showLock(); return; }
-  historyStack.pop();
-  let prev = historyStack[historyStack.length-1] || 'home';
-  hideAll();
-  if(prev==='home'){
-    document.getElementById('page-home').style.display='block';
-    document.getElementById('backBtn').style.display='none';
-    document.getElementById('bottombar').style.display='none';
-  } else if(prev==='menu'){
-    if(!liberado && started && seconds <= 0){ showLock(); return; }
-    document.getElementById('menu').style.display='block';
-  } else {
-    let el = document.getElementById('page-'+prev);
-    if(el) el.style.display='block';
-  }
-  window.scrollTo(0,0);
-}
- async function startFree(){
+function hideAll(){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('menu').style.display='none';document.getElementById('lock').style.display='none';}
+function openPage(name){if(name!=='perfil' && name!=='pagamento' && !liberado && started && seconds<=0){showLock();return;} hideAll();let el=document.getElementById('page-'+name);if(el)el.style.display='block';else if(name==='menu'){document.getElementById('menu').style.display='block';} document.getElementById('backBtn').style.display='block';document.getElementById('bottombar').style.display='flex';historyStack.push(name);if(name==='favoritos')renderFavs();if(name==='perfil')renderPerfil();window.scrollTo(0,0);}
+function openPageFromLock(){document.getElementById('lock').style.display='none';openPage('perfil');}
+function goBack(){historyStack.pop();let prev=historyStack[historyStack.length-1]||'home';hideAll();if(prev==='home'){document.getElementById('page-home').style.display='block';document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';}else if(prev==='menu'){document.getElementById('menu').style.display='block';}else{let el=document.getElementById('page-'+prev);if(el)el.style.display='block';}window.scrollTo(0,0);}
+function startFree(){
 let _n = (perfil.nome || document.getElementById('loginNome')?.value || '').trim();
 let _w = (perfil.whats || document.getElementById('loginWhats')?.value || '').trim();
-let _e = (perfil.email || document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
-if(!_n || !_w || !_e){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, preenche Nome + WhatsApp + E-mail!'); return; }
-perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
-  let segundosEmail = await checarTrial30Min(_e);
-if(segundosEmail <= 0){ alert('⏰ Seus 30 minutos já acabaram nesse e-mail! Escolhe um plano pra continuar.'); showLock(); return; }
-seconds = segundosEmail;
- // TRAVA POR APARELHO - 1 trial por celular, não por e-mail
-let fimAparelho = localStorage.getItem('rio_trial_aparelho_fim');
-if(fimAparelho && new Date(fimAparelho) < new Date()){
-  alert('⏰ Seus 30 minutos já acabaram nesse celular! Escolhe um plano pra continuar.');
-  showLock(); return;
-}
-if(!fimAparelho){
-  let fim = new Date(Date.now() + 30*60*1000).toISOString();
-localStorage.setItem('rio_trial_aparelho_fim', fim);
-}
-let tempoRestante = await checarTrial30Min(_e);
-if(tempoRestante<=0){ alert('⏰ Seus 30 minutos já acabaram! Escolhe um plano pra continuar.'); showLock(); return; }
-started=true; seconds=tempoRestante;
-  if(timerInterval) clearInterval(timerInterval);
-timerInterval=setInterval(()=>{seconds--;let m=Math.floor(seconds/60);let s=seconds%60;document.getElementById('time').innerText=m+':'+String(s).padStart(2,'0');if(seconds<=0){clearInterval(timerInterval);showLock();}},1000);
-document.getElementById('lock').style.display='none';
+if(!_n || !_w){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, primeiro preenche seu Nome + WhatsApp ali em cima!'); return; }
+if(liberado){ openPage('menu'); return; }
+if(started){ openPage('menu'); return; }
+started=true;
+hideAll();
+document.getElementById('menu').style.display='block';
+document.getElementById('topbar').style.display='flex';
+document.getElementById('bottombar').style.display='flex';
 document.getElementById('timer').style.display='block';
-openPage('menu');
+document.getElementById('backBtn').style.display='block';
+historyStack.push('menu');
 iniciarVerificacaoAutomatica();
+timerInterval=setInterval(()=>{seconds--;let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('time').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);if(seconds<=0){clearInterval(timerInterval);showLock();}},1000);
 }
-function showLock(){
-  started = true;
-  seconds = 0;
-  hideAll();
-  document.getElementById('timer').style.display='none';
-  document.getElementById('backBtn').style.display='none';
-  document.getElementById('bottombar').style.display='none';
-  document.getElementById('lock').style.display='block';
-  window.scrollTo(0,0);
-}
+function showLock(){if(liberado)return;hideAll();document.getElementById('timer').style.display='none';document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';document.getElementById('lock').style.display='block';window.scrollTo(0,0);}
 // ===== LIBERAÇÃO AUTOMÁTICA - O CORAÇÃO DO SISTEMA =====
 async function verificarPagamentoAgora(){
   let email = perfil.email || document.getElementById('loginEmail')?.value || '';
@@ -539,32 +365,13 @@ function atualizarTopo(){if(perfil.nome)document.getElementById('userNameTop').i
 function renderPerfil(){document.getElementById('perfilNome').innerText=perfil.nome||'Visitante';document.getElementById('perfilEmail').innerText=perfil.email||'-';document.getElementById('perfilWhats').innerText=perfil.whats||'-';document.getElementById('perfilIdioma').innerText=perfil.idioma==='es'?'Español':perfil.idioma==='en'?'English':'Português';document.getElementById('perfilPlano').innerText=liberado?('ATIVO - '+planoSalvo):'Grátis - 30 min';document.getElementById('perfilFavs').innerText=favs.length;document.getElementById('perfilLiberacao').innerText=liberado?'✅ Liberado automático':'⏳ Aguardando pagamento / Manual';document.getElementById('editNome').value=perfil.nome||'';document.getElementById('editEmail').value=perfil.email||'';document.getElementById('editWhats').value=perfil.whats||'';}
 function sairPerfil(){localStorage.removeItem('rio_perfil');localStorage.removeItem('rio_liberado');localStorage.removeItem('rio_plano');perfil={};liberado=false;planoSalvo='';toast('Saiu!');renderPerfil();atualizarTopo();}
 function abrirPagamento(plano,valor){
-let _n=(perfil.nome||document.getElementById('loginNome')?.value||'').trim();let _e=(perfil.email||document.getElementById('loginEmail')?.value||'').trim();let _w=(perfil.whats||document.getElementById('loginWhats')?.value||'').trim();if(!_n||!_e||!_w){alert('👽 Pra assinar, primeiro preenche seu Nome + E-mail + WhatsApp! Assim libera sozinho!');return;}  planoAtual=plano;valorAtual=valor;hideAll();document.getElementById('page-pagamento').style.display='block';document.getElementById('backBtn').style.display='block';document.getElementById('pixArea').style.display='none';let nomes={'A':'PLANO A - 1 DIA','B':'PLANO B - 7 DIAS','C':'PLANO C - 30 DIAS','A_DESC':'PLANO A COM DESCONTO RIO50','B_DESC':'PLANO B COM DESCONTO RIO50','C_DESC':'PLANO C COM DESCONTO RIO50','A_SEM':'PLANO A SEM DESCONTO','B_SEM':'PLANO B SEM DESCONTO','C_SEM':'PLANO C SEM DESCONTO' };document.getElementById('pagPlanoNome').innerText=nomes[plano]||plano;document.getElementById('pagValor').innerText='R$ '+valor;document.getElementById('pagInfo').innerText='Você escolheu: '+(nomes[plano]||plano)+' - Valor: R$ '+valor;historyStack.push('pagamento');window.scrollTo(0,0);iniciarVerificacaoAutomatica();}
+let _n=(perfil.nome||document.getElementById('loginNome')?.value||'').trim();let _e=(perfil.email||document.getElementById('loginEmail')?.value||'').trim();let _w=(perfil.whats||document.getElementById('loginWhats')?.value||'').trim();if(!_n||!_e||!_w){alert('👽 Pra assinar, primeiro preenche seu Nome + E-mail + WhatsApp! Assim libera sozinho!');return;}  planoAtual=plano;valorAtual=valor;hideAll();document.getElementById('page-pagamento').style.display='block';document.getElementById('backBtn').style.display='block';document.getElementById('pixArea').style.display='none';let nomes={'A':'PLANO A - 1 DIA','B':'PLANO B - 7 DIAS','C':'PLANO C - 30 DIAS','A_DESC':'PLANO A COM DESCONTO RIO50','B_DESC':'PLANO B COM DESCONTO RIO50','C_DESC':'PLANO C COM DESCONTO RIO50'};document.getElementById('pagPlanoNome').innerText=nomes[plano]||plano;document.getElementById('pagValor').innerText='R$ '+valor;document.getElementById('pagInfo').innerText='Você escolheu: '+(nomes[plano]||plano)+' - Valor: R$ '+valor;historyStack.push('pagamento');window.scrollTo(0,0);iniciarVerificacaoAutomatica();}
 function pagarPix(){document.getElementById('pixArea').style.display='block';document.getElementById('pixCodigo').innerText='00020126580014BR.GOV.BCB.PIX0136'+Math.floor(Math.random()*999999)+'520400005303986540'+valorAtual+'5802BR5913RIO MAP THIAGO6009SAO PAULO62070503***6304RIO50 - PLANO '+(planoAtual||'');toast('📱 PIX gerado! Copia!');}
 function copiarPix(){let t=document.getElementById('pixCodigo').innerText;navigator.clipboard.writeText(t).then(()=>toast('📋 PIX copiado!'));}
 // ===== ÚNICA PARTE CONSERTADA - ABRIR STRIPE COM CLIQUE DE VERDADE =====
 // TRAVA: Robô thiago_atende_bot + Zapier NÃO mexido, links do Stripe iguais
-const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnp.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
-const SUP_HEADERS = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
-async function checarTrial30Min(email){
-  email = email.toLowerCase().trim();
-  let r = await fetch(SUPABASE_URL + '/rest/v1/trials?email=eq.' + encodeURIComponent(email) + '&select=*&order=trial_start.asc&limit=1', { headers: SUP_HEADERS });
-  let dados = await r.json();
-  let agora = new Date();
-  if(dados && dados.length > 0){
-    let fim = new Date(dados[0].trial_end);
-    let falta = Math.floor((fim - agora) / 1000);
-    if(falta <= 0) return 0;
-    return falta;
-  } else {
-    let fim = new Date(agora.getTime() + 30*60*1000);
-    await fetch(SUPABASE_URL + '/rest/v1/trials', { method: 'POST', headers: SUP_HEADERS, body: JSON.stringify({ user_id: crypto.randomUUID(), email: email, trial_start: agora.toISOString(), trial_end: fim.toISOString(), status: 'active' }) });
-    return 30*60;
-  }
-}
- function pagarCartao(){
- let links={'A':'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07','B':'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05','C':'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06','A_DESC':'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08','A_XANDAO':'https://buy.stripe.com/7sY9AT1Hgf4X2EX9eG9EI0d', 'B_DESC':'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09','C_DESC':'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a','A_SEM':'https://buy.stripe.com/14AcN50Dc8Gz93l3Um9EI0g','B_SEM':'https://buy.stripe.com/8x28wPclU6yr2EXduW9EI0h','C_SEM':'https://buy.stripe.com/aFa6oH3PobSL1AT0Ia9EI0i'};
+function pagarCartao(){
+  let links={'A':'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07','B':'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05','C':'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06','A_DESC':'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08','B_DESC':'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09','C_DESC':'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a'};
   let url = links[planoAtual]||links['B'];
   let a = document.createElement('a');
   a.href = url; a.target = '_blank'; a.rel = 'noopener';
@@ -575,22 +382,14 @@ async function checarTrial30Min(email){
 function pay(p){abrirPagamento(p,{'A':'39,99','B':'69,99','C':'179,99','A_DESC':'19,99','B_DESC':'34,99','C_DESC':'89,99'}[p]||'39,99');}
 function liberarComCodigo(){let c=(document.getElementById('codigoLiberacao').value||'').trim().toUpperCase();if(['RIO-TESTE','RIO-VIP','RIO-30DIAS','RIO-2026'].includes(c)||c.startsWith('RIO-')){liberarApp(planoAtual||'PLANO ATIVO - MANUAL');}else{toast('❌ Código inválido!');}}
 function minhaLocalizacao(){if(!navigator.geolocation){document.getElementById('minhaPos').innerText='Seu celular não deixou pegar GPS.';return;}navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lng=p.coords.longitude;document.getElementById('minhaPos').innerHTML='📍 Você tá aqui: '+lat.toFixed(5)+', '+lng.toFixed(5)+'<br><a class="maplink" href="https://www.google.com/maps?q='+lat+','+lng+'" target="_blank">👉 ABRIR MEU LOCAL NO MAPA</a>';},()=>{document.getElementById('minhaPos').innerText='Ativa o GPS e tenta de novo.';});}
-function compartilharApp(){let txt='🌴 RIO TA NA MÃO - Digital 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/';if(navigator.share){navigator.share({title:'Rio Map',text:txt});}else{navigator.clipboard.writeText(txt).then(()=>toast('📤 Link copiado!'));}}
-// === EMBAIXADOR XANDAO - JS - INICIO ===
-function copiarLinkEmba(){let l='https://raizdigital85-del.github.io/rio-na-mao/?ref=RIO-TESTE';navigator.clipboard.writeText(l).then(()=>toast('📋 Link do RIO-TESTE copiado!'));}
-function verificarEmbaixador(){let u=new URLSearchParams(window.location.search);let r=u.get('ref');if(r){localStorage.setItem('rio_emba',r);}let emba=localStorage.getItem('rio_emba');if(emba==='RIO-TESTE'){let m=document.getElementById('embaMenuBox');if(m)m.classList.remove('emba-hidden');let p=document.getElementById('embaPerfilBox');if(p)p.classList.remove('emba-hidden');}}
-setTimeout(verificarEmbaixador,500);
-// === EMBAIXADOR XANDAO - JS - FIM ===
-// === MOSTRAR ADMIN - THIAGO ===
-(function(){
-  var email = (perfil && perfil.email || '').toLowerCase();
-  if(email === 'tdreadd@hotmail.com'){
-    var b = document.getElementById('btnAdmin');
-    if(b) b.classList.remove('admin-hidden');
-  }
-})();
+function compartilharApp(){let txt='🌴 RIO MAP - Rio na Mão com Thiago Alien 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/';if(navigator.share){navigator.share({title:'Rio Map',text:txt});}else{navigator.clipboard.writeText(txt).then(()=>toast('📤 Link copiado!'));}}
+// === PAINEL ADMIN - JS ===
+function registrarClick(nome){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');c[nome]=(c[nome]||0)+1;localStorage.setItem('rio_clicks',JSON.stringify(c));}
+function renderAdmin(){let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');let total=Object.values(c).reduce((a,b)=>a+b,0);document.getElementById('adminTotal').innerText=total;document.getElementById('adminHoje').innerText=total;let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'-';document.getElementById('adminTop').innerText=top;document.getElementById('adminLista').innerHTML=Object.keys(c).map(k=>'<p>'+k+': <b>'+c[k]+'</b></p>').join('')||'<p>Nenhum clique ainda</p>';}
+function limparClicks(){localStorage.setItem('rio_clicks','{}');renderAdmin();toast('Zerado!');}
 // Mostra botão admin só pra você
-if((perfil && perfil.email && perfil.email.toLowerCase() === 'tdreadd@hotmail.com')){document.getElementById('btnAdmin')?.classList.remove('admin-hidden');}
+if(location.href.includes('thiago')||perfil.nome==='Thiago'||perfil.email?.includes('thiago')){document.getElementById('btnAdmin')?.classList.remove('admin-hidden');}
+// Libera admin pra você ver mesmo sem pagar
 let openPageOriginal = openPage;
 openPage = function(name){ if(name==='admin'){ hideAll(); document.getElementById('page-admin').style.display='block'; document.getElementById('backBtn').style.display='block'; document.getElementById('bottombar').style.display='flex'; historyStack.push(name); renderAdmin(); window.scrollTo(0,0); return; } openPageOriginal(name); }
 if(perfil.nome)atualizarTopo();atualizarFavs();if(liberado){document.getElementById('statusPlano').innerText='PLANO ATIVO - '+planoSalvo;}else if(perfil.email){verificarPagamentoAgora();iniciarVerificacaoAutomatica();}
@@ -605,71 +404,6 @@ document.addEventListener('click', function(e){
   var nome = h ? h.innerText.trim() : 'Parceiro';
   if(typeof registrarClick === 'function') registrarClick(nome);
 });
-
 </script>
-  <audio id="musica" src="agorasi.mp3" loop></audio>
-
-  <button id="btnMusica" onclick="tocarMusica()" style="position:fixed; top:8px; right:8px; z-index:10002; width:90px; height:30px; background:#00ff88; color:#000; border:2px solid #000; border-radius:20px; font-size:12px; font-weight:900;">🎵 TOCAR</button>
-  <script> function tocarMusica(){
-  var m = document.getElementById('musica');
-  var b = document.getElementById('btnMusica');
-  
-  if(m.paused){ m.play(); b.innerText='⏸️ PARAR MÚSICA'; }
-else{ m.pause(); b.innerText='🎵 TOCAR MÚSICA'; }
-}</script>
-<script>
-// TRADUCAO FINAL - LIMPA
-const DIC = {
-"Buscar parceiros":"Search partners",
-"Parceiros":"Partners",
-"Plano Ativo":"Active Plan",
-"Parar Música":"Stop Music",
-"Tocar Música":"Play Music",
- "TEMPO GRÁTIS":"FREE TIME",
-"MODO GRÁTIS":"FREE MODE",
-"COM CUPOM RIO50 - 50% OFF":"WITH COUPON RIO50 - 50% OFF",
-"PLANO A - COM DESCONTO":"PLAN A - WITH DISCOUNT",
-"PLANO B - COM DESCONTO":"PLAN B - WITH DISCOUNT",
-"PLANO C - COM DESCONTO":"PLAN C - WITH DISCOUNT",
-"QUERO COM DESCONTO":"I WANT WITH DISCOUNT",
- "Meu Saldo":"My Balance",
-"Plano Básico":"Basic Plan",
-"Acesso limitado, ideal para começar":"Limited access, ideal to start",
-"Quero esse plano":"I want this plan",
-"Plano Premium":"Premium Plan",
-"Acesso completo, ideal para você que quer aproveitar ao máximo":"Full access, ideal for you who want to enjoy the most",
-"TEMPO GRÁTIS: 26:28 | MODO GRÁTIS":"FREE TIME",
-"ESCOLHA SEU PLANO - TRAVADO":"CHOOSE YOUR PLAN - LOCKED",
-"PLANO A - 1 DIA - Vale por 24h":"PLAN A - 1 DAY - Valid for 24h",
-"PLANO B - 7 DIAS - MAIS ESCOLHIDO":"PLAN B - 7 DAYS - MOST CHOSEN",
-"PLANO C - 30 DIAS":"PLAN C - 30 DAYS",
-"QUERO PAGAR - PIX / CARTÃO":"I WANT TO PAY - PIX / CARD",
-};
-function getLang(){
-  return (localStorage.getItem('lang') || 'pt').toLowerCase();
-}
-function traduzir(){
-  if(getLang() === 'pt') return;
-  document.querySelectorAll('body *').forEach(el=>{
-    if(el.children.length===0 && el.textContent.trim()){
-      let t = el.textContent.trim();
-      if(DIC[t]) el.textContent = DIC[t];
-    }
-  });
-}
-document.addEventListener('DOMContentLoaded', traduzir);
- // === MOSTRAR ADMIN - THIAGO ===
-(function(){
-  var nome = (perfil && perfil.nome || '').toLowerCase();
-  if(nome.includes('thiago') || nome.includes('tiago') || location.href.toLowerCase().includes('thiago')){
-    var b = document.getElementById('btnAdmin');
-    if(b) b.classList.remove('admin-hidden');
-  }
-})();
-</script>
-
-
-
-
 </body>
-</html>
+</html>,
