@@ -314,10 +314,10 @@ function openPage(name){if(name!=='perfil' && name!=='pagamento' && !liberado &&
 function openPageFromLock(){document.getElementById('lock').style.display='none';openPage('perfil');}
 function goBack(){historyStack.pop();let prev=historyStack[historyStack.length-1]||'home';hideAll();if(prev==='home'){document.getElementById('page-home').style.display='block';document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';}else if(prev==='menu'){document.getElementById('menu').style.display='block';}else{let el=document.getElementById('page-'+prev);if(el)el.style.display='block';}window.scrollTo(0,0);}
 async function startFree(){
-let _n = (perfil.nome || document.getElementById('loginNome')?.value || '').trim();
-let _w = (perfil.whats || document.getElementById('loginWhats')?.value || '').trim();
-let _e = (perfil.email || document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
-if(!_n || !_w || !_e){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, preenche Nome + WhatsApp + E-mail!'); return; }
+let _n = (document.getElementById('loginNome')?.value || '').trim();
+let _w = (document.getElementById('loginWhats')?.value || '').trim();
+let _e = (document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
+if(!_n || !_w || !_e){ alert('👽 Ei, preencha o formulário para ganhar seus 30 minutos grátis!'); return; }
 perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
 let segundosEmail = await checarTrial30Min(_e);
 if(segundosEmail <= 0){ alert('⏰ Seus 30 minutos já acabaram nesse e-mail! Escolhe um plano pra continuar.'); showLock(); return; }
