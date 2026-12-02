@@ -320,7 +320,10 @@ function salvarPerfilEEntrar(){
   if(!e.includes('@')){ alert('Coloque um e-mail válido!'); return; }
   startFree();
 }
-async function startFree(){
+async function startFree(){let n=document.getElementById('loginNome').value.trim();
+let e=document.getElementById('loginEmail').value.trim();
+let w=document.getElementById('loginWhats').value.trim();
+if(!n||!e||!w){alert('Preencha nome, e-mail e WhatsApp!');return;}
 let _n = (document.getElementById('loginNome')?.value || '').trim();
 let _w = (document.getElementById('loginWhats')?.value || '').trim();
 let _e = (document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
