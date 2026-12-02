@@ -14,7 +14,7 @@ body{background:#0a0a0a;color:#fff;text-align:center;padding-bottom:90px}
 .badge{background:#000;color:#00ff88;padding:10px 16px;border-radius:20px;display:inline-block;margin-top:12px;font-weight:bold}
 .timer{position:fixed;top:0;left:0;right:0;background:#ff0000;color:#fff;padding:13px;font-size:20px;font-weight:bold;z-index:9999;display:none}
 .topbar{position:fixed;top:0;left:0;right:0;background:#111;padding:10px;display:none;justify-content:space-between;align-items:center;z-index:998;border-bottom:2px solid #00ff88}
-.topbar button{background:#00ff88;border:none;padding:8px 12px;border-radius:20px;font-weight:900;cursor:pointer}
+.topbar button{background:#00ff88;border:none;pafdding:8px 12px;border-radius:20px;font-weight:900;cursor:pointer}
 .main{padding:20px 14px}
 .btn-green{background:#00ff88;color:#000;padding:20px 14px;font-size:21px;font-weight:900;border:none;border-radius:14px;cursor:pointer;width:100%;max-width:430px;margin:16px auto;display:block;text-decoration:none}
 .btn-ghost{background:#222;color:#fff;padding:14px;border:1px solid #00ff88;border-radius:12px;width:100%;max-width:430px;margin:10px auto;display:block;font-weight:900;cursor:pointer}
@@ -371,8 +371,7 @@ const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
 const SUP_HEADERS = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
 async function checarTrial30Min(email){
   email = email.toLowerCase().trim();
-  let r = await fetch(SUPABASE_URL + '/rest/v1/trials?email=eq.' + encodeURIComponent(email) + '&select=*&limit=1', { headers: SUP_HEADERS });
-  let dados = await r.json();
+let r = await fetch(SUPABASE_URL + '/rest/v1/trials?email=eq.' + encodeURIComponent(email) + '&select=*&order=trial_end.desc&limit=1', { headers: SUP_HEADERS })
   let agora = new Date();
   if(dados && dados.length > 0){
     let fim = new Date(dados[0].trial_end);
