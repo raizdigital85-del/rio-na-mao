@@ -440,9 +440,9 @@ function goBack(){
   window.scrollTo(0,0);
 }
  async function startFree(){
-let _n = (perfil.nome || document.getElementById('loginNome')?.value || '').trim();
-let _w = (perfil.whats || document.getElementById('loginWhats')?.value || '').trim();
-let _e = (perfil.email || document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
+let _n = (document.getElementById('loginNome')?.value || perfil.nome || '').trim();
+let _w = (document.getElementById('loginWhats')?.value || perfil.whats || '').trim();
+let _e = (document.getElementById('loginEmail')?.value || perfil.email || '').trim().toLowerCase();
 if(!_n || !_w || !_e){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, preenche Nome + WhatsApp + E-mail!'); return; }
 perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
   let segundosEmail = await checarTrial30Min(_e);
