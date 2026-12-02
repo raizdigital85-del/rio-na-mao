@@ -442,10 +442,10 @@ function goBack(){
   window.scrollTo(0,0);
 }
  async function startFree(){
-let _n = (document.getElementById('loginNome')?.value || perfil.nome || '').trim();
-let _w = (document.getElementById('loginWhats')?.value || perfil.whats || '').trim();
-let _e = (document.getElementById('loginEmail')?.value || perfil.email || '').trim().toLowerCase();
-if(!_n || !_w || !_e){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, preenche Nome + WhatsApp + E-mail!'); return; }
+let _n = (document.getElementById('nome')?.value || perfil.nome || '').trim();
+let _w = (document.getElementById('whatsapp')?.value || perfil.whats || '').trim();
+let _e = (_w + '@whatsapp.local').toLowerCase();
+if(!_n || !_w){ alert('Pra ganhar seus 30 MIN GRÁTIS, preencha Nome + WhatsApp!'); return; }
 perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
   let segundosEmail = await checarTrial30Min(_e);
 if(segundosEmail <= 0){ alert('⏰ Seus 30 minutos já acabaram nesse e-mail! Escolhe um plano pra continuar.'); showLock(); return; }
