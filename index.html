@@ -55,7 +55,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="main">
 <h2>QUER CONHECER O RIO DE VERDADE?</h2>
 <p style="color:#ccc;margin-top:8px">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, qual baile é seguro com guia.</p>
-<button class="btn-green" onclick="startFree()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
+<button id="btnNovoGratis" class="btn-green" style="background:#000;color:#22ff88;padding:14px 24px;border-radius:999px;font-weight:900;font-size:15px;box-shadow:0 0 0 1px #22ff88" onclick="entrarGratisNovo()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
 <div class="qr-box" onclick="startFree()"><h3>📱 SCAN ME</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://raizdigital85-del.github.io/rio-na-mao/"><p><b>APONTE A CÂMERA E ENTRE NO GRÁTIS!</b></p></div>
 <h2>👤 JÁ TEM CONTA? ENTRA AQUI</h2>
 <input id="loginNome" placeholder="Seu nome - ex: Juan">
@@ -64,7 +64,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <select id="loginIdioma"><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="en">🇺🇸 English</option></select>
 <button class="btn-green" onclick="salvarPerfilEEntrar()">✅ ENTRAR E SALVAR MEU PERFIL</button>
 <p style="color:#00ff88;font-size:13px">⚠️ IMPORTANTE: Use o MESMO e-mail no pagamento! É assim que o sistema te acha e libera sozinho!</p>
-<div class="status-auto" id="statusAutoHome"><b>🤖 LIBERAÇÃO AUTOMÁTICA ATIVA</b><br>Pagou? O app libera sozinho em até 10 segundos. Não precisa colar código!</div>
+<div class="status-auto" id="statusAutoHome"><b>🤖 LIBERAÇÃO AUTOMÁTICA ATIVAf</b><br>Pagou? O app libera sozinho em até 10 segundos. Não precisa colar código!</div>
 <h2>💰 ESCOLHA SEU PLANO - TRAVADO</h2>
 <div class="plan"><h3>PLANO A - 1 DIA - Vale por 24h</h3><div class="price">R$ 39,99</div><button class="btn-pay" onclick="abrirPagamento('A','39,99')">QUERO PAGAR - PIX / CARTÃO</button></div>
 <div class="plan" style="border:4px solid #00ff88"><h3>⭐ PLANO B - 7 DIAS - MAIS ESCOLHIDO</h3><div class="price">R$ 69,99</div><button class="btn-pay" onclick="abrirPagamento('B','69,99')">QUERO PAGAR - PIX / CARTÃO</button></div>
@@ -329,6 +329,38 @@ function liberarComCodigo(){let c=(document.getElementById('codigoLiberacao').va
 function minhaLocalizacao(){if(!navigator.geolocation){document.getElementById('minhaPos').innerText='Seu celular não deixou pegar GPS.';return;}navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lng=p.coords.longitude;document.getElementById('minhaPos').innerHTML='📍 Você tá aqui: '+lat.toFixed(5)+', '+lng.toFixed(5)+'<br><a class="maplink" href="https://www.google.com/maps?q='+lat+','+lng+'" target="_blank">👉 ABRIR MEU LOCAL NO MAPA</a>';},()=>{document.getElementById('minhaPos').innerText='Ativa o GPS e tenta de novo.';});}
 function compartilharApp(){let txt='🌴 RIO MAP - Rio na Mão com Thiago Alien 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/';if(navigator.share){navigator.share({title:'Rio Map',text:txt});}else{navigator.clipboard.writeText(txt).then(()=>toast('📤 Link copiado!'));}}
 if(perfil.nome)atualizarTopo();atualizarFavs();if(liberado){document.getElementById('statusPlano').innerText='PLANO ATIVO - '+planoSalvo;}else if(perfil.email){verificarPagamentoAgora();iniciarVerificacaoAutomatica();}
+function entrarGratisNovo(){
+  if(liberado){
+    started=true;hideAll();document.getElementById('menu').style.display='block';document.getElementById('timer').style.display='block';document.getElementById('topbar').style.display='flex';document.getElementById('bottombar').style.display='flex';document.getElementById('backBtn').style.display='block';historyStack=['home','menu'];atualizarTopo();document.getElementById('statusPlano').innerText='PLANO ATIVO - '+planoSalvo;document.getElementById('menuStatus').innerText='✅ SEU PLANO TÁ ATIVO!';window.scrollTo(0,0);return;
+  }
+  var n = (document.getElementById('loginNome').value||'').trim();
+  var w = (document.getElementById('loginWhats').value||'').trim();
+  if(!n || !w){
+    toast('Pra acessar gratis, preencha Nome e WhatsApp');
+    window.scrollTo(0,0);
+    var inp = document.getElementById('loginNome');
+    if(inp) inp.focus();
+    return;
+  }
+  salvarPerfil();
+  var fimSalvo = parseInt(localStorage.getItem('rio_trial_fim')||'0');
+  if(fimSalvo && Date.now() > fimSalvo){ showLock(); return; }
+  if(!fimSalvo){
+    fimSalvo = Date.now() + 30*60*1000;
+    localStorage.setItem('rio_trial_fim', String(fimSalvo));
+  }
+  if(started){ openPage('menu'); return; }
+  started=true;
+  var seconds = Math.floor((fimSalvo - Date.now())/1000);
+  if(seconds<=0){ showLock(); return; }
+  hideAll();document.getElementById('menu').style.display='block';document.getElementById('timer').style.display='block';document.getElementById('topbar').style.display='flex';document.getElementById('bottombar').style.display='flex';document.getElementById('backBtn').style.display='block';historyStack=['home','menu'];atualizarTopo();window.scrollTo(0,0);iniciarVerificacaoAutomatica();
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    seconds = Math.floor((fimSalvo - Date.now())/1000);
+    if(seconds<=0){ seconds=0; clearInterval(timerInterval); showLock(); return; }
+    let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('time').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
+  },1000);
+}
 </script>
 </body>
 </html>
