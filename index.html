@@ -438,5 +438,42 @@ document.addEventListener('click', function(e){
   if(typeof registrarClick === 'function') registrarClick(nome);
 });
 </script>
+<script>
+// TRAVA POR FORA - NAO MEXER NO OPENPAGE
+document.addEventListener('click', function(e){
+  let tem = !!(perfil.nome && perfil.email && perfil.whats);
+  if(tem) return;
+  let b = e.target.closest('button, a, .bottombar button');
+  if(!b) return;
+  let txt = (b.innerText||'').toLowerCase();
+  if(txt.includes('festas') || txt.includes('comer') || txt.includes('mapa') || txt.includes('favorito') || txt.includes('perfil') || txt.includes('menu')){
+    e.stopPropagation();
+    e.preventDefault();
+    alert('👽 Ei, preencha NOME, WHATSAPP e E-MAIL antes de entrar!');
+    let l = document.getElementById('page-login');
+    if(l){ document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById('menu').style.display='none'; l.style.display='block'; }
+  }
+}, true);
+</script>
+<script>
+// CONSERTO BOTAO ENTRAR GRATIS - POR FORA
+document.addEventListener('click', function(e){
+  let b = e.target.closest('button');
+  if(!b) return;
+  if(!(b.innerText||'').toLowerCase().includes('entrar gr')) return;
+  e.preventDefault(); e.stopPropagation();
+  let n = (document.getElementById('loginNome')?.value||'').trim();
+  let w = (document.getElementById('loginWhats')?.value||'').trim();
+  let em = (document.getElementById('loginEmail')?.value||'').trim();
+  if(!n || !w || !em){ alert('👽 Ei, preencha NOME, WHATSAPP e E-MAIL antes de entrar!'); return; }
+  perfil = {nome:n, email:em.toLowerCase(), whats:w, idioma:'pt', data:new Date().toLocaleDateString('pt-BR')};
+  localStorage.setItem('rio_perfil', JSON.stringify(perfil));
+  if(typeof atualizarTopo==='function') atualizarTopo();
+  started = false; seconds = 1800;
+  if(typeof startFree==='function') startFree();
+  else { started=true; }
+  if(typeof openPage==='function') openPage('menu');
+}, true);
+</script>
 </body>
 </html>,
