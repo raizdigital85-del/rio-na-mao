@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+p <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -308,6 +308,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 // Ex: https://rio-map-servidor.onrender.com
 const URL_SERVIDOR = 'https://rio-map-servidor.onrender.com';
  window.onerror = function(m){ alert('ERRO REAL: ' + m); };
+ document.addEventListener('click', function(){ alert('CLICOU EM ALGUM LUGAR'); });
  // === CODIGO 1 - TRADUCAO MENU - INICIO ===
 const TRAD_MENU = {
 pt: {festas:'🎉 Festas',raves:'🔊 Raves / Techno',comer:'🍽️ Onde Comer',hosp:'🏨 Hospedagem',tattoos:'💉 Tattoos / Parceiros',artesanato:'🎨 Artes / Artesanatos da Orla de Copa',tur:'🗽 Turísticos',praias:'🏖️ Praias',pilar:'✨ Passeio com Guia',quiosques:'🍹 Quiosques',mapa:'🗺️ Mapa',risco:'⚠️ Área de Risco',favoritos:'❤️ Favoritos',perfil:'👤 Perfil'},
