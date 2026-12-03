@@ -66,6 +66,13 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div id="topbar" class="topbar"><span>👽 RIO TA NA MÃO "Digital"</span><span id="userNameTop">Visitante</span><button onclick="openPage('perfil')">👤 Perfil</button></div>
 <button id="backBtn" class="back" onclick="goBack()">⬅️</button>
 <div id="toast" class="toast"></div>
+ <button id="btnNovo" style="width:100%;padding:14px;background:#22c55e;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin:10px 0;">▶ TESTAR BOTÃO NOVO</button>
+<script>
+document.getElementById('btnNovo').onclick = function(){
+  alert('Botão novo funcionando!');
+  document.getElementById('page-home').style.display = 'block';
+};
+</script>
 <div id="page-home" class="page" style="display:block">
 <div class="header">
 <h1>🌴 RIO TA NA MÃO DIGITAL 👽</h1>
