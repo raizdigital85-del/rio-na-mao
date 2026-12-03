@@ -238,7 +238,7 @@ function entrarGratis(){
   }
   // SE É CADASTRO NOVO, ZERA TUDO DO ANTIGO
   if(perfil.whats && perfil.whats !== w){
-    perfil = {nome:n, whats:w};
+    
     localStorage.setItem('rio_perfil', JSON.stringify(perfil));
   }
 perfil = {nome:n, whats:w, email: document.getElementById('loginEmail').value || perfil.email || ''};
