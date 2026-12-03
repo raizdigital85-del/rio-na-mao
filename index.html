@@ -66,13 +66,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div id="topbar" class="topbar"><span>👽 RIO TA NA MÃO "Digital"</span><span id="userNameTop">Visitante</span><button onclick="openPage('perfil')">👤 Perfil</button></div>
 <button id="backBtn" class="back" onclick="goBack()">⬅️</button>
 <div id="toast" class="toast"></div>
- <button id="btnNovo" class="navbtn" style="margin:8px auto;display:flex;">▶ TESTAR</button>
-<script>
-document.getElementById('btnNovo').onclick = function(){
-  alert('Botão novo funcionando!');
-  document.getElementById('page-home').style.display = 'block';
-};
-</script>
+ 
 <div id="page-home" class="page" style="display:block">
 <div class="header">
 <h1>🌴 RIO TA NA MÃO DIGITAL 👽</h1>
@@ -309,6 +303,7 @@ document.getElementById('btnNovo').onclick = function(){
 <button onclick="openPage('mapa')">🗺️<br>Mapa</button>
 <button onclick="openPage('favoritos')">❤️<br>Favoritos</button>
 <button onclick="openPage('perfil')">👤<br>Perfil</button>
+ <button onclick="alert('Botão novo funcionando!')">▶<br>Testar</button>
 </div>
 <script>
 // ⚠️ TROCA ESSA URL PELA URL DO TEU SERVIDOR NO RENDER!
