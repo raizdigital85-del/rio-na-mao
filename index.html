@@ -241,8 +241,7 @@ function entrarGratis(){
     perfil = {nome:n, whats:w};
     localStorage.setItem('rio_perfil', JSON.stringify(perfil));
   }
-  if(!perfil.nome || !perfil.whats){ salvarPerfil(); }
-
+perfil = {nome:n, whats:w, email: document.getElementById('loginEmail').value || perfil.email || ''};
   var chaveFim = 'rio_trial_fim_' + w;
   var fimSalvo = parseInt(localStorage.getItem(chaveFim)||'0');
   if(fimSalvo && Date.now() > fimSalvo){ showLock(); return; }
