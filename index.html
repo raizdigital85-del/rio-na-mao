@@ -658,6 +658,28 @@ document.addEventListener('DOMContentLoaded', traduzir);
     if(b) b.classList.remove('admin-hidden');
   }
 })();
+function salvarPerfilEEntrar(){
+  var n = document.getElementById('loginNome').value.trim();
+  var e = document.getElementById('loginEmail').value.trim();
+  var w = document.getElementById('loginWhats').value.trim();
+  if(!n || !e || !w){ alert('Preencha nome, email e WhatsApp'); return; }
+  localStorage.setItem('perfil', JSON.stringify({nome:n, email:e, whats:w}));
+  if(document.getElementById('perfilNome')) document.getElementById('perfilNome').value = n;
+  if(document.getElementById('perfilEmail')) document.getElementById('perfilEmail').value = e;
+  if(document.getElementById('perfilWhats')) document.getElementById('perfilWhats').value = w;
+  document.getElementById('page-login').style.display = 'none';
+  if(typeof showPage === 'function'){ showPage('home'); }
+  else { var h = document.getElementById('page-home'); if(h) h.style.display = 'block'; }
+}
+
+function salvarPerfil(){
+  var n = document.getElementById('perfilNome') ? document.getElementById('perfilNome').value.trim() : '';
+  var e = document.getElementById('perfilEmail') ? document.getElementById('perfilEmail').value.trim() : '';
+  var w = document.getElementById('perfilWhats') ? document.getElementById('perfilWhats').value.trim() : '';
+  if(!n || !e || !w){ alert('Preencha nome, email e WhatsApp'); return; }
+  localStorage.setItem('perfil', JSON.stringify({nome:n, email:e, whats:w}));
+  alert('Perfil salvo!');
+}
 </script>
 
 
