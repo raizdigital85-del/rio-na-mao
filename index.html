@@ -228,34 +228,34 @@ function goBack(){historyStack.pop();let prev=historyStack[historyStack.length-1
 function startFree(){
   if(liberado){
     started=true;hideAll();document.getElementById('menu').style.display='block';document.getElementById('timer').style.display='block';document.getElementById('topbar').style.display='flex';document.getElementById('bottombar').style.display='flex';document.getElementById('backBtn').style.display='block';historyStack=['home','menu'];atualizarTopo();document.getElementById('statusPlano').innerText='PLANO ATIVO - '+planoSalvo;document.getElementById('menuStatus').innerText='✅ SEU PLANO TÁ ATIVO!';window.scrollTo(0,0);return;
-  }
-  var fimSalvo = parseInt(localStorage.getItem('rio_trial_fim')||'0');
-  if(fimSalvo && Date.now() > fimSalvo){ showLock(); return; }
-  var n = (document.getElementById('loginNome').value||perfil.nome||'').trim();
-  var w = (document.getElementById('loginWhats').value||perfil.whats||'').trim();
+function entrarGratis(){
+  var n = (document.getElementById('loginNome').value||'').trim();
+  var w = (document.getElementById('loginWhats').value||'').trim();
   if(!n || !w){
     toast('Pra acessar gratis, preencha Nome e WhatsApp');
     window.scrollTo(0,0);
-    var inp = document.getElementById('loginNome');
-    if(inp) inp.focus();
     return;
   }
+  // SE É CADASTRO NOVO, ZERA TUDO DO ANTIGO
+  if(perfil.whats && perfil.whats !== w){
+    perfil = {nome:n, whats:w};
+    localStorage.setItem('rio_perfil', JSON.stringify(perfil));
+  }
   if(!perfil.nome || !perfil.whats){ salvarPerfil(); }
+
+  var chaveFim = 'rio_trial_fim_' + w;
+  var fimSalvo = parseInt(localStorage.getItem(chaveFim)||'0');
+  if(fimSalvo && Date.now() > fimSalvo){ showLock(); return; }
   if(!fimSalvo){
     fimSalvo = Date.now() + 30*60*1000;
-    localStorage.setItem('rio_trial_fim', String(fimSalvo));
+    localStorage.setItem(chaveFim, String(fimSalvo));
   }
   if(started){ openPage('menu'); return; }
   started=true;
   seconds = Math.floor((fimSalvo - Date.now())/1000);
-  if(seconds<=0){ showLock(); return; }
-  hideAll();document.getElementById('menu').style.display='block';document.getElementById('timer').style.display='block';document.getElementById('topbar').style.display='flex';document.getElementById('bottombar').style.display='flex';document.getElementById('backBtn').style.display='block';historyStack=['home','menu'];atualizarTopo();window.scrollTo(0,0);iniciarVerificacaoAutomatica();
-  clearInterval(timerInterval);
-  timerInterval=setInterval(()=>{
-    seconds = Math.floor((fimSalvo - Date.now())/1000);
-    if(seconds<=0){ seconds=0; clearInterval(timerInterval); showLock(); return; }
-    let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('time').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
-  },1000);
+  openPage('menu');
+  if(!interval){ interval = setInterval(()=>{ if(seconds<=0){ showLock(); return; } seconds--; updateTimer(); }, 1000); }
+}
 }
 function showLock(){if(liberado)return;hideAll();document.getElementById('timer').style.display='none';document.getElementById('backBtn').style.display='none';document.getElementById('bottombar').style.display='none';document.getElementById('lock').style.display='block';window.scrollTo(0,0);}
 // ===== LIBERAÇÃO AUTOMÁTICA - O CORAÇÃO DO SISTEMA =====
