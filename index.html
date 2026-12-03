@@ -682,25 +682,46 @@ document.addEventListener('click', function(e){
   }
 });
 </script>
- <script>
+ 
+<script>
+function liberarGratis(){
+  localStorage.setItem('modo', 'gratis');
+  localStorage.setItem('gratis_inicio', Date.now().toString());
+  document.body.classList.add('gratis-liberado');
+  // Esconde tudo que trava: amarelo, planos travados
+  document.querySelectorAll('div, section').forEach(function(el){
+    var t = el.textContent || '';
+    if(t.indexOf('AGUARDANDO PAGAMENTO') >= 0 && el.children.length < 5){
+      el.style.display = 'none';
+    }
+    if(t.indexOf('ESCOLHA SEU PLANO - TRAVADO') >= 0 && el.children.length < 5){
+      el.style.display = 'none';
+    }
+  });
+  // Mostra o conteúdo e sobe pra cima
+  window.scrollTo(0,0);
+  document.body.style.overflow = 'auto';
+}
 document.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button') : null;
   if(!b) return;
   if(b.textContent.indexOf('ACESSO GRÁTIS') >= 0){
     e.preventDefault();
-    localStorage.setItem('modo', 'gratis');
-    localStorage.setItem('gratis_inicio', Date.now().toString());
-    var els = document.querySelectorAll('div');
-    for(var i=0;i<els.length;i++){
-      if(els[i].textContent.indexOf('AGUARDANDO PAGAMENTO') >= 0){
-        els[i].style.display = 'none';
-      }
-    }
-    alert('ACESSO GRÁTIS LIBERADO! 30 MIN - Pode usar!');
+    liberarGratis();
+    // Repete por 3 segundos pra caixa não voltar
+    var n = 0;
+    var iv = setInterval(function(){
+      liberarGratis();
+      n++;
+      if(n > 6) clearInterval(iv);
+    }, 500);
   }
 });
+// Se já liberou antes, já entra liberado
+if(localStorage.getItem('modo') === 'gratis'){
+  setTimeout(liberarGratis, 500);
+}
 </script>
-
 
 
 
