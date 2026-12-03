@@ -658,37 +658,8 @@ document.addEventListener('DOMContentLoaded', traduzir);
     if(b) b.classList.remove('admin-hidden');
   }
 })();
-function salvarPerfilEEntrar(e){
-  if(e) e.preventDefault();
-  alert('CLICOU! Vou entrar...');
-  var inputs = document.querySelectorAll('input');
-  var vals = [];
-  for(var i=0;i<inputs.length;i++){
-    if(inputs[i].type==='hidden') continue;
-    if(inputs[i].value.trim()!=='') vals.push(inputs[i].value.trim());
-  }
-  localStorage.setItem('perfil', JSON.stringify({nome:vals[0]||'Visitante', email:vals[1]||'', whats:vals[2]||''}));
-    var btn = document.querySelector('button');
-  var box = btn ? btn.closest('div') : null;
-  if(box) box.style.display='none';
-  var todas = document.querySelectorAll('div');
-  for(var i=0;i<todas.length;i++){ if(todas[i].style.display==='none') todas[i].style.display='block'; }
-}
-function salvarPerfil(e){ salvarPerfilEEntrar(e); }
-document.addEventListener('click', function(e){
-  var b = e.target.closest ? e.target.closest('button') : null;
-  if(b && b.textContent.indexOf('ENTRAR E SALVAR')>=0){
-    salvarPerfilEEntrar(e);
-  }
-});
 </script>
- 
 
-    <script>
-function destravar(){localStorage.setItem('modo','gratis');document.querySelectorAll('div,section').forEach(function(el){var t=el.innerText||'';if(t.indexOf('AGUARDANDO PAGAMENTO')>=0&&t.length<300){el.style.display='none';}});document.querySelectorAll('button,a').forEach(function(b){b.disabled=false;b.style.pointerEvents='auto';});window.scrollTo(0,0);}
-document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button,a'):null;if(b&&b.textContent.indexOf('ACESSO GRÁTIS')>=0){destravar();setTimeout(destravar,800);}});
-if(localStorage.getItem('modo')==='gratis'){setTimeout(destravar,800);}
-</script>
 
 
 
