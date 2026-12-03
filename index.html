@@ -668,9 +668,11 @@ function salvarPerfilEEntrar(e){
     if(inputs[i].value.trim()!=='') vals.push(inputs[i].value.trim());
   }
   localStorage.setItem('perfil', JSON.stringify({nome:vals[0]||'Visitante', email:vals[1]||'', whats:vals[2]||''}));
-  var pl = document.getElementById('page-login'); if(pl) pl.style.display='none';
-  var ph = document.getElementById('page-home'); if(ph) ph.style.display='block';
-  if(typeof showPage==='function'){ showPage('home'); }
+    var btn = document.querySelector('button');
+  var box = btn ? btn.closest('div') : null;
+  if(box) box.style.display='none';
+  var todas = document.querySelectorAll('div');
+  for(var i=0;i<todas.length;i++){ if(todas[i].style.display==='none') todas[i].style.display='block'; }
 }
 function salvarPerfil(e){ salvarPerfilEEntrar(e); }
 document.addEventListener('click', function(e){
