@@ -446,8 +446,9 @@ let _w = (perfil.whats || document.getElementById('loginWhats')?.value || '').tr
 let _e = (perfil.email || document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
 if(!_n || !_w || !_e){ alert('👽 Pra ganhar seus 30 MIN GRÁTIS, preenche Nome + WhatsApp + E-mail!'); return; }
 perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
-  let segundosEmail = await checarTrial30Min(_e);
-if(segundosEmail <= 0){ alert('⏰ Seus 30 minutos já acabaram nesse e-mail! Escolhe um plano pra continuar.'); showLock(); return; }
+let segundosEmail = 1800;
+try{ let r = await checarTrial30Min(_e); if(r>0) segundosEmail = r; }catch(e){}
+if(segundosEmail <= 0){ alert('⏰ Seus 30 minutos já acabaram nesse e-mail! Escolhe um plano pra continuar.'); return; }
 seconds = segundosEmail;
  // TRAVA POR APARELHO - 1 trial por celular, não por e-mail
 let fimAparelho = localStorage.getItem('rio_trial_aparelho_fim');
