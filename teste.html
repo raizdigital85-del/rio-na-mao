@@ -1,3 +1,12 @@
-
 <h1>TESTE VERDE</h1>
-<button style="background:#4ade80;color:#000;padding:16px;border-radius:12px;font-size:18px;font-weight:900;border:none" onclick="alert('BOTAO VERDE FUNCIONOU')">✅ ENTRAR E SALVAR MEU PERFIL</button>
+<input id="nome" placeholder="Seu nome" style="padding:12px;font-size:18px">
+<br><br>
+<button style="background:#4ade80;color:#000;padding:16px;border-radius:12px;font-size:18px;font-weight:900;border:none" onclick="salvar()">✅ ENTRAR E SALVAR MEU PERFIL</button>
+<script>
+function salvar(){
+  var n = document.getElementById('nome').value;
+  localStorage.setItem('meu_nome', n);
+  alert('SALVO! Nome: ' + n);
+}
+</script>
+
