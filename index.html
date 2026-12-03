@@ -98,8 +98,7 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <div class="plan" style="border:3px solid #ff00cc"><h3>PLANO B - COM DESCONTO</h3><div class="price">R$ 34,99</div><button class="btn-pay" onclick="abrirPagamento('B_DESC','34,99')">QUERO COM DESCONTO</button></div>
 <div class="plan" style="border:3px solid #ff00cc"><h3>PLANO C - COM DESCONTO</h3><div class="price">R$ 89,99</div><button class="btn-pay" onclick="abrirPagamento('C_DESC','89,99')">QUERO COM DESCONTO</button></div>
 <div class="space-box"><h2>👽 SPACE 4:20 HEADSHOP</h2><p>📍Orla de Copacabana Posto 4 , Rio de Janeiro - RJ</p><p>🔥 Headshop • Tabacaria • Acessórios</p><p>⭐ 4.9 - Lado do quiosque Nativo</p><br><a href="https://www.google.com/maps/search/?api=1&query=Space+420+Headshop+Catete+Rio+de+Janeiro" target="_blank">📍 VER NO MAPA</a></div>
-<button class="btn-green" onclick="document.getElementById('formulario').scrollIntoView({behavior:'smooth'});alert('Por favor, preencha o formulário pra você ganhar acesso grátis')">▶ Testar</button>
-</div></div>
+<button class="btn-green" onclick="alert('Por favor, preencha o formulário pra você ganhar acesso grátis'); if(typeof startFree==='function'){startFree()}">▶ Testar</button>
 <div id="menu" style="display:none;padding:80px 15px 10px">
 <h2>🔓 VOCÊ ESTÁ NO MODO GRÁTIS</h2><p style="color:#00ff88;font-weight:bold" id="menuStatus">Aproveita!</p>
 <div id="embaMenuBox" class="emba-box emba-hidden"><div class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</div><p style="color:#ffcc00;font-weight:900">Seu código: XANDAO10</p><button class="btn-green" onclick="openPage('embaixador')">📱 MEU QR DE EMBAIXADOR</button><p style="color:#ccc;font-size:13px">Mostra em tela cheia pro turista escanear na praia. Sem papel!</p></div>
