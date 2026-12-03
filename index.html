@@ -658,29 +658,25 @@ document.addEventListener('DOMContentLoaded', traduzir);
     if(b) b.classList.remove('admin-hidden');
   }
 })();
-function salvarPerfilEEntrar(){
+function salvarPerfilEEntrar(e){
+  if(e) e.preventDefault();
+  alert('CLICOU! Vou entrar...');
   var inputs = document.querySelectorAll('input');
   var vals = [];
   for(var i=0;i<inputs.length;i++){
     if(inputs[i].type==='hidden') continue;
-    if(inputs[i].offsetParent===null) continue;
     if(inputs[i].value.trim()!=='') vals.push(inputs[i].value.trim());
   }
-  var n = vals[0]||'Visitante';
-  var e = vals[1]||'';
-  var w = vals[2]||'';
-  localStorage.setItem('perfil', JSON.stringify({nome:n, email:e, whats:w}));
+  localStorage.setItem('perfil', JSON.stringify({nome:vals[0]||'Visitante', email:vals[1]||'', whats:vals[2]||''}));
   var pl = document.getElementById('page-login'); if(pl) pl.style.display='none';
   var ph = document.getElementById('page-home'); if(ph) ph.style.display='block';
   if(typeof showPage==='function'){ showPage('home'); }
 }
-function salvarPerfil(){ salvarPerfilEEntrar(); }
-document.addEventListener('DOMContentLoaded', function(){
-  var btns = document.querySelectorAll('button');
-  for(var i=0;i<btns.length;i++){
-    if(btns[i].textContent.indexOf('ENTRAR E SALVAR')>=0){
-      btns[i].onclick = salvarPerfilEEntrar;
-    }
+function salvarPerfil(e){ salvarPerfilEEntrar(e); }
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button') : null;
+  if(b && b.textContent.indexOf('ENTRAR E SALVAR')>=0){
+    salvarPerfilEEntrar(e);
   }
 });
 </script>
