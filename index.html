@@ -659,27 +659,31 @@ document.addEventListener('DOMContentLoaded', traduzir);
   }
 })();
 function salvarPerfilEEntrar(){
-  var n = document.getElementById('loginNome').value.trim();
-  var e = document.getElementById('loginEmail').value.trim();
-  var w = document.getElementById('loginWhats').value.trim();
+  var inputs = document.querySelectorAll('#page-login input, input');
+  var n='', e='', w='';
+  for(var i=0;i<inputs.length;i++){
+    var p = (inputs[i].placeholder||'').toLowerCase();
+    var id = (inputs[i].id||'').toLowerCase();
+    if(p.indexOf('nome')>=0 || id.indexOf('nome')>=0) n = inputs[i].value.trim();
+    if(p.indexOf('e-mail')>=0 || p.indexOf('email')>=0 || id.indexOf('email')>=0) e = inputs[i].value.trim();
+    if(p.indexOf('whats')>=0 || id.indexOf('whats')>=0) w = inputs[i].value.trim();
+  }
   if(!n || !e || !w){ alert('Preencha nome, email e WhatsApp'); return; }
   localStorage.setItem('perfil', JSON.stringify({nome:n, email:e, whats:w}));
-  if(document.getElementById('perfilNome')) document.getElementById('perfilNome').value = n;
-  if(document.getElementById('perfilEmail')) document.getElementById('perfilEmail').value = e;
-  if(document.getElementById('perfilWhats')) document.getElementById('perfilWhats').value = w;
-  document.getElementById('page-login').style.display = 'none';
-  if(typeof showPage === 'function'){ showPage('home'); }
-  else { var h = document.getElementById('page-home'); if(h) h.style.display = 'block'; }
+  var pl = document.getElementById('page-login'); if(pl) pl.style.display='none';
+  var ph = document.getElementById('page-home'); if(ph) ph.style.display='block';
+  if(typeof showPage==='function'){ showPage('home'); }
 }
-
-function salvarPerfil(){
-  var n = document.getElementById('perfilNome') ? document.getElementById('perfilNome').value.trim() : '';
-  var e = document.getElementById('perfilEmail') ? document.getElementById('perfilEmail').value.trim() : '';
-  var w = document.getElementById('perfilWhats') ? document.getElementById('perfilWhats').value.trim() : '';
-  if(!n || !e || !w){ alert('Preencha nome, email e WhatsApp'); return; }
-  localStorage.setItem('perfil', JSON.stringify({nome:n, email:e, whats:w}));
-  alert('Perfil salvo!');
-}
+function salvarPerfil(){ salvarPerfilEEntrar(); }
+// cola sozinho no botão, mesmo se o nome estiver errado
+document.addEventListener('DOMContentLoaded', function(){
+  var btns = document.querySelectorAll('button');
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].textContent.indexOf('ENTRAR E SALVAR')>=0){
+      btns[i].onclick = salvarPerfilEEntrar;
+    }
+  }
+});
 </script>
 
 
