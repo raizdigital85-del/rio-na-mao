@@ -682,6 +682,24 @@ document.addEventListener('click', function(e){
   }
 });
 </script>
+ <script>
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button') : null;
+  if(!b) return;
+  if(b.textContent.indexOf('ACESSO GRÁTIS') >= 0){
+    e.preventDefault();
+    localStorage.setItem('modo', 'gratis');
+    localStorage.setItem('gratis_inicio', Date.now().toString());
+    var els = document.querySelectorAll('div');
+    for(var i=0;i<els.length;i++){
+      if(els[i].textContent.indexOf('AGUARDANDO PAGAMENTO') >= 0){
+        els[i].style.display = 'none';
+      }
+    }
+    alert('ACESSO GRÁTIS LIBERADO! 30 MIN - Pode usar!');
+  }
+});
+</script>
 
 
 
