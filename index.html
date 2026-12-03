@@ -659,23 +659,22 @@ document.addEventListener('DOMContentLoaded', traduzir);
   }
 })();
 function salvarPerfilEEntrar(){
-  var inputs = document.querySelectorAll('#page-login input, input');
-  var n='', e='', w='';
+  var inputs = document.querySelectorAll('input');
+  var vals = [];
   for(var i=0;i<inputs.length;i++){
-    var p = (inputs[i].placeholder||'').toLowerCase();
-    var id = (inputs[i].id||'').toLowerCase();
-    if(p.indexOf('nome')>=0 || id.indexOf('nome')>=0) n = inputs[i].value.trim();
-    if(p.indexOf('e-mail')>=0 || p.indexOf('email')>=0 || id.indexOf('email')>=0) e = inputs[i].value.trim();
-    if(p.indexOf('whats')>=0 || id.indexOf('whats')>=0) w = inputs[i].value.trim();
+    if(inputs[i].type==='hidden') continue;
+    if(inputs[i].offsetParent===null) continue;
+    if(inputs[i].value.trim()!=='') vals.push(inputs[i].value.trim());
   }
-  if(!n || !e || !w){ alert('Preencha nome, email e WhatsApp'); return; }
+  var n = vals[0]||'Visitante';
+  var e = vals[1]||'';
+  var w = vals[2]||'';
   localStorage.setItem('perfil', JSON.stringify({nome:n, email:e, whats:w}));
   var pl = document.getElementById('page-login'); if(pl) pl.style.display='none';
   var ph = document.getElementById('page-home'); if(ph) ph.style.display='block';
   if(typeof showPage==='function'){ showPage('home'); }
 }
 function salvarPerfil(){ salvarPerfilEEntrar(); }
-// cola sozinho no botão, mesmo se o nome estiver errado
 document.addEventListener('DOMContentLoaded', function(){
   var btns = document.querySelectorAll('button');
   for(var i=0;i<btns.length;i++){
