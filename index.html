@@ -21,7 +21,8 @@ body{background:#111;color:white}
 .preto{background:#111;padding:22px 16px 30px;text-align:center}
 .preto h2{font-size:24px;line-height:1.25;font-weight:900}
 .preto h2 span{font-size:26px}
-.qr-grande{background:white;padding:14px;border-radius:2px;max-width:320px;margin:20px auto 0}
+.qr-grande{background:white;padding:10px;border-radius:2px;max-width:260px;margin:12px auto 0}
+.btn-entrar-gratis{background:#00FF88;color:#111;border:0;width:100%;max-width:260px;padding:13px;border-radius:12px;font-weight:900;font-size:15px;margin:14px auto 0;cursor:pointer;display:block}
 .qr-grande img{width:100%;display:block}
 .texto-baixo{font-size:17px;line-height:1.45;font-weight:bold;margin-top:18px;color:white}
 .texto-oficial{font-size:14px;line-height:1.5;color:#ccc;margin-top:16px}
@@ -47,7 +48,7 @@ body{background:#111;color:white}
 <div id="home">
   <!-- TOPO COLORIDO IGUAL ORIGINAL -->
   <div class="topo">
-    <button class="btn-tocar" onclick="ativarGratis()">🎵 TOCAR</button>
+    <button class="btn-tocar" onclick="tocarMusica()">🎵 TOCAR</button>
     <h1>🌴 RIO TA NA MÃO<br>DIGITAL 👽</h1>
     <p class="sub">Seu guia turístico<br>digital na palma<br>da mão</p>
     <p class="pills">Hospedagens • Festas • Gastronomia • Praias •<br>Turismo • Tatoo • DESCONTOS</p>
@@ -58,6 +59,7 @@ body{background:#111;color:white}
   <div class="preto">
     <h2>COM O MESMO VALOR DE UMA<br>CAIPIRINHA, VOCÊ ASSINA<br>NOSSO PLANO <span>🍹</span></h2>
 
+   <button class="btn-entrar-gratis" onclick="ativarGratis()">👉 CLIQUE AQUI PARA ENTRAR GRÁTIS</button>
     <div class="qr-grande">
 <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fraizdigital85-del.github.io%2Frio-na-mao%2F" alt="QR Code Oficial">
     </div>
@@ -108,7 +110,10 @@ let segundos = 30*60;
 let intervalo = null;
 let modo = "MODO GRÁTIS - TESTE";
 function formatar(s){let m=Math.floor(s/60);let ss=s%60;return (m<10?"0"+m:m)+":"+(ss<10?"0"+ss:ss);}
-function ativarGratis(){
+function tocarMusica(){
+  alert("🎵 TOCANDO...");
+}
+  function ativarGratis(){
   modo="MODO GRÁTIS - TESTE";
   document.getElementById('barra').style.display='block';
   document.getElementById('status').style.display='block';
