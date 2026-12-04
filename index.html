@@ -14,7 +14,7 @@
 .hero{background:#000;text-align:center;padding:16px 12px}
 .hero h2{font-size:20px;line-height:1.25;margin:0}
 .hero p{margin:10px 0}.w{color:#fff;font-weight:700}.g{color:#ccc}.verde{color:#22ff88;font-weight:900}.amarelo{color:#ffeb3b;font-weight:900}
-.btn-verde{display:block;width:92%;max-width:520pfx;margin:14px auto;background:#2eff7a;color:#000;border:none;border-radius:12px;padding:16px 12px;font-weight:900;font-size:17px;cursor:pointer;text-align:center}
+.btn-verde{display:block;width:92%;max-width:520pffx;margin:14px auto;background:#2eff7a;color:#000;border:none;border-radius:12px;padding:16px 12px;font-weight:900;font-size:17px;cursor:pointer;text-align:center}
 .qrbox{background:#fff;color:#000;border-radius:16px;max-width:420px;margin:16px auto;padding:14px;text-align:center}
 .qrbox img{width:260px;max-width:85%}
 input,select{width:92%;max-width:520px;display:block;margin:8px auto;padding:14px;border:1.5px solid #2eff7a;border-radius:10px;background:#000;color:#fff;font-size:15px;outline:none}
@@ -290,11 +290,7 @@ async function startFree(){
     entradaLiberada=true; iniciarTimer(fimRetomar); openPage('page-menu');
     return;
   }
-  if(alienJaUsouTrial()){
-    travarBotaoEntrar();
-    mostrarTravaAparelho(); // "Você já usou seus 30 minutos grátis neste aparelho."
-    return; // parar por aqui, nao deixar preencher, nao deixar trocar dados para burlar
-  }
+  
   // PASSO 1b: NAO usou = mostrar o aviso e abrir o formulario na hora.
   const nome=document.getElementById('nome').value.trim();
   const email=document.getElementById('email').value.trim().toLowerCase();
