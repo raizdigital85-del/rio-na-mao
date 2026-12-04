@@ -293,11 +293,7 @@ async function startFree(){
   
   // PASSO 1b: NAO usou = mostrar o aviso e abrir o formulario na hora.
   const nome=document.getElementById('nome').value.trim();
-  const email=document.getElementById('email').value.trim().toLowerCase();
-  const whats=document.getElementById('whats').value.trim();
-  if(!nome||!email||!email.includes('@')||!whats||whats.replace(/\D/g,'').length<10){
-    mostrarAvisoFormulario();
-    return;
+
   }
   // TRAVA NO SUPABASE - OBRIGATORIA, ANTES de liberar:
   // consulta trial_usage usando CELULAR ou E-MAIL como user_id.
