@@ -89,6 +89,12 @@ table{width:100%;font-size:13px}td,th{border-bottom:1px solid #222;padding:6px;t
 <div id="embaHome" class="emba-hidden"><div class="emba-box"><span class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</span><p>Seu código: <b>XANDAO10</b></p><button class="btn-verde" onclick="openPage('page-embaixador')">📱 MEU QR DE EMBAIXADOR</button><p class="small" style="color:#fff">Mostra em tela cheia pro turista escanear na praia. Sem papel!</p></div></div>
 <div style="text-align:center"><button onclick="compartilharApp()" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:10px 16px">📤 COMPARTILHAR APP</button></div>
 </div>
+  <div style="display:flex;gap:8px;overflow-x:auto;padding:10px 0;white-space:nowrap">
+  <button onclick="openPage('page-home')" style="padding:8px 16px;border-radius:20px;border:none;background:#007bff;color:white">Todos</button>
+  <button onclick="openPage('page-artesanato')" style="padding:8px 16px;border-radius:20px;border:1px solid #ccc;background:white">Artesanato</button>
+  <button onclick="openPage('page-praias')" style="padding:8px 16px;border-radius:20px;border:1px solid #ccc;background:white">Praias</button>
+  <button onclick="openPage('page-passeios')" style="padding:8px 16px;border-radius:20px;border:1px solid #ccc;background:white">Passeios</button>
+</div>
 
 <!-- MENU -->
 <div id="page-menu" class="page">
@@ -481,32 +487,5 @@ function init(){
 init();
 </script>
 
-</script>
-<script>
-<!-- ABAS RECRIADAS -->
-<div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center; padding:10px; background:#fff;">
-  <button onclick="showTab('artesanato')">Artesanato</button>
-  <button onclick="showTab('comer')">Onde Comer</button>
-  <button onclick="showTab('festas')">Festas</button>
-  <button onclick="showTab('hospedagens')">Hospedagens</button>
-  <button onclick="showTab('tattoo')">Tattoo</button>
-  <button onclick="showTab('turistico')">Turístico</button>
-  <button onclick="showTab('praias')">Praias</button>
-</div>
-
-<div id="tab-artesanato" class="aba">Aqui vai o Artesanato - Juninho Rasta<br><img src="junior-1.jpg" style="width:100%; border-radius:10px;"></div>
-<div id="tab-comer" class="aba" style="display:none;">Aqui vai Onde Comer</div>
-<div id="tab-festas" class="aba" style="display:none;">Aqui vai Festas</div>
-<div id="tab-hospedagens" class="aba" style="display:none;">Aqui vai Hospedagens</div>
-<div id="tab-tattoo" class="aba" style="display:none;">Aqui vai Tattoo</div>
-<div id="tab-turistico" class="aba" style="display:none;">Aqui vai Turístico</div>
-<div id="tab-praias" class="aba" style="display:none;">Aqui vai Praias</div>
-
-<script>
-function showTab(nome){
-  document.querySelectorAll('.aba').forEach(a => a.style.display = 'none');
-  document.getElementById('tab-' + nome).style.display = 'block';
-}
-</script>
 </body>
 </html> 
