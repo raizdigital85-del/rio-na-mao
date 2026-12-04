@@ -7,69 +7,145 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#111;color:white;padding-bottom:30px}
+.barra-topo{display:none;background:#E53935;padding:10px 12px;text-align:center;font-weight:900;font-size:15px}
+.barra-topo span{background:#111;padding:3px 10px;border-radius:12px}
+.status{display:none;background:#222;padding:10px 12px;text-align:center;font-size:12px;border-bottom:1px solid #333}
+.status b{color:#00FF88}
 .topo{background:linear-gradient(90deg,#00FF88,#00D4FF,#8A2BE2,#FF00AA);padding:22px 14px;text-align:center;color:#111}
 .topo h1{font-size:26px;line-height:1.1}
 .topo p{font-size:13px;margin-top:8px;font-weight:bold}
-.btn-preto{background:#111;color:#00FF88;border:0;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:12px}
+.btn-preto{background:#111;color:#00FF88;border:0;padding:11px 18px;border-radius:20px;font-weight:bold;margin-top:12px;cursor:pointer}
 .meio{padding:20px 14px;text-align:center}
 .meio h2{font-size:20px;line-height:1.3}
 .meio p{font-size:13px;color:#ccc;margin-top:10px;line-height:1.5}
 .verde{color:#00FF88;font-weight:bold}
-.btn-verde{background:#00FF88;color:#111;border:0;width:100%;max-width:360px;padding:16px;border-radius:12px;font-weight:900;font-size:16px;margin:16px 0}
+.btn-verde{background:#00FF88;color:#111;border:0;width:100%;max-width:360px;padding:16px;border-radius:12px;font-weight:900;font-size:16px;margin:16px 0;cursor:pointer}
 .qr{background:white;color:#111;border-radius:14px;max-width:320px;margin:0 auto;padding:14px}
 .qr-box{width:180px;height:180px;background:#eee;margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:50px}
-.titulo{text-align:center;margin:26px 0 12px;font-size:21px;font-weight:900;color:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
-.card{background:white;color:#111;border-radius:16px;padding:18px 8px;text-align:center;cursor:pointer}
-.card .emoji{font-size:38px;display:block}
-.card b{font-size:13px;display:block;margin-top:8px;line-height:1.2}
+.aviso-modo{display:none;background:#222;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:14px 10px 0;text-align:center}
+.aviso-modo h3{font-size:16px}
+.aviso-modo p{font-size:12.5px;color:#ccc;margin-top:6px;line-height:1.4}
+.titulo{text-align:center;margin:22px 0 12px;font-size:19px;font-weight:900}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+.pilula{background:#111;color:white;border:1.5px solid #00FF88;border-radius:20px;padding:9px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+.pilula:active{background:#00FF88;color:#111}
 .pagina{display:none;padding:16px;background:#111;min-height:100vh}
 .voltar{background:white;border:0;padding:10px 16px;border-radius:20px}
 .vazio{background:#222;border:2px dashed #00FF88;border-radius:14px;padding:30px 14px;text-align:center;color:#ccc;margin-top:16px}
+.info-aba{background:#222;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;color:#ccc;line-height:1.5}
 </style>
 </head>
 <body>
+
+<!-- BARRA QUE APARECE NO MODO GRÁTIS -->
+<div id="barra" class="barra-topo">⏰ TEMPO GRÁTIS: <span id="timer">30:00</span> | ✅ 🎵 TOCAR</div>
+<div id="status" class="status">🟢 ONLINE | <b id="status-plano">ATIVO - PLANO ATIVO - MANUAL</b> | MODO: <b id="status-modo">VISITANTE</b></div>
+
 <div id="home">
   <div class="topo">
     <h1>🌴 RIO TA NA MÃO<br>DIGITAL 👽</h1>
     <p>Seu guia turístico digital na palma da mão<br>Hospedagens • Festas • Gastronomia • Praias • Turismo • Tattoo • DESCONTOS</p>
-    <button class="btn-preto">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
+    <button class="btn-preto" onclick="ativarGratis()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
   </div>
+
   <div class="meio">
     <h2>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹<br>É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.</h2>
     <p>O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
     <p class="verde">Praias • Festas • Baile Funk • Onde Comer • Hospedagem • Turísticos • Quiosques • Mapa • Passeio com Guia</p>
     <p style="color:#FFD700;font-weight:bold">🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!</p>
     <p>Usa o cupom <b style="color:#00FF88">ALIEN50</b> e paga metade: Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99. Desconto de outro planeta 👽</p>
-    <button class="btn-verde">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
+    <button class="btn-verde" onclick="assinar()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
     <div class="qr"><b>📱 SCAN ME</b><div class="qr-box">⬛ QR CODE ⬛</div></div>
   </div>
 
+  <!-- AVISO QUE APARECE QUANDO ENTRA NO MODO GRÁTIS -->
+  <div id="aviso" class="aviso-modo">
+    <h3>🔒 VOCÊ ESTÁ NO MODO GRÁTIS</h3>
+    <p>✅ <b style="color:#00FF88">SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>
+    Você tem <b id="aviso-tempo">30 minutos</b> para testar tudo.<br>
+    Quando acabar, é só assinar para continuar usando.</p>
+  </div>
+
   <div class="titulo">🌴 O QUE VOCÊ QUER HOJE?</div>
-  <div class="grid">
-    <div class="card" onclick="abrir('Praias')"><span class="emoji">🏖️</span><b>PRAIAS</b></div>
-    <div class="card" onclick="abrir('Festas')"><span class="emoji">🎉</span><b>FESTAS</b></div>
-    <div class="card" onclick="abrir('Baile Funk')"><span class="emoji">🔥</span><b>BAILE FUNK</b></div>
-    <div class="card" onclick="abrir('Onde Comer')"><span class="emoji">🍽️</span><b>ONDE COMER</b></div>
-    <div class="card" onclick="abrir('Hospedagem')"><span class="emoji">🏨</span><b>HOSPEDAGEM</b></div>
-    <div class="card" onclick="abrir('Lugares Turísticos')"><span class="emoji">📸</span><b>LUGARES TURÍSTICOS</b></div>
-    <div class="card" onclick="abrir('Tattoo')"><span class="emoji">💉</span><b>TATTOO</b></div>
-    <div class="card" onclick="abrir('Artesanatos da Orla de Copa')"><span class="emoji">🎨</span><b>ARTESANATOS DA ORLA DE COPA</b></div>
-    <div class="card" onclick="abrir('Onde Não Ir')"><span class="emoji">🚫</span><b>ONDE NÃO IR</b></div>
-    <div class="card" onclick="abrir('Oficiais Trancistas de Copacabana')"><span class="emoji">💇‍♀️</span><b>OFICIAIS TRANCISTAS DE COPACABANA</b></div>
-    <div class="card" onclick="abrir('Lanche / Café da Orla')"><span class="emoji">☕</span><b>LANCHE / CAFÉ DA ORLA</b></div>
+  <div class="pilulas">
+    <button class="pilula" onclick="abrir('Praias')">🏖️ Praias</button>
+    <button class="pilula" onclick="abrir('Festas')">🎉 Festas</button>
+    <button class="pilula" onclick="abrir('Baile Funk')">🔥 Baile Funk</button>
+    <button class="pilula" onclick="abrir('Onde Comer')">🍽️ Onde Comer</button>
+    <button class="pilula" onclick="abrir('Hospedagem')">🏨 Hospedagem</button>
+    <button class="pilula" onclick="abrir('Lugares Turísticos')">📸 Lugares Turísticos</button>
+    <button class="pilula" onclick="abrir('Tattoo')">💉 Tattoo</button>
+    <button class="pilula" onclick="abrir('Artesanatos da Orla de Copa')">🎨 Artesanatos da Orla de Copa</button>
+    <button class="pilula" onclick="abrir('Onde Não Ir')">🚫 Onde Não Ir</button>
+    <button class="pilula" onclick="abrir('Oficiais Trancistas de Copacabana')">💇‍♀️ Oficiais Trancistas de Copacabana</button>
+    <button class="pilula" onclick="abrir('Lanche / Café da Orla')">☕ Lanche / Café da Orla</button>
   </div>
 </div>
 
 <div id="pagina" class="pagina">
   <button class="voltar" onclick="voltar()">⬅ Voltar</button>
   <h2 id="titulo-pagina" style="margin-top:14px"></h2>
+  <div class="info-aba" id="info-aba"></div>
   <div class="vazio">📂 Aba vazia por enquanto.<br><br>Depois a gente coloca o conteúdo aqui.</div>
 </div>
 
 <script>
-function abrir(n){document.getElementById('home').style.display='none';document.getElementById('pagina').style.display='block';document.getElementById('titulo-pagina').innerText=n;window.scrollTo(0,0)}
-function voltar(){document.getElementById('pagina').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+let segundos = 30*60;
+let intervalo = null;
+let modo = "VISITANTE";
+
+function formatar(s){
+  let m = Math.floor(s/60);
+  let ss = s%60;
+  return (m<10?"0"+m:m)+":"+(ss<10?"0"+ss:ss);
+}
+
+function ativarGratis(){
+  modo = "MODO GRÁTIS";
+  document.getElementById('barra').style.display='block';
+  document.getElementById('status').style.display='block';
+  document.getElementById('aviso').style.display='block';
+  document.getElementById('status-modo').innerText = "MODO GRÁTIS - TESTE";
+  document.getElementById('status-plano').innerText = "ATIVO - PLANO ATIVO - MANUAL";
+  if(!intervalo){
+    intervalo = setInterval(()=>{
+      segundos--;
+      document.getElementById('timer').innerText = formatar(segundos);
+      if(segundos<=0){
+        clearInterval(intervalo);
+        alert("⏰ Seu tempo grátis acabou! Assine para continuar usando sem travar.");
+      }
+    },1000);
+  }
+  window.scrollTo(0,0);
+  alert("✅ MODO GRÁTIS ATIVADO!\nVocê tem 30 minutos para testar tudo sem travar.");
+}
+
+function assinar(){
+  modo = "ASSINADO";
+  document.getElementById('barra').style.display='block';
+  document.getElementById('barra').innerHTML = "✅ PLANO ASSINADO | 🟢 ONLINE | 🎵 TOCAR";
+  document.getElementById('barra').style.background = "#00AA55";
+  document.getElementById('status').style.display='block';
+  document.getElementById('status-modo').innerText = "PLANO ASSINADO ✅";
+  document.getElementById('status-plano').innerText = "ATIVO - PLANO ASSINADO";
+  document.getElementById('aviso').style.display='block';
+  document.getElementById('aviso').innerHTML = "<h3>✅ VOCÊ ESTÁ COM PLANO ASSINADO</h3><p>🟢 <b style='color:#00FF88'>SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você está online e com acesso total.</p>";
+  alert("✅ PLANO ASSINADO!\nAgora você está com acesso total, sem limite de tempo.");
+}
+
+function abrir(n){
+  document.getElementById('home').style.display='none';
+  document.getElementById('pagina').style.display='block';
+  document.getElementById('titulo-pagina').innerText = n;
+  document.getElementById('info-aba').innerHTML = "🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";
+  window.scrollTo(0,0);
+}
+function voltar(){
+  document.getElementById('pagina').style.display='none';
+  document.getElementById('home').style.display='block';
+  window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
