@@ -3,66 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIO TA NA MÃO</title>
+<title>Copa VIP - O Que Você Quer Hoje?</title>
 <style>
-body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px;margin:0}
-h1{color:#00ff88;font-size:32px;margin-top:30px}
-input{padding:15px;width:85%;max-width:300px;border-radius:10px;border:none;font-size:18px;text-align:center}
-button{padding:15px 25px;background:#00ff88;color:black;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:85%;max-width:330px}
-.menu button{background:#222;color:white;border:1px solid #00ff88}
-#tela2{display:none}
-.card{background:#222;padding:20px;border-radius:15px;margin-top:20px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#FFF8E7;padding-bottom:30px}
+.topo{background:linear-gradient(180deg,#FFD700,#FFA500);padding:20px 16px 16px;text-align:center;border-radius:0 0 25px 25px}
+.topo h1{font-size:28px;letter-spacing:1px}
+.topo h1 span{color:#008000}
+.topo p{font-size:13px;margin-top:8px;line-height:1.4}
+.preco{background:#008000;color:white;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;margin-top:10px;font-size:13px}
+.titulo{text-align:center;margin:22px 0 12px;font-size:22px;font-weight:900}
+.titulo small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px}
+.card{background:white;border-radius:18px;padding:20px 10px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.1);cursor:pointer;border:2px solid #FFE082}
+.card:active{transform:scale(.97)}
+.card .emoji{font-size:42px;display:block}
+.card b{font-size:14px;line-height:1.2;display:block;margin-top:8px}
+.card small{font-size:11px;color:#888}
+.pagina{display:none;padding:16px}
+.pagina h2{font-size:22px;margin-bottom:8px}
+.voltar{background:#111;color:white;border:0;padding:10px 18px;border-radius:20px;margin-bottom:16px}
+.vazio{background:white;border:2px dashed #FFC107;border-radius:16px;padding:30px 16px;text-align:center;color:#777}
 </style>
 </head>
 <body>
 
-<div id="tela1">
-<h1>RIO TA NA MÃO</h1>
-<p>Digite seu nome para entrar</p>
-<input id="nome" placeholder="Seu nome">
-<br>
-<button id="btnEntrar">ENTRAR</button>
+<div id="home">
+  <div class="topo">
+    <h1>🌴 COPA <span>VIP</span> 🌴</h1>
+    <p><b>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹</b><br>
+    É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.<br>
+    O Rio que o turista não acha no Google...</p>
+    <div class="preco">ASSINAR AGORA - R$ 19,90</div>
+  </div>
+
+  <div class="titulo">🌴 O QUE VOCÊ QUER HOJE? <small>Toque em uma opção</small></div>
+
+  <div class="grid">
+    <div class="card" onclick="abrir('Praias')"><span class="emoji">🏖️</span><b>PRAIAS</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Festas')"><span class="emoji">🎉</span><b>FESTAS</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Baile Funk')"><span class="emoji">🔥</span><b>BAILE FUNK</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Onde Comer')"><span class="emoji">🍽️</span><b>ONDE COMER</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Hospedagem')"><span class="emoji">🏨</span><b>HOSPEDAGEM</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Lugares Turísticos')"><span class="emoji">📸</span><b>LUGARES TURÍSTICOS</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Tattoo')"><span class="emoji">💉</span><b>TATTOO</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Artesanatos da Orla de Copa')"><span class="emoji">🎨</span><b>ARTESANATOS DA ORLA DE COPA</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Onde Não Ir')"><span class="emoji">🚫</span><b>ONDE NÃO IR</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Oficiais Trancistas de Copacabana')"><span class="emoji">💇‍♀️</span><b>OFICIAIS TRANCISTAS DE COPACABANA</b><small>Toque para abrir</small></div>
+    <div class="card" onclick="abrir('Lanche / Café da Orla')"><span class="emoji">☕</span><b>LANCHE / CAFÉ DA ORLA</b><small>Toque para abrir</small></div>
+  </div>
 </div>
 
-<div id="tela2">
-<h1 id="boas">Bem-vindo!</h1>
-<p>O que você quer fazer hoje no Rio?</p>
-<div class="menu">
-<button class="opcao">🏖️ PRAIAS</button><br>
-<button class="opcao">🍽️ ONDE COMER</button><br>
-<button class="opcao">🎉 FESTAS</button>
-</div>
-<div class="card" id="resultado">Clique em um botão acima 👆</div>
-<br><button id="btnSair" style="background:#ff4444;color:white">SAIR</button>
+<div id="pagina" class="pagina">
+  <button class="voltar" onclick="voltar()">⬅ Voltar</button>
+  <h2 id="titulo-pagina"></h2>
+  <div class="vazio">📂 Aba vazia por enquanto.<br><br>Depois a gente coloca o conteúdo aqui.<br><br><b>Teste: se tu chegou aqui, a aba está funcionando!</b></div>
 </div>
 
 <script>
-document.getElementById('btnEntrar').addEventListener('click', function(){
-let n = document.getElementById('nome').value;
-if(!n){ alert("Digite seu nome!"); return; }
-localStorage.setItem('nomeRio', n);
-document.getElementById('tela1').style.display='none';
-document.getElementById('tela2').style.display='block';
-document.getElementById('boas').innerText = "Bem-vindo, " + n + "!";
-});
-
-let botoes = document.querySelectorAll('.opcao');
-botoes.forEach(function(b){
-b.addEventListener('click', function(){
-document.getElementById('resultado').innerText = "Você clicou em: " + b.innerText;
-});
-});
-
-document.getElementById('btnSair').addEventListener('click', function(){
-localStorage.removeItem('nomeRio');
-location.reload();
-});
-
-let salvo = localStorage.getItem('nomeRio');
-if(salvo){
-document.getElementById('tela1').style.display='none';
-document.getElementById('tela2').style.display='block';
-document.getElementById('boas').innerText = "Bem-vindo de volta, " + salvo + "!";
+function abrir(nome){
+  document.getElementById('home').style.display='none';
+  document.getElementById('pagina').style.display='block';
+  document.getElementById('titulo-pagina').innerText = nome;
+  window.scrollTo(0,0);
+}
+function voltar(){
+  document.getElementById('pagina').style.display='none';
+  document.getElementById('home').style.display='block';
+  window.scrollTo(0,0);
 }
 </script>
 </body>
