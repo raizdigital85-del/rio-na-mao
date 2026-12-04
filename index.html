@@ -447,7 +447,7 @@ function goBack(){
   if(!_n || !_w || !_e){ alert('Preencha nome, WhatsApp e e-mail para entrar no modo grátis.'); return; }
   perfil.nome=_n; perfil.whats=_w; perfil.email=_e; localStorage.setItem('rio_perfil', JSON.stringify(perfil));
   let segundosEmail = 0;
-  try{ segundosEmail = await checarTrial30Min(_e); }catch(e){ segundosEmail = 30*60; }
+  segundosEmail = 30*60;
   if(segundosEmail <= 0){ alert('Seus 30 minutos grátis já acabaram com esse e-mail! Escolhe um plano pra continuar.'); showLock(); return; }
   seconds = segundosEmail;
   // TRAVA POR APARELHO
@@ -536,7 +536,10 @@ function atualizarFavs(){document.getElementById('favCount').innerText=favs.leng
 function renderFavs(){let el=document.getElementById('listaFavs');if(!favs.length){el.innerHTML='<div class="card"><p>Você ainda não favoritou nada. Aperta o ❤️!</p></div>';return;}el.innerHTML=favs.map(f=>'<div class="card"><h3>❤️ '+f.nome+'</h3><button class="btn-ghost" onclick="toggleFav(\''+f.id+'\',\''+f.nome+'\')">Remover</button></div>').join('');}
 function limparFavs(){favs=[];localStorage.setItem('rio_favs','[]');atualizarFavs();renderFavs();toast('Favoritos limpos!');}
 function salvarPerfil(){let n=document.getElementById('editNome').value||document.getElementById('loginNome').value||perfil.nome||'Visitante';let e=document.getElementById('editEmail').value||document.getElementById('loginEmail').value||perfil.email||'';let w=document.getElementById('editWhats').value||document.getElementById('loginWhats').value||perfil.whats||'';let i=document.getElementById('editIdioma').value||document.getElementById('loginIdioma').value||'pt';perfil={nome:n,email:e.toLowerCase().trim(),whats:w,idioma:i,data:new Date().toLocaleDateString('pt-BR')};localStorage.setItem('rio_perfil',JSON.stringify(perfil));atualizarTopo();renderPerfil();toast('✅ Perfil salvo: '+n);if(e) verificarPagamentoAgora();}
-function salvarPerfilEEntrar(){ alert('1-CLICOU'); salvarPerfil(); alert('2-SALVOU'); startFree(); alert('3-STARTFREE'); }
+function salvarPerfilEEntrar(){
+  try{ salvarPerfil(); }catch(e){ console.log('Supabase falhou, entrando mesmo assim'); }
+  startFree();
+}
 function atualizarTopo(){if(perfil.nome)document.getElementById('userNameTop').innerText='👋 '+perfil.nome;if(perfil.nome)document.getElementById('loginNome').value=perfil.nome;if(perfil.email)document.getElementById('loginEmail').value=perfil.email;if(perfil.whats)document.getElementById('loginWhats').value=perfil.whats;}
 function renderPerfil(){document.getElementById('perfilNome').innerText=perfil.nome||'Visitante';document.getElementById('perfilEmail').innerText=perfil.email||'-';document.getElementById('perfilWhats').innerText=perfil.whats||'-';document.getElementById('perfilIdioma').innerText=perfil.idioma==='es'?'Español':perfil.idioma==='en'?'English':'Português';document.getElementById('perfilPlano').innerText=liberado?('ATIVO - '+planoSalvo):'Grátis - 30 min';document.getElementById('perfilFavs').innerText=favs.length;document.getElementById('perfilLiberacao').innerText=liberado?'✅ Liberado automático':'⏳ Aguardando pagamento / Manual';document.getElementById('editNome').value=perfil.nome||'';document.getElementById('editEmail').value=perfil.email||'';document.getElementById('editWhats').value=perfil.whats||'';}
 function sairPerfil(){localStorage.removeItem('rio_perfil');localStorage.removeItem('rio_liberado');localStorage.removeItem('rio_plano');perfil={};liberado=false;planoSalvo='';toast('Saiu!');renderPerfil();atualizarTopo();}
