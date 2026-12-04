@@ -6,27 +6,33 @@
 <title>RIO TA NA MÃO DIGITAL</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#111;color:white;padding-bottom:30px}
-.barra-topo{display:none;background:#E53935;padding:10px 12px;text-align:center;font-weight:900;font-size:15px}
-.barra-topo span{background:#111;padding:3px 10px;border-radius:12px}
-.status{display:none;background:#222;padding:10px 12px;text-align:center;font-size:12px;border-bottom:1px solid #333}
+body{background:#111;color:white}
+.barra-topo{display:none;background:#E53935;padding:10px 12px;text-align:center;font-weight:900;font-size:14px}
+.status{display:none;background:#222;padding:9px 12px;text-align:center;font-size:12px;border-bottom:1px solid #333}
 .status b{color:#00FF88}
-.topo{min-height:62vh;background:linear-gradient(180deg,#00FF88 0%,#00D4FF 30%,#8A2BE2 65%,#FF00AA 100%);padding:28px 14px 26px;text-align:center;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
-.topo h1{font-size:72px;line-height:0.95;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.25);letter-spacing:-1px}
-.topo .sub{font-size:19px;margin-top:16px;font-weight:900;line-height:1.5;text-shadow:0 1px 0 rgba(0,0,0,.2)}
-.topo .desc{font-size:16px;margin-top:18px;line-height:1.6;font-weight:bold;color:white;text-shadow:0 1px 2px rgba(0,0,0,.3);padding:0 4px}
-.topo .desc b{font-size:17px}
-.btn-preto{background:#111;color:#00FF88;border:0;padding:14px 22px;border-radius:24px;font-weight:900;font-size:15px;margin-top:18px;cursor:pointer;box-shadow:0 4px 0 #000}
-.btn-verde{background:#00FF88;color:#111;border:0;width:100%;max-width:360px;padding:16px;border-radius:12px;font-weight:900;font-size:16px;margin:16px 0;cursor:pointer}
-.meio{padding:18px 14px 0;text-align:center}
-.qr{background:white;color:#111;border-radius:14px;max-width:250px;margin:16px auto 0;padding:10px}
-.qr img{width:130px;height:130px;display:block;margin:6px auto}
-.qr-frase{font-size:12px;font-weight:900;color:#111}
+/* TOPO COLORIDO - IGUAL ORIGINAL */
+.topo{background:linear-gradient(180deg,#7ED9A8 0%,#4AC8D8 45%,#B06EE8 75%,#E86AB8 100%);padding:22px 14px 18px;text-align:center;color:#222;position:relative}
+.btn-tocar{position:absolute;top:14px;right:12px;background:#A8E063;color:#222;border:0;padding:6px 12px;border-radius:12px;font-weight:900;font-size:12px;cursor:pointer}
+.topo h1{font-size:34px;line-height:1.1;font-weight:900;color:#333}
+.topo .sub{font-size:22px;font-weight:900;line-height:1.25;margin-top:8px;color:#333}
+.topo .pills{font-size:13px;font-weight:900;margin-top:12px;color:#222;line-height:1.4}
+.btn-preto{background:#111;color:#00FF88;border:0;padding:11px 18px;border-radius:20px;font-weight:900;font-size:13.5px;margin-top:14px;cursor:pointer;width:100%;max-width:340px}
+/* PARTE PRETA - IGUAL ORIGINAL */
+.preto{background:#111;padding:22px 16px 30px;text-align:center}
+.preto h2{font-size:24px;line-height:1.25;font-weight:900}
+.preto h2 span{font-size:26px}
+.qr-grande{background:white;padding:14px;border-radius:2px;max-width:320px;margin:20px auto 0}
+.qr-grande img{width:100%;display:block}
+.texto-baixo{font-size:17px;line-height:1.45;font-weight:bold;margin-top:18px;color:white}
+.texto-oficial{font-size:14px;line-height:1.5;color:#ccc;margin-top:16px}
+.texto-oficial b{color:#FFD700}
+.meio{padding:16px 14px 0;text-align:center}
+.btn-verde{background:#00FF88;color:#111;border:0;width:100%;max-width:360px;padding:16px;border-radius:12px;font-weight:900;font-size:16px;margin:8px 0;cursor:pointer}
+.aviso-modo{display:none;background:#222;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:14px 10px 0;text-align:center}
 .titulo{text-align:center;margin:20px 0 12px;font-size:19px;font-weight:900}
-.pilulas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px 20px}
 .pilula{background:#111;color:white;border:1.5px solid #00FF88;border-radius:20px;padding:9px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
 .pilula:active{background:#00FF88;color:#111}
-.aviso-modo{display:none;background:#222;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:14px 10px 0;text-align:center}
 .pagina{display:none;padding:16px;background:#111;min-height:100vh}
 .voltar{background:white;border:0;padding:10px 16px;border-radius:20px}
 .vazio{background:#222;border:2px dashed #00FF88;border-radius:14px;padding:30px 14px;text-align:center;color:#ccc;margin-top:16px}
@@ -35,39 +41,43 @@ body{background:#111;color:white;padding-bottom:30px}
 </head>
 <body>
 
-<div id="barra" class="barra-topo">⏰ TEMPO GRÁTIS: <span id="timer">30:00</span> | ✅ 🎵 TOCAR</div>
+<div id="barra" class="barra-topo">⏰ TEMPO GRÁTIS: <span id="timer">30:00</span></div>
 <div id="status" class="status">🟢 ONLINE | <b id="status-plano">ATIVO - MODO GRÁTIS</b> | MODO: <b id="status-modo">MODO GRÁTIS - TESTE</b></div>
 
 <div id="home">
+  <!-- TOPO COLORIDO IGUAL ORIGINAL -->
   <div class="topo">
-    <!-- TÍTULO 3X MAIOR -->
-    <h1>🌴 RIO<br>TA NA MÃO<br>DIGITAL 👽</h1>
-    <p class="sub">Seu guia digital turístico na palma da mão<br>Hospedagens • Festas • Gastronomia • Praias • Turismo • Tattoo • DESCONTOS</p>
+    <button class="btn-tocar" onclick="ativarGratis()">🎵 TOCAR</button>
+    <h1>🌴 RIO TA NA MÃO<br>DIGITAL 👽</h1>
+    <p class="sub">Seu guia turístico<br>digital na palma<br>da mão</p>
+    <p class="pills">Hospedagens • Festas • Gastronomia • Praias •<br>Turismo • Tatoo • DESCONTOS</p>
+    <button class="btn-preto" onclick="ativarGratis()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
+  </div>
 
-    <!-- SEM FAIXA BRANCA - DIRETO NO COLORIDO -->
-    <div class="desc">
-      <b>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹</b><br><br>
-      O Rio raiz de verdade que nenhum Google mostra, o melhor do Rio na palma da sua mão, o seu guia turístico digital com todas as informações que você precisa, além de descontos exclusivos dos estabelecimentos pros assinantes.<br><br>
-      <span style="color:#FFD700">🔥 50% OFF com o cupom ALIEN50</span><br>
-      Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99
+  <!-- PARTE PRETA IGUAL ORIGINAL -->
+  <div class="preto">
+    <h2>COM O MESMO VALOR DE UMA<br>CAIPIRINHA, VOCÊ ASSINA<br>NOSSO PLANO <span>🍹</span></h2>
+
+    <div class="qr-grande">
+      <img src="qrcode-oficial.png" alt="QR Code Oficial">
     </div>
 
-    <button class="btn-preto" onclick="ativarGratis()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
+    <p class="texto-baixo">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
+
+    <p class="texto-oficial">
+      O Rio raiz de verdade que nenhum Google mostra, o melhor do Rio na palma da sua mão, o seu guia turístico digital com todas as informações que você precisa, além de descontos exclusivos dos estabelecimentos pros assinantes.<br><br>
+      <b>🔥 50% OFF com o cupom ALIEN50</b><br>
+      Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99
+    </p>
   </div>
 
   <div class="meio">
     <button class="btn-verde" onclick="assinar()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
-
-    <div class="qr"><b>📱 SCAN ME</b>
-      <img src="qrcode-oficial.png" alt="QR Code Oficial Rio Ta Na Mão">
-      <div class="qr-frase">📱 ESCANEIA E ENTRE GRÁTIS</div>
-      <p style="font-size:11px;color:#666;margin-top:2px">Aponte sua câmera aqui</p>
-    </div>
   </div>
 
   <div id="aviso" class="aviso-modo">
     <h3>🔒 VOCÊ ESTÁ NO MODO GRÁTIS</h3>
-    <p style="font-size:12.5px;color:#ccc;margin-top:6px;line-height:1.4">✅ <b style="color:#00FF88">SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você tem <b>30 minutos</b> para testar tudo.</p>
+    <p style="font-size:12.5px;color:#ccc;margin-top:6px">✅ <b style="color:#00FF88">SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você tem <b>30 minutos</b> para testar tudo.</p>
   </div>
 
   <div class="titulo">🌴 O QUE VOCÊ QUER HOJE?</div>
