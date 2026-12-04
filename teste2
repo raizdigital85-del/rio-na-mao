@@ -17,18 +17,11 @@ button{padding:14px 20px;border:0;border-radius:10px;background:#25D366;color:#f
 <p id="msg"></p>
 <script>
 function entrarGratis(){
-  // TRAVA: se já usou grátis nesse aparelho, não deixa entrar de novo
-  if(localStorage.getItem('rio_ja_usou_gratis')==='sim'){
-    document.getElementById('msg').innerText='⛔ Você já usou seus 30 min grátis neste aparelho. Escolha um plano para continuar.';
-    return;
-  }
   let n=document.getElementById('nome').value.trim();
   let w=document.getElementById('whats').value.trim();
   let e=document.getElementById('email').value.trim();
   if(!n||!w||!e){ document.getElementById('msg').innerText='Preenche nome, WhatsApp e e-mail'; return; }
   localStorage.setItem('rio_perfil', JSON.stringify({nome:n,whats:w,email:e}));
-  localStorage.setItem('rio_ja_usou_gratis','sim');
-  localStorage.setItem('rio_inicio_gratis', Date.now());
   document.getElementById('msg').innerText='✅ Entrou! Bem-vindo, '+n+'! Seus 30 min começaram.';
 }
 </script>
