@@ -1,0 +1,60 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIO MAP 👽 SPACE 4:20 - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
+<style>
+* { margin: 0px; padding: 0px; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+body { background: rgb(10, 10, 10); color: rgb(255, 255, 255); text-align: center; padding-bottom: 90px; }
+.header { background: linear-gradient(135deg, rgb(0, 255, 136), rgb(0, 204, 255), rgb(255, 0, 204)); padding: 28px 15px; color: rgb(0, 0, 0); }
+.header h1 { font-size: 36px; line-height: 1.1; }
+.header p { font-weight: bold; margin-top: 8px; }
+.badge { background: rgb(0, 0, 0); color: rgb(0, 255, 136); padding: 10px 16px; border-radius: 20px; display: inline-block; margin-top: 12px; font-weight: bold; }
+.timer { position: fixed; top: 0px; left: 0px; right: 0px; background: rgb(255, 0, 0); color: rgb(255, 255, 255); padding: 13px; font-size: 20px; font-weight: bold; z-index: 9999; display: none; }
+.topbar { position: fixed; top: 0px; left: 0px; right: 0px; background: rgb(17, 17, 17); padding: 10px; display: none; justify-content: space-between; align-items: center; z-index: 998; border-bottom: 2px solid rgb(0, 255, 136); }
+.topbar button { background: rgb(0, 255, 136); border: none; padding: 8px 12px; border-radius: 20px; font-weight: 900; cursor: pointer; }
+.main { padding: 20px 14px; }
+.btn-green { background: rgb(0, 255, 136); color: rgb(0, 0, 0); padding: 20px 14px; font-size: 21px; font-weight: 900; border: none; border-radius: 14px; cursor: pointer; width: 100%; max-width: 430px; margin: 16px auto; display: block; text-decoration: none; }
+.btn-ghost { background: rgb(34, 34, 34); color: rgb(255, 255, 255); padding: 14px; border: 1px solid rgb(0, 255, 136); border-radius: 12px; width: 100%; max-width: 430px; margin: 10px auto; display: block; font-weight: 900; cursor: pointer; }
+.qr-box { background: rgb(255, 255, 255); color: rgb(0, 0, 0); padding: 22px 14px; border-radius: 18px; max-width: 430px; margin: 20px auto; }
+.qr-box img { width: 210px; height: 210px; }
+.space-box { background: rgb(13, 42, 22); border: 2px solid rgb(0, 255, 136); padding: 22px; border-radius: 16px; max-width: 520px; margin: 20px auto; }
+.space-box a { color: rgb(0, 255, 136); font-weight: bold; }
+.tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 20px 10px; }
+.tab { background: rgb(34, 34, 34); color: rgb(255, 255, 255); padding: 13px 16px; border-radius: 25px; border: 1px solid rgb(0, 255, 136); cursor: pointer; font-weight: bold; font-size: 13px; }
+.section-title { background: rgb(0, 255, 136); color: rgb(0, 0, 0); padding: 14px; border-radius: 10px; max-width: 520px; margin: 22px auto 10px; font-size: 20px; font-weight: 900; }
+.card { background: rgb(26, 26, 26); padding: 18px; border-radius: 12px; margin: 12px auto; max-width: 520px; text-align: left; border-left: 5px solid rgb(0, 255, 136); position: relative; }
+.card h3 { color: rgb(0, 255, 136); margin-bottom: 6px; font-size: 19px; }
+.card p { color: rgb(221, 221, 221); line-height: 1.5; font-size: 15px; }
+.card .preco { background: rgb(0, 255, 136); color: rgb(0, 0, 0); display: inline-block; padding: 5px 10px; border-radius: 8px; font-weight: 900; margin-top: 8px; font-size: 14px; }
+.card .prato { background: rgb(34, 34, 34); border: 1px solid rgb(0, 255, 136); padding: 10px; border-radius: 8px; margin-top: 10px; }
+.fav { position: absolute; top: 12px; right: 12px; background: rgb(34, 34, 34); border: 1px solid rgb(255, 0, 204); color: rgb(255, 255, 255); padding: 8px 10px; border-radius: 20px; cursor: pointer; font-size: 18px; }
+.fav.on { background: rgb(255, 0, 204); }
+.plan { background: rgb(255, 255, 255); color: rgb(0, 0, 0); padding: 22px 15px; border-radius: 16px; margin: 16px auto; max-width: 430px; }
+.plan .price { font-size: 33px; font-weight: 900; color: rgb(0, 170, 85); margin: 8px 0px; }
+.btn-pay { background: rgb(0, 255, 136); color: rgb(0, 0, 0); padding: 16px; width: 100%; border: none; border-radius: 11px; font-weight: 900; font-size: 18px; cursor: pointer; margin-top: 12px; }
+.lock { position: fixed; inset: 0px; background: rgb(0, 0, 0); z-index: 10000; display: none; overflow-y: auto; padding: 25px 15px 60px; }
+.back { position: fixed; top: 50px; left: 10px; background: rgb(0, 255, 136); color: rgb(0, 0, 0); border: none; padding: 13px 17px; border-radius: 50%; font-size: 22px; font-weight: 900; cursor: pointer; z-index: 999; display: none; }
+.pilar { background: rgb(42, 10, 74); border: 2px solid rgb(255, 0, 204); padding: 20px; border-radius: 14px; max-width: 520px; margin: 15px auto; text-align: left; }
+.gold { background: rgb(255, 204, 0); color: rgb(0, 0, 0); padding: 20px; border-radius: 14px; max-width: 520px; margin: 15px auto; font-weight: 900; cursor: pointer; }
+.page { display: none; }
+.wa { display: block; background: rgb(37, 211, 102); color: rgb(255, 255, 255); padding: 17px; text-align: center; border-radius: 12px; font-weight: 900; text-decoration: none; font-size: 18px; margin: 12px auto; max-width: 430px; }
+.maplink { color: rgb(0, 204, 255); font-weight: bold; }
+input, select { width: 100%; max-width: 430px; padding: 14px; border-radius: 10px; border: 1px solid rgb(0, 255, 136); background: rgb(17, 17, 17); color: rgb(255, 255, 255); margin: 8px auto; display: block; font-size: 16px; }
+.bottombar { position: fixed; bottom: 0px; left: 0px; right: 0px; background: rgb(17, 17, 17); border-top: 2px solid rgb(0, 255, 136); display: none; justify-content: space-around; padding: 12px 0px; z-index: 997; }
+.bottombar button { background: none; border: none; color: rgb(255, 255, 255); font-weight: 900; cursor: pointer; font-size: 13px; }
+.toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: rgb(0, 255, 136); color: rgb(0, 0, 0); padding: 12px 18px; border-radius: 20px; font-weight: 900; z-index: 10001; display: none; }
+.status-auto { background: rgb(13, 42, 22); border: 2px solid rgb(0, 255, 136); padding: 15px; border-radius: 12px; max-width: 430px; margin: 15px auto; }
+</style>
+</head>
+<body>
+<div id="timer" class="timer" style="display: block;">⏰ TEMPO GRÁTIS: <span id="time">25:36</span> | <span id="statusPlano">MODO GRÁTIS</span></div>
+<div id="topbar" class="topbar" style="display: flex;"><span>👽 RIO TA NA MÃO "Digital"</span><span id="userNameTop">Visitante</span><button>👤 Perfil</button></div>
+<button id="backBtn" class="back" style="display: block;">⬅️</button>
+<div id="toast" class="toast" style="display: none;">⚠️ Coloca teu e-mail no perfil!</div>
+
+<div id="page-home" class="page" style="display: block;">
+<div class="header"><h1>🌴 RIO TA NA MÃO
