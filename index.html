@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rio na Mão</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
 .container{max-width:480px;margin:0 auto;padding:20px}
@@ -18,7 +17,6 @@ input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-s
 <div class="container">
 <h1>🌴 RIO NA MÃO</h1>
 <p>Guia inteligente do Rio de Janeiro</p>
-
 <div id="telaCadastro" class="card">
 <h2>Crie seu perfil</h2>
 <input id="nome" placeholder="Seu nome">
@@ -26,35 +24,24 @@ input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-s
 <input id="bairro" placeholder="Seu bairro">
 <button class="btn-verde" onclick="startFree()">✅ ENTRAR E SALVAR MEU PERFIL</button>
 </div>
-
 <div id="telaApp" class="card hidden">
 <h2 id="saudacao">Bem-vindo!</h2>
 <p>✅ Seu perfil foi salvo!</p>
 <p>Agora você está dentro do app.</p>
 </div>
 </div>
-
 <script>
-const supabase = window.supabase.createClient('https://fcsffsqfcmrffsqfcmrf.supabase.co','sb_publishable_g4y2eXb3H5Rz9hNfN1O9rQ_LJv2tDZB');
-
-async function startFree(){
-  try{
-    alert('INICIOU...');
-    const nome = document.getElementById('nome').value.trim();
-    const cidade = document.getElementById('cidade').value.trim();
-    const bairro = document.getElementById('bairro').value.trim();
-    if(!nome || !cidade || !bairro){ alert('Preencha nome, cidade e bairro'); return; }
-    const perfil = {nome: nome, cidade: cidade, bairro: bairro};
-    localStorage.setItem('perfil', JSON.stringify(perfil));
-    try{
-      const {error} = await supabase.from('profiles').insert([{nome: nome, cidade: cidade, bairro: bairro}]);
-      if(error) alert('Aviso Supabase: '+error.message);
-    }catch(e){ alert('Aviso Supabase: '+e.message); }
-    document.getElementById('telaCadastro').classList.add('hidden');
-    document.getElementById('telaApp').classList.remove('hidden');
-    document.getElementById('saudacao').innerText = 'Bem-vindo, '+nome+'!';
-    alert('✅ PERFIL SALVO COM SUCESSO!');
-  }catch(e){ alert('ERRO:'+e.message); }
+function startFree(){
+  alert('INICIOU...');
+  const nome = document.getElementById('nome').value.trim();
+  const cidade = document.getElementById('cidade').value.trim();
+  const bairro = document.getElementById('bairro').value.trim();
+  if(!nome || !cidade || !bairro){ alert('Preencha nome, cidade e bairro'); return; }
+  localStorage.setItem('perfil', JSON.stringify({nome:nome, cidade:cidade, bairro:bairro}));
+  document.getElementById('telaCadastro').classList.add('hidden');
+  document.getElementById('telaApp').classList.remove('hidden');
+  document.getElementById('saudacao').innerText = 'Bem-vindo, '+nome+'!';
+  alert('✅ PERFIL SALVO COM SUCESSO!');
 }
 </script>
 </body>
