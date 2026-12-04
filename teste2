@@ -1,79 +1,36 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIO TA NA MÃO - TESTE</title>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrada</title>
 <style>
-body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
-input,select{width:90%;max-width:400px;padding:12px;margin:8px;border-radius:8px;border:none;font-size:16px;display:block;margin-left:auto;margin-right:auto}
-button{width:90%;max-width:400px;padding:15px;margin:10px;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
-.btn-green{background:#00ff88;color:#000}
-.badge{background:#ffcc00;color:#000;padding:10px;border-radius:8px;display:inline-block;margin:10px;font-weight:bold}
+body{font-family:Arial;background:#111;color:#fff;text-align:center;padding:20px}
+input{display:block;width:90%;max-width:320px;margin:10px auto;padding:12px;border-radius:10px;border:0;font-size:16px}
+button{padding:14px 20px;border:0;border-radius:10px;background:#25D366;color:#fff;font-size:18px;font-weight:bold;width:90%;max-width:320px}
 </style>
 </head>
 <body>
-
-<div id="page-home">
-<h1>RIO TA NA MÃO DIGITAL 👽<br>Seu guia digital na palma da mão</h1>
-<p>Hospedagens • Festas • Gastronomia • Praias • Turismo</p>
-<div class="badge">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div>
-<br>
-<button class="btn-green" onclick="startFree()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
-
-<h2>👤 JÁ TEM CONTA? ENTRA AQUI</h2>
-<input id="loginNome" placeholder="Seu nome - ex: Juan">
-<input id="loginEmail" placeholder="Seu e-mail - ex: juan@gmail.com">
-<input id="loginWhats" placeholder="Seu WhatsApp - ex: +55 21 99999-9999">
-<select id="loginIdioma">
-<option value="pt">🇧🇷 Português</option>
-<option value="es">🇪🇸 Español</option>
-<option value="en">🇺🇸 English</option>
-</select>
-<button class="btn-green" onclick="salvarPerfilEEntrar()">✅ ENTRAR E SALVAR MEU PERFIL</button>
-<p>⚠️ IMPORTANTE: Use o MESMO e-mail no pagamento!</p>
-</div>
-
-<div id="page-inside" style="display:none">
-<h1>✅ VOCÊ ESTÁ DENTRO!</h1>
-<p id="msgTempo"></p>
-<p>Aqui depois vai entrar os planos, cards e mapa.</p>
-<button onclick="sair()">Sair</button>
-</div>
-
+<h2>🌴 RIO - Entrada</h2>
+<p>Preenche pra entrar 30 min grátis</p>
+<input id="nome" placeholder="Seu nome">
+<input id="whats" placeholder="Seu WhatsApp">
+<input id="email" placeholder="Seu e-mail">
+<button onclick="entrarGratis()">ENTRAR GRÁTIS</button>
+<p id="msg"></p>
 <script>
-function startFree(){
-  // TRAVA: se já usou grátis nesse aparelho, bloqueia
-  if(localStorage.getItem('jaUsouGratis')==='sim'){
-    alert('⛔ Você já usou seus 30 minutos grátis neste aparelho. Escolha um plano para continuar.');
+function entrarGratis(){
+  // TRAVA: se já usou grátis nesse aparelho, não deixa entrar de novo
+  if(localStorage.getItem('rio_ja_usou_gratis')==='sim'){
+    document.getElementById('msg').innerText='⛔ Você já usou seus 30 min grátis neste aparelho. Escolha um plano para continuar.';
     return;
   }
-  // Marca que já usou e salva hora de início
-  localStorage.setItem('jaUsouGratis','sim');
-  localStorage.setItem('inicioGratis', Date.now());
-  entrar();
-}
-
-function salvarPerfilEEntrar(){
-  var nome=document.getElementById('loginNome').value;
-  var email=document.getElementById('loginEmail').value;
-  if(!nome || !email){ alert('Preencha nome e e-mail'); return; }
-  localStorage.setItem('nome',nome);
-  localStorage.setItem('email',email);
-  entrar();
-}
-
-function entrar(){
-  document.getElementById('page-home').style.display='none';
-  document.getElementById('page-inside').style.display='block';
-  document.getElementById('msgTempo').innerText='Bem-vindo! Seu acesso grátis começou agora.';
-}
-
-function sair(){
-  document.getElementById('page-inside').style.display='none';
-  document.getElementById('page-home').style.display='block';
+  let n=document.getElementById('nome').value.trim();
+  let w=document.getElementById('whats').value.trim();
+  let e=document.getElementById('email').value.trim();
+  if(!n||!w||!e){ document.getElementById('msg').innerText='Preenche nome, WhatsApp e e-mail'; return; }
+  localStorage.setItem('rio_perfil', JSON.stringify({nome:n,whats:w,email:e}));
+  localStorage.setItem('rio_ja_usou_gratis','sim');
+  localStorage.setItem('rio_inicio_gratis', Date.now());
+  document.getElementById('msg').innerText='✅ Entrou! Bem-vindo, '+n+'! Seus 30 min começaram.';
 }
 </script>
-
 </body>
 </html>
