@@ -480,27 +480,32 @@ function init(){
 
 init();
 </script>
-<!-- TESTE ABAS - PODE APAGAR DEPOIS -->
-<div style="background:yellow;color:black;padding:15px;border-radius:12px;margin:15px;">
-  <b>🔍 TESTE DAS ABAS</b><br>
-  <button onclick="testarAbas()" style="padding:12px;font-size:16px;font-weight:900;margin-top:8px;">CLICA AQUI PRA TESTAR</button>
-  <div id="resultadoTeste" style="margin-top:10px;text-align:left;font-size:14px;"></div>
+
+</script>
+<script>
+<!-- ABAS RECRIADAS -->
+<div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:center; padding:10px; background:#fff;">
+  <button onclick="showTab('artesanato')">Artesanato</button>
+  <button onclick="showTab('comer')">Onde Comer</button>
+  <button onclick="showTab('festas')">Festas</button>
+  <button onclick="showTab('hospedagens')">Hospedagens</button>
+  <button onclick="showTab('tattoo')">Tattoo</button>
+  <button onclick="showTab('turistico')">Turístico</button>
+  <button onclick="showTab('praias')">Praias</button>
 </div>
 
+<div id="tab-artesanato" class="aba">Aqui vai o Artesanato - Juninho Rasta<br><img src="junior-1.jpg" style="width:100%; border-radius:10px;"></div>
+<div id="tab-comer" class="aba" style="display:none;">Aqui vai Onde Comer</div>
+<div id="tab-festas" class="aba" style="display:none;">Aqui vai Festas</div>
+<div id="tab-hospedagens" class="aba" style="display:none;">Aqui vai Hospedagens</div>
+<div id="tab-tattoo" class="aba" style="display:none;">Aqui vai Tattoo</div>
+<div id="tab-turistico" class="aba" style="display:none;">Aqui vai Turístico</div>
+<div id="tab-praias" class="aba" style="display:none;">Aqui vai Praias</div>
+
 <script>
-function testarAbas(){
-  let abas = ['artesanato','onde-comer','festas','hospedagens','tattoo','turistico','praias'];
-  let achadas = [];
-  let faltando = [];
-  abas.forEach(a => {
-    if(document.getElementById('tab-'+a)) achadas.push(a);
-    else faltando.push(a);
-  });
-  document.getElementById('resultadoTeste').innerHTML = 
-    '✅ ACHADAS: ' + (achadas.join(', ') || 'nenhuma') + '<br><br>' +
-    '❌ FALTANDO: ' + (faltando.join(', ') || 'nenhuma') + '<br><br>' +
-    'Total achadas: ' + achadas.length + ' de ' + abas.length;
-  alert('Achadas: ' + achadas.length + ' de ' + abas.length);
+function showTab(nome){
+  document.querySelectorAll('.aba').forEach(a => a.style.display = 'none');
+  document.getElementById('tab-' + nome).style.display = 'block';
 }
 </script>
 </body>
