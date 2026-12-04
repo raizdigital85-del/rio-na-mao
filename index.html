@@ -674,4 +674,14 @@ document.addEventListener('DOMContentLoaded', traduzir);
 
 
 </body>
+ <div id="debugSupabase" style="background:yellow;color:black;padding:10px;font-weight:bold;position:fixed;top:0;left:0;right:0;z-index:99999">TESTANDO SUPABASE...</div>
+<script>
+window.onerror = function(msg){ document.getElementById('debugSupabase').innerHTML = 'ERRO: ' + msg; };
+setTimeout(function(){
+  try{
+    if(typeof supabase === 'undefined' || !supabase){ document.getElementById('debugSupabase').innerHTML = 'SUPABASE NÃO INICIOU - É ELE QUE TRAVA TUDO'; }
+    else{ document.getElementById('debugSupabase').innerHTML = 'SUPABASE OK - PROBLEMA É OUTRO'; }
+  }catch(e){ document.getElementById('debugSupabase').innerHTML = 'ERRO SUPABASE: ' + e.message; }
+}, 2000);
+</script>
 </html>
