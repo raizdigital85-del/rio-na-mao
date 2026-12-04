@@ -67,26 +67,21 @@ input,select{width:100%;max-width:430px;padding:14px;border-radius:10px;border:1
 <button id="backBtn" class="back" onclick="goBack()">⬅️</button>
 <div id="toast" class="toast"></div>
 <div id="page-home" class="page" style="display:block">
-<div class="header">
-<h1>🌴 RIO TA NA MÃO DIGITAL 👽</h1>
-<p>Seu guia turístico digital na palma da mão</p>
+<h1>RIO TA NA MÃO DIGITAL 👽<br>Seu guia digital na palma da mão</h1>
 <p>Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatoo • DESCONTOS</p>
-<div class="badge">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div></div>
-<h2>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹</h2>
-<p style="color:#ffffff;margin-top:8px;font-size:18px;font-weight:900;line-height:1.6">É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.</p>
- <p style="color:#ccc;margin-top:8px">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
-<p style="color:#00ff88;font-weight:bold;margin-top:10px">Praias • Festas • Baile Funk • Onde Comer • Hospedagem • Turísticos • Quiosques • Mapa • Passeio com Guia</p>
-<p style="color:#ffcc00;font-weight:900;margin-top:12px">🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!</p>
-<p style="color:#ccc;margin-top:8px">Usa o cupom <b style="color:#00ff88">ALIEN50</b> e paga metade: Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99. Desconto de outro planeta 👽</p>
+<div class="badge">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div>
 <button class="btn-green" onclick="startFree()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
-<div class="qr-box" onclick="startFree()"><h3>📱 SCAN ME</h3><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://raizdigital85-del.github.io/rio-na-mao/"><p><b>APONTE A CÂMERA E ENTRE NO GRÁTIS!</b></p></div>
 <h2>👤 JÁ TEM CONTA? ENTRA AQUI</h2>
 <input id="loginNome" placeholder="Seu nome - ex: Juan">
 <input id="loginEmail" placeholder="Seu e-mail - ex: juan@gmail.com - MESMO E-MAIL DO PAGAMENTO!">
 <input id="loginWhats" placeholder="Seu WhatsApp - ex: +55 21 99999-9999">
-<select id="loginIdioma"><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="en">🇺🇸 English</option></select>
+<select id="loginIdioma">
+<option value="pt">🇧🇷 Português</option>
+<option value="es">🇪🇸 Español</option>
+<option value="en">🇺🇸 English</option>
+</select>
 <button class="btn-green" onclick="salvarPerfilEEntrar()">✅ ENTRAR E SALVAR MEU PERFIL</button>
-<p style="color:#00ff88;font-size:13px">⚠️ IMPORTANTE: Use o MESMO e-mail no pagamento! É assim que o sistema te acha e libera sozinho!</p>
+<p>⚠️ IMPORTANTE: Use o MESMO e-mail no pagamento! É assim que o sistema te acha e libera sozinho!</p>
 <div class="status-auto" id="statusAutoHome"><b>🤖 LIBERAÇÃO AUTOMÁTICA ATIVA</b><br>Pagou? O app libera sozinho em até 10 segundos. Não precisa colar código!</div>
 <h2>💰 ESCOLHA SEU PLANO - TRAVADO</h2>
 <div class="plan"><h3>PLANO A - 1 DIA - Vale por 24h</h3><div class="price">R$ 39,99</div><button class="btn-pay" onclick="abrirPagamento('A','39,99')">QUERO PAGAR - PIX / CARTÃO</button></div>
