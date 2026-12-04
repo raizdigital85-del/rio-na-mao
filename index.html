@@ -7,8 +7,7 @@
 <style>
 body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px;margin:0}
 h1{color:#00ff88;font-size:32px;margin-top:30px}
-p{color:#ccc}
-input{padding:15px;width:85%;max-width:300px;border-radius:10px;border:none;font-size:18px;text-align:center;margin-top:10px}
+input{padding:15px;width:85%;max-width:300px;border-radius:10px;border:none;font-size:18px;text-align:center}
 button{padding:15px 25px;background:#00ff88;color:black;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:85%;max-width:330px}
 .menu button{background:#222;color:white;border:1px solid #00ff88}
 #tela2{display:none}
@@ -22,19 +21,49 @@ button{padding:15px 25px;background:#00ff88;color:black;border:none;border-radiu
 <p>Digite seu nome para entrar</p>
 <input id="nome" placeholder="Seu nome">
 <br>
-<button onclick="entrar()">ENTRAR</button>
+<button id="btnEntrar">ENTRAR</button>
 </div>
 
 <div id="tela2">
 <h1 id="boas">Bem-vindo!</h1>
 <p>O que você quer fazer hoje no Rio?</p>
-
 <div class="menu">
-<button onclick="mostrar('🏖️ Praias do Rio - Copacabana, Ipanema, Leblon, Barra')">🏖️ PRAIAS</button><br>
-<button onclick="mostrar('🍽️ Onde Comer - Restaurantes e lanches perto de você')">🍽️ ONDE COMER</button><br>
-<button onclick="mostrar('🎉 Festas - Bailes, shows e rolês de hoje')">🎉 FESTAS</button>
+<button class="opcao">🏖️ PRAIAS</button><br>
+<button class="opcao">🍽️ ONDE COMER</button><br>
+<button class="opcao">🎉 FESTAS</button>
+</div>
+<div class="card" id="resultado">Clique em um botão acima 👆</div>
+<br><button id="btnSair" style="background:#ff4444;color:white">SAIR</button>
 </div>
 
-<div class="card" id="resultado">Clique em um botão acima 👆</div>
+<script>
+document.getElementById('btnEntrar').addEventListener('click', function(){
+let n = document.getElementById('nome').value;
+if(!n){ alert("Digite seu nome!"); return; }
+localStorage.setItem('nomeRio', n);
+document.getElementById('tela1').style.display='none';
+document.getElementById('tela2').style.display='block';
+document.getElementById('boas').innerText = "Bem-vindo, " + n + "!";
+});
 
-<br><button onclick="sair()" style="background:#ff444
+let botoes = document.querySelectorAll('.opcao');
+botoes.forEach(function(b){
+b.addEventListener('click', function(){
+document.getElementById('resultado').innerText = "Você clicou em: " + b.innerText;
+});
+});
+
+document.getElementById('btnSair').addEventListener('click', function(){
+localStorage.removeItem('nomeRio');
+location.reload();
+});
+
+let salvo = localStorage.getItem('nomeRio');
+if(salvo){
+document.getElementById('tela1').style.display='none';
+document.getElementById('tela2').style.display='block';
+document.getElementById('boas').innerText = "Bem-vindo de volta, " + salvo + "!";
+}
+</script>
+</body>
+</html>
