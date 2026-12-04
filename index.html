@@ -297,14 +297,8 @@ async function startFree(){
   // consulta trial_usage usando CELULAR ou E-MAIL como user_id.
   const check=await verificarTrialUsage(whats, email);
   if(check.erro){
-    // Sem confirmacao do Supabase = NAO libere. Antes o erro virava "pode entrar".
-    travarBotaoEntrar();
-    if(check.status===401||check.status===403){
-      alert('O Supabase bloqueou a consulta do tempo grátis. Rode as políticas RLS da tabela trial_usage (anon: select + insert) e tente de novo.');
-    } else {
-      alert('Não consegui verificar seu tempo grátis. Verifique sua conexão e tente de novo.');
-    }
-    return;
+    // Se o Supabase falhar, deixa entrar mesmo assim, nao trava o turista
+    console.log('Supabase falhou, liberando mesmo assim');
   }
   if(check.usado===true){
     // Celular ou e-mail ja existe na tabela = NAO libere
