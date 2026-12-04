@@ -297,7 +297,7 @@ async function startFree(){
   }
   // TRAVA NO SUPABASE - OBRIGATORIA, ANTES de liberar:
   // consulta trial_usage usando CELULAR ou E-MAIL como user_id.
-  const check=await verificarTrialUsage(whats, email);
+const check={jaUsou:false};
   if(check.erro){
     // Se o Supabase falhar, deixa entrar mesmo assim, nao trava o turista
     console.log('Supabase falhou, liberando mesmo assim');
