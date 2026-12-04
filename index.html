@@ -1,11 +1,40 @@
-<h1>TESTE VERDE</h1>
-<input id="nome" placeholder="Seu nome" style="padding:12px;font-size:18px">
-<br><br>
-<button style="background:#4ade80;color:#000;padding:16px;border-radius:12px;font-size:18px;font-weight:900;border:none" onclick="salvar()">✅ ENTRAR E SALVAR MEU PERFIL</button>
-<script>
-function salvar(){
-  var n = document.getElementById('nome').value;
-  localStorage.setItem('meu_nome', n);
-  alert('SALVO! Nome: ' + n);
-}
-</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIO TA NA MÃO</title>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px;margin:0}
+h1{color:#00ff88;font-size:32px;margin-top:30px}
+p{color:#ccc}
+input{padding:15px;width:85%;max-width:300px;border-radius:10px;border:none;font-size:18px;text-align:center;margin-top:10px}
+button{padding:15px 25px;background:#00ff88;color:black;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:15px;width:85%;max-width:330px}
+.menu button{background:#222;color:white;border:1px solid #00ff88}
+#tela2{display:none}
+.card{background:#222;padding:20px;border-radius:15px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<div id="tela1">
+<h1>RIO TA NA MÃO</h1>
+<p>Digite seu nome para entrar</p>
+<input id="nome" placeholder="Seu nome">
+<br>
+<button onclick="entrar()">ENTRAR</button>
+</div>
+
+<div id="tela2">
+<h1 id="boas">Bem-vindo!</h1>
+<p>O que você quer fazer hoje no Rio?</p>
+
+<div class="menu">
+<button onclick="mostrar('🏖️ Praias do Rio - Copacabana, Ipanema, Leblon, Barra')">🏖️ PRAIAS</button><br>
+<button onclick="mostrar('🍽️ Onde Comer - Restaurantes e lanches perto de você')">🍽️ ONDE COMER</button><br>
+<button onclick="mostrar('🎉 Festas - Bailes, shows e rolês de hoje')">🎉 FESTAS</button>
+</div>
+
+<div class="card" id="resultado">Clique em um botão acima 👆</div>
+
+<br><button onclick="sair()" style="background:#ff444
