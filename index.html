@@ -5,43 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rio na Mão</title>
 <style>
-body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
-.container{max-width:480px;margin:0 auto;padding:20px}
-.card{background:#1e293b;padding:20px;border-radius:16px;margin-top:20px}
-input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
-.btn-verde{width:100%;padding:16px;background:#22c55e;color:white;border:none;border-radius:12px;font-size:18px;font-weight:bold}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:linear-gradient(180deg,#0ea5e9,#0f172a);color:white;min-height:100vh}
+.container{max-width:480px;margin:0 auto;padding:16px}
+.topo{text-align:center;padding:18px 10px 5px} .topo h1{margin:0;font-size:32px} .topo p{opacity:.9}
+.card{background:white;color:#0f172a;padding:20px;border-radius:20px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{margin:0 0 6px} .card p{color:#475569}
+input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #cbd5e1;font-size:16px}
+.btn{width:100%;padding:16px;background:#16a34a;color:white;border:none;border-radius:14px;font-size:18px;font-weight:bold}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:6px 12px;border-radius:999px;font-weight:bold;font-size:13px}
 .hidden{display:none}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.item{background:#f1f5f9;border-radius:16px;padding:16px;text-align:center;font-weight:bold}
+.item span{font-size:28px;display:block}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>🌴 RIO NA MÃO</h1>
-<p>Guia inteligente do Rio de Janeiro</p>
+<div class="topo"><h1>🌴 RIO NA MÃO</h1><p>Guia inteligente do Rio de Janeiro</p></div>
+
 <div id="telaCadastro" class="card">
-<h2>Crie seu perfil</h2>
+<span class="badge">✨ 100% GRÁTIS</span>
+<h2>Crie seu perfil</h2><p>Preencha para entrar no app</p>
 <input id="nome" placeholder="Seu nome">
 <input id="cidade" placeholder="Sua cidade">
 <input id="bairro" placeholder="Seu bairro">
-<button class="btn-verde" onclick="startFree()">✅ ENTRAR E SALVAR MEU PERFIL</button>
+<button class="btn" onclick="startFree()">✅ ENTRAR E SALVAR MEU PERFIL</button>
+<p style="text-align:center;font-size:13px">Sem senha • Sem cadastro chato</p>
 </div>
+
 <div id="telaApp" class="card hidden">
 <h2 id="saudacao">Bem-vindo!</h2>
-<p>✅ Seu perfil foi salvo!</p>
-<p>Agora você está dentro do app.</p>
+<p>✅ Seu perfil foi salvo com sucesso!</p>
+<div class="menu">
+<div class="item"><span>🏖️</span>Praias</div>
+<div class="item"><span>🍽️</span>Onde Comer</div>
+<div class="item"><span>🎉</span>Rolês</div>
+<div class="item"><span>🗺️</span>Roteiros</div>
+</div>
 </div>
 </div>
 <script>
 function startFree(){
-  alert('INICIOU...');
-  const nome = document.getElementById('nome').value.trim();
-  const cidade = document.getElementById('cidade').value.trim();
-  const bairro = document.getElementById('bairro').value.trim();
-  if(!nome || !cidade || !bairro){ alert('Preencha nome, cidade e bairro'); return; }
-  localStorage.setItem('perfil', JSON.stringify({nome:nome, cidade:cidade, bairro:bairro}));
+  const nome=document.getElementById('nome').value.trim();
+  const cidade=document.getElementById('cidade').value.trim();
+  const bairro=document.getElementById('bairro').value.trim();
+  if(!nome||!cidade||!bairro){ alert('Preencha nome, cidade e bairro'); return; }
+  localStorage.setItem('perfil', JSON.stringify({nome:nome,cidade:cidade,bairro:bairro}));
   document.getElementById('telaCadastro').classList.add('hidden');
   document.getElementById('telaApp').classList.remove('hidden');
-  document.getElementById('saudacao').innerText = 'Bem-vindo, '+nome+'!';
-  alert('✅ PERFIL SALVO COM SUCESSO!');
+  document.getElementById('saudacao').innerText='Bem-vindo, '+nome+'!';
 }
 </script>
 </body>
