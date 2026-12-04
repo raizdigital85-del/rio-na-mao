@@ -451,8 +451,9 @@ function goBack(){
   seconds = segundosEmail;
   // TRAVA POR APARELHO
   let fimAparelho = localStorage.getItem('rio_trial_aparelho_fim');
-  if(fimAparelho && new Date(fimAparelho) < new Date()){
-    alert('Seus 30 minutos já acabaram nesse celular! Escolhe um plano pra continuar.');
+if(fimAparelho && new Date(fimAparelho) < new Date()){
+alert('⏰ Seus 30 minutos já acabaram nesse celular! Escolhe um plano pra continuar.');
+
     showLock(); return;
   }
   if(!fimAparelho){
