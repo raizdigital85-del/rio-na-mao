@@ -92,7 +92,7 @@ table{width:100%;font-size:13px}td,th{border-bottom:1px solid #222;padding:6px;t
 <input id="email" type="email" placeholder="Seu e-mail - ex: juan@gmail.com - MESMO E-MAIL DO PAGAMENTO">
 <input id="whats" placeholder="Seu WhatsApp - ex: +55 21 99999-9999">
 <select id="idioma" onchange="trocarIdioma(this.value)"><option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option></select>
-<button id="btnEntrar" class="btn-verde" onclick="startFree()">✅ ENTRAR E SALVAR MEU PERFIL</button>
+<button id="btnEntrar" class="btn-verde" onclick="alert('CLICOU NO BOTAO');startFree()">✅ ENTRAR E SALVAR MEU PERFIL</button>
 <p class="small">⚠️ IMPORTANTE: Use o MESMO e-mail no pagamento! É assim que o sistema te acha e libera sozinho!</p>
 <div class="card" style="text-align:center;border-color:#2eff7a"><b>✅ LIBERAÇÃO AUTOMÁTICA ATIVA</b><br><span class="small">Pagou? O app libera sozinho em até 10 segundos.</span><br><button class="btn-verde" style="padding:10px" onclick="verificarPagamentoAgora()">🔄 VERIFICAR PAGAMENTO AGORA</button></div>
 <div class="card"><b>🔓 Tem código de liberação?</b><br><input id="codigoLiberacao" placeholder="Ex: RIO-TESTE, XANDAO10"><button class="btn-verde" onclick="usarCodigo()">LIBERAR COM CÓDIGO</button></div>
