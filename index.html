@@ -440,6 +440,7 @@ function goBack(){
   window.scrollTo(0,0);
 }
  async function startFree(){
+ alert('BOTAO CLICADO');
   let _n = (perfil.nome || document.getElementById('loginNome')?.value || '').trim();
   let _w = (perfil.whats || document.getElementById('loginWhats')?.value || '').trim();
   let _e = (perfil.email || document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
