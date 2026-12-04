@@ -312,8 +312,8 @@ async function startFree(){
   // PASSO 2: primeira vez = salvar NA HORA alien_free_usado = "true", salvar celular+e-mail na tabela e entrar.
   salvarPerfil();
   localStorage.setItem('alien_free_usado','true');
-  await salvarTrialUsage(whats, email); // salva celular e e-mail como user_id em trial_usage
-  let seg=await checarTrial30Min(email);
+  //await salvarTrialUsage(whats, email); // salva celular e e-mail como user_id em trial_usage
+  let seg=1800;
   if(seg===null){seg=1800}
   if(seg<=0){alert('Seu teste já acabou.');showLock('tempo-acabou');return;}
   const fim=Date.now()+seg*1000;
