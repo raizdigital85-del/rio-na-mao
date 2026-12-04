@@ -2,487 +2,60 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>RIO ESTÁ NA MÃO - Seu Guia Turístico Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rio na Mão</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#000;color:#fff;padding-bottom:78px}
-.topo{background:linear-gradient(90deg,#00e676,#00b0ff,#ff4081,#ffeb3b);color:#000;text-align:center;padding:18px 12px 14px}
-.topo h1{font-size:32px;line-height:1.05;margin:0;font-weight:900;letter-spacing:-.5px}
-.topo .sub{font-weight:700;margin-top:8px;font-size:15px}
-.topo .cats{font-weight:700;margin-top:6px;font-size:14px}
-.btn-preto{display:inline-block;margin-top:12px;background:#000;color:#22ff88;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px}
-.hero{background:#000;text-align:center;padding:16px 12px}
-.hero h2{font-size:20px;line-height:1.25;margin:0}
-.hero p{margin:10px 0}.w{color:#fff;font-weight:700}.g{color:#ccc}.verde{color:#22ff88;font-weight:900}.amarelo{color:#ffeb3b;font-weight:900}
-.btn-verde{display:block;width:92%;max-width:520pffx;margin:14px auto;background:#2eff7a;color:#000;border:none;border-radius:12px;padding:16px 12px;font-weight:900;font-size:17px;cursor:pointer;text-align:center}
-.qrbox{background:#fff;color:#000;border-radius:16px;max-width:420px;margin:16px auto;padding:14px;text-align:center}
-.qrbox img{width:260px;max-width:85%}
-input,select{width:92%;max-width:520px;display:block;margin:8px auto;padding:14px;border:1.5px solid #2eff7a;border-radius:10px;background:#000;color:#fff;font-size:15px;outline:none}
-input::placeholder{color:#aaa}.small{font-size:12px;color:#9be8b5;text-align:center;padding:0 18px}
-.page{display:none;padding:12px 12px 20px}.page.active{display:block}
-.card{background:#111;border:1px solid #222;border-radius:14px;padding:14px;margin:10px auto;max-width:560px}
-.card h3{margin:0 0 6px}.pill{display:inline-block;background:#222;border-radius:999px;padding:6px 10px;font-size:12px;margin:3px}
-.catgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:12px auto}
-.cat{ background:#151515;border:1px solid #333;border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer;font-weight:800}
-.cat span{font-size:28px;display:block}.topbar{display:flex;justify-content:space-between;align-items:center;max-width:560px;margin:0 auto;padding:6px 4px}
-.timer{background:#ffeb3b;color:#000;font-weight:900;padding:6px 10px;border-radius:999px;font-size:13px}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#111;border-top:1px solid #333;display:flex;z-index:50}
-.bottom button{flex:1;background:none;border:none;color:#fff;padding:12px 2px;font-weight:800;cursor:pointer}
-.bottom button b{display:block;font-size:18px}
-.music{position:fixed;right:12px;top:118px;z-index:60;background:#000;border:2px solid #2eff7a;color:#2eff7a;border-radius:999px;padding:8px 12px;font-weight:900;cursor:pointer}
-.emba-badge{background:linear-gradient(90deg,#ffeb3b,#ff4081);color:#000;font-weight:900;padding:8px 12px;border-radius:999px;display:inline-block}
-.emba-box{border:2px solid #ffeb3b;border-radius:14px;padding:14px;background:#1a1500}
-.emba-qr-box{background:#fff;color:#000;border-radius:14px;padding:16px;text-align:center}
-.emba-qr-box img{width:260px;max-width:90%}
-.emba-hidden{display:none!important}
-.lock{background:#111;border:2px solid #ff4081;border-radius:16px;padding:16px;max-width:560px;margin:12px auto;text-align:center}
-.plan{border:2px solid #333;border-radius:14px;padding:14px;margin:10px 0;text-align:left}.plan.best{border-color:#2eff7a;background:#0f1f14}
-.fav{float:right;cursor:pointer;font-size:22px}
-a{color:#2eff7a}.hidden{display:none}
-#avisoFormModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9999;align-items:center;justify-content:center;padding:18px}
-#avisoFormModal.aberto{display:flex}
-.aviso-card{background:#111;border:3px solid #2eff7a;border-radius:20px;max-width:400px;width:100%;padding:26px 20px;text-align:center}
-.aviso-card .ico{font-size:52px}.aviso-card h2{font-size:22px;line-height:1.3;margin:12px 0 8px}.aviso-card p{color:#ccc;line-height:1.5;margin:0 0 16px}
-table{width:100%;font-size:13px}td,th{border-bottom:1px solid #222;padding:6px;text-align:left}
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+.container{max-width:480px;margin:0 auto;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:16px;margin-top:20px}
+input{width:100%;padding:14px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
+.btn-verde{width:100%;padding:16px;background:#22c55e;color:white;border:none;border-radius:12px;font-size:18px;font-weight:bold}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<button class="music" onclick="toggleMusica()">🎵 TOCAR</button>
-<audio id="audioRio" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
+<div class="container">
+<h1>🌴 RIO NA MÃO</h1>
+<p>Guia inteligente do Rio de Janeiro</p>
 
-<!-- TOPO IGUAL PRINT -->
-<div class="topo">
-<h1>🌴 RIO ESTÁ NA MÃO 👽</h1>
-<div class="sub">Seu guia turístico digital na palma da mão</div>
-<div class="cats">Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatoo • DESCONTOS</div>
-<div class="btn-preto">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div>
+<div id="telaCadastro" class="card">
+<h2>Crie seu perfil</h2>
+<input id="nome" placeholder="Seu nome">
+<input id="cidade" placeholder="Sua cidade">
+<input id="bairro" placeholder="Seu bairro">
+<button class="btn-verde" onclick="startFree()">✅ ENTRAR E SALVAR MEU PERFIL</button>
 </div>
 
-<div class="hero">
-<h2>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹</h2>
-<p class="w">É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.</p>
-<p class="g">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
-<p class="verde">Praias • Festas • Baile Funk • Onde Comer • Hospedagem • Turísticos • Quiosques • Mapa • Passeio com Guia</p>
-<p class="amarelo">🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!</p>
-<p class="g">Usa o cupom <b style="color:#2eff7a">ALIEN50</b> e paga metade: Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99. Desconto de outro planeta 👽</p>
+<div id="telaApp" class="card hidden">
+<h2 id="saudacao">Bem-vindo!</h2>
+<p>✅ Seu perfil foi salvo!</p>
+<p>Agora você está dentro do app.</p>
+</div>
 </div>
 
-<!-- HOME / ENTRADA -->
-<div id="page-home" class="page active">
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 4px;background:#000">
-  <button onclick="openPage('page-home')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">🌍 Todos</button>
-  <button onclick="openPage('page-comer')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">🍽️ Onde Comer</button>
-  <button onclick="openPage('page-hospedagem')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">🏨 Hospedagem</button>
-  <button onclick="openPage('page-artesanato')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">🎨 Artesanato</button>
-  <button onclick="openPage('page-praias')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">🏖️ Praias</button>
-  <button onclick="openPage('page-passeios')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">✨ Passeio com Guia</button>
-  <button onclick="openPage('page-mapa')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">🗺️ Mapa</button>
-  <button onclick="openPage('page-perfil')" style="padding:10px 18px;border-radius:20px;border:1px solid #00e676;background:#111;color:white;font-weight:bold">👤 Perfil</button>
-</div>
-<div id="telaBloqueioAparelho" style="display:none;max-width:560px;margin:0 auto;text-align:center">
-<div class="lock"><h2>🔒 Você já usou seus 30 minutos grátis neste aparelho.</h2>
-<p>Este aparelho já usou o teste grátis. Não adianta trocar nome, e-mail ou telefone.</p>
-<p>Para continuar, assine um dos planos:</p>
-<div id="planosBloqueio" style="text-align:left"><div class="plan"><b>Plano A - 1 dia</b> <p style="font-size:22px;font-weight:900">R$ 19,99</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left"><li>Acesso total por 1 dia</li><li>Todos os parceiros e descontos</li><li>Guia com IA ilimitado no dia</li></ul><button class="btn-verde" style="margin:0" onclick="openPage('page-pagamento');pagarPix('A')">✅ Assinar</button></div><div class="plan best"><b>Plano B - 7 dias</b> <span class="pill" style="background:#2eff7a;color:#000">MAIS ESCOLHIDO</span><p style="font-size:22px;font-weight:900">R$ 49,99</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left"><li>Acesso total por 7 dias</li><li>Todos os parceiros e descontos</li><li>Guia com IA ilimitado</li><li>Ideal para a viagem toda</li></ul><button class="btn-verde" style="margin:0" onclick="openPage('page-pagamento');pagarPix('B')">✅ Assinar</button></div><div class="plan"><b>Plano C - 30 dias</b> <p style="font-size:22px;font-weight:900">R$ 119,99</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left"><li>Acesso total por 30 dias</li><li>Todos os parceiros e descontos</li><li>Guia com IA ilimitado</li><li>Melhor custo por dia</li></ul><button class="btn-verde" style="margin:0" onclick="openPage('page-pagamento');pagarPix('C')">✅ Assinar</button></div></div></div></div></div>
-<div style="text-align:center"><div class="topbar"><span>👋 <b id="saudacao">Visitante</b></span><span class="timer" id="timerTopo">TEMPO GRÁTIS: --:--</span></div></div>
-<button id="btnGratisTop" class="btn-verde" onclick="startFree()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
-<div class="qrbox"><b>📱 SCAN ME</b><br><img id="qrHome" alt="QR"><div><b>APONTE A CÂMERA E ENTRE NO GRÁTIS!</b></div></div>
-<div style="text-align:center;margin-top:14px"><h3>👤 JÁ TEM CONTA? ENTRA AQUI</h3></div>
-<input id="nome" placeholder="Seu nome - ex: Juan">
-<input id="email" type="email" placeholder="Seu e-mail - ex: juan@gmail.com - MESMO E-MAIL DO PAGAMENTO">
-<input id="whats" placeholder="Seu WhatsApp - ex: +55 21 99999-9999">
-<select id="idioma" onchange="trocarIdioma(this.value)"><option value="pt">🇧🇷 Português</option><option value="en">🇺🇸 English</option><option value="es">🇪🇸 Español</option></select>
-<button id="btnEntrar" class="btn-verde" onclick="alert('TIPO:'+typeof startFree)">✅ ENTRAR E SALVAR MEU PERFIL</button>
-<p class="small">⚠️ IMPORTANTE: Use o MESMO e-mail no pagamento! É assim que o sistema te acha e libera sozinho!</p>
-<div class="card" style="text-align:center;border-color:#2eff7a"><b>✅ LIBERAÇÃO AUTOMÁTICA ATIVA</b><br><span class="small">Pagou? O app libera sozinho em até 10 segundos.</span><br><button class="btn-verde" style="padding:10px" onclick="verificarPagamentoAgora()">🔄 VERIFICAR PAGAMENTO AGORA</button></div>
-<div class="card"><b>🔓 Tem código de liberação?</b><br><input id="codigoLiberacao" placeholder="Ex: RIO-TESTE, XANDAO10"><button class="btn-verde" onclick="usarCodigo()">LIBERAR COM CÓDIGO</button></div>
-<div id="embaHome" class="emba-hidden"><div class="emba-box"><span class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</span><p>Seu código: <b>XANDAO10</b></p><button class="btn-verde" onclick="openPage('page-embaixador')">📱 MEU QR DE EMBAIXADOR</button><p class="small" style="color:#fff">Mostra em tela cheia pro turista escanear na praia. Sem papel!</p></div></div>
-<div style="text-align:center"><button onclick="compartilharApp()" style="background:#222;color:#fff;border:1px solid #444;border-radius:999px;padding:10px 16px">📤 COMPARTILHAR APP</button></div>
-</div>
-  
-<!-- MENU -->
-<div id="page-menu" class="page">
-<div class="topbar"><span>👋 <b class="nomeUser">Visitante</b></span><span class="timer timerTopo2">TEMPO GRÁTIS: --:--</span></div>
-<h2 style="text-align:center">🌴 O QUE VOCÊ QUER HOJE?</h2>
-<div id="embaMenu" class="emba-hidden"><div class="emba-box"><span class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</span><p>Seu código: <b>XANDAO10</b></p><button class="btn-verde" onclick="openPage('page-embaixador')">📱 MEU QR DE EMBAIXADOR</button><p>Mostra em tela cheia pro turista escanear na praia. Sem papel!</p></div></div>
-<div class="catgrid" id="catGrid"></div>
-<div class="card"><b>🔥 PROMO 50% OFF</b><p>Usa <b>ALIEN50</b> ou <b>RIO50</b> — A R$ 19,99 / B R$ 34,99 / C R$ 89,99</p><button class="btn-verde" onclick="openPage('page-pagamento')">💳 VER PLANOS</button></div>
-</div>
-
-<!-- CATEGORIA -->
-<div id="page-categoria" class="page"><button onclick="goBack()">⬅ Voltar</button><h2 id="catTitulo"></h2><div id="listaParceiros"></div></div>
-<!-- FAVORITOS -->
-<div id="page-favs" class="page"><button onclick="goBack()">⬅ Voltar</button><h2>❤️ Favoritos</h2><div id="listaFavs"></div></div>
-<!-- PERFIL -->
-<div id="page-perfil" class="page"><button onclick="goBack()">⬅ Voltar</button><h2>👤 Meu Perfil</h2><div class="card" id="perfilBox"></div><div id="embaPerfil" class="emba-hidden"><div class="emba-box"><span class="emba-badge">👽 XANDÃO - EMBAIXADOR OFICIAL</span><p>Seu código: <b>XANDAO10</b></p><button class="btn-verde" onclick="openPage('page-embaixador')">📱 MEU QR DE EMBAIXADOR</button></div></div><button class="btn-verde" onclick="sairApp()">Sair / Limpar sessão</button></div>
-<!-- PAGAMENTO / LOCK -->
-<div id="page-pagamento" class="page">
-<div class="lock"><h2 id="tituloPagamento">🔒 ESCOLHA SEU PLANO - TRAVADO</h2><p id="subtituloPagamento">Seu tempo grátis acabou. Escolha um plano para continuar.</p>
-<input id="cupom" placeholder="Cupom: ALIEN50 ou RIO50" value="ALIEN50" oninput="atualizarPrecos()">
-<div id="planos"></div>
-<div class="card"><b>💳 PIX</b><p id="pixCodigo">Clique em PAGAR COM PIX para gerar.</p><button class="btn-verde" onclick="pagarPix()">GERAR PIX</button><button onclick="copiarPix()" style="width:100%;padding:12px;border-radius:10px">📋 Copiar PIX</button></div>
-<div class="card"><b>🔓 Código</b><input id="codigoLiberacao2" placeholder="RIO-TESTE / XANDAO10"><button class="btn-verde" onclick="document.getElementById('codigoLiberacao').value=document.getElementById('codigoLiberacao2').value;usarCodigo()">LIBERAR</button></div>
-<button class="btn-verde" onclick="verificarPagamentoAgora()">🔄 VERIFICAR PAGAMENTO AGORA</button>
-<p class="small">Verificação automática a cada 10 segundos.</p></div></div>
-<!-- EMBAIXADOR -->
-<div id="page-embaixador" class="page"><button onclick="goBack()">⬅ Voltar</button><div style="text-align:center"><h2>👽 MEU QR DE EMBAIXADOR</h2><span class="emba-badge">XANDÃO - EMBAIXADOR OFICIAL</span><div class="emba-qr-box" style="margin:14px auto;max-width:520px"><img id="qrEmba" style="width:400px;max-width:90%" alt="QR Embaixador"><p><b>📱 APONTE A CÂMERA AQUI</b></p><p>Seu código: <b>XANDAO10</b></p><p id="linkEmbaTxt" style="word-break:break-all"></p></div><p>Comissão: R$ 5,00 por assinatura.<br>Vendeu 1 = R$ 5,00 / Vendeu 10 = R$ 50,00 / Vendeu 100 = R$ 500,00</p><button class="btn-verde" onclick="copiarLinkEmbaixador()">📋 COPIAR MEU LINK</button><button class="btn-verde" onclick="compartilharAppEmbaixador()">📤 COMPARTILHAR MEU LINK</button></div></div>
-<!-- ADMIN -->
-<div id="page-admin" class="page"><button onclick="goBack()">⬅ Voltar</button><h2>⚙️ Admin (só dono)</h2><div class="card"><b>Adicionar parceiro</b><input id="admNome" placeholder="Nome do parceiro"><input id="admCat" placeholder="Categoria ex: Praias"><input id="admWhats" placeholder="WhatsApp"><input id="admMaps" placeholder="Link Google Maps"><input id="admDesc" placeholder="Descrição"><button class="btn-verde" onclick="adminAdd()">➕ ADICIONAR PARCEIRO</button></div><div id="adminLista"></div></div>
-
-<div class="bottom"><button onclick="openPage('page-home')">🏠<b>Home</b></button><button onclick="openPage('page-menu')">🧭<b>Menu</b></button><button onclick="openPage('page-favs')">❤️<b>Favs</b></button><button onclick="openPage('page-perfil')">👤<b>Perfil</b></button><button onclick="openPage('page-pagamento')">💳<b>Planos</b></button></div>
-
-<!-- POPUP FORMULARIO GRATIS -->
-<div id="avisoFormModal"><div class="aviso-card"><div class="ico">👋</div><h2>Oi, pra ganhar 30 minutos grátis, preenche o formulário.</h2><p>Preencha nome, e-mail e WhatsApp abaixo para liberar seu teste.</p><button class="btn-verde" onclick="fecharAvisoFormulario()">PREENCHER FORMULÁRIO</button></div></div>
-<!-- POPUP BLOQUEIO POR APARELHO -->
-<div id="travaAparelhoModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;align-items:center;justify-content:center;padding:18px"><div class="aviso-card" style="max-width:440px"><div class="ico">🔒</div><h2>Você já usou seus 30 minutos grátis neste aparelho.</h2><p> <p><b>Oi. Aproveitou seus 30 minutos GRÁTIS?</b><br>Agora, pra continuar, assine um de nossos planos.</p> </p><div id="planosTrava" style="text-align:left"><div class="plan"><b>Plano A - 1 dia</b> <p style="font-size:22px;font-weight:900">R$ 19,99</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left"><li>Acesso total por 1 dia</li><li>Todos os parceiros e descontos</li><li>Guia com IA ilimitado no dia</li></ul><button class="btn-verde" style="margin:0" onclick="document.getElementById('travaAparelhoModal').style.display='none';openPage('page-pagamento');pagarPix('A')">✅ Assinar</button></div><div class="plan best"><b>Plano B - 7 dias</b> <span class="pill" style="background:#2eff7a;color:#000">MAIS ESCOLHIDO</span><p style="font-size:22px;font-weight:900">R$ 49,99</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left"><li>Acesso total por 7 dias</li><li>Todos os parceiros e descontos</li><li>Guia com IA ilimitado</li><li>Ideal para a viagem toda</li></ul><button class="btn-verde" style="margin:0" onclick="document.getElementById('travaAparelhoModal').style.display='none';openPage('page-pagamento');pagarPix('B')">✅ Assinar</button></div><div class="plan"><b>Plano C - 30 dias</b> <p style="font-size:22px;font-weight:900">R$ 119,99</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left"><li>Acesso total por 30 dias</li><li>Todos os parceiros e descontos</li><li>Guia com IA ilimitado</li><li>Melhor custo por dia</li></ul><button class="btn-verde" style="margin:0" onclick="document.getElementById('travaAparelhoModal').style.display='none';openPage('page-pagamento');pagarPix('C')">✅ Assinar</button></div></div><button class="btn-verde" onclick="document.getElementById('travaAparelhoModal').style.display='none';openPage('page-pagamento')">VER PLANOS</button><button onclick="document.getElementById('travaAparelhoModal').style.display='none'" style="width:100%;padding:12px;border-radius:10px;background:#222;color:#fff;font-weight:900;border:1px solid #444;margin-top:10px">FECHAR</button></div></div>
 <script>
-// CONFIG - TROCAR AQUI
-const SUPABASE_URL="https://ueeowjpktxmgdibpdtnp.supabase.co"; const SUPABASE_KEY="sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2";
-const LINK_APP = location.origin + location.pathname; // [LINK DO APP] - troque se publicar em domínio fixo
-const STRIPE_LINKS={A:"[LINK_STRIPE_A]",B:"[LINK_STRIPE_B]",C:"[LINK_STRIPE_C]",A_XANDAO:"[LINK_STRIPE_A_XANDAO]",B_XANDAO:"[LINK_STRIPE_B_XANDAO]",C_XANDAO:"[LINK_STRIPE_C_XANDAO]"};
-const PRECOS={A:{base:39.99,desc:19.99},B:{base:99.99,desc:49.99},C:{base:239.99,desc:119.99}};
-const PLANOS=[{id:'A',nome:'Plano A - 1 dia',dias:1,beneficios:['Acesso total por 1 dia','Todos os parceiros e descontos','Guia com IA ilimitado no dia']},{id:'B',nome:'Plano B - 7 dias - MAIS ESCOLHIDO',dias:7,beneficios:['Acesso total por 7 dias','Todos os parceiros e descontos','Guia com IA ilimitado','Ideal para a viagem toda']},{id:'C',nome:'Plano C - 30 dias',dias:30,beneficios:['Acesso total por 30 dias','Todos os parceiros e descontos','Guia com IA ilimitado','Melhor custo por dia']}];
-const DIC={pt:{},en:{menu:'Menu'},es:{menu:'Menú'}};
-let parceiros=JSON.parse(localStorage.getItem('rio_parceiros')||'[]');
-// Se vier vazio, NÃO inventar parceiros. O dono cola o array do index.html original aqui ou cadastra no Admin.
-// Exemplo de formato esperado: {id:'1',nome:'...',cat:'Praias',whats:'5521...',maps:'https://maps...',desc:'...',foto:''}
-const CATEGORIAS=['Praias','Festas','Baile Funk','Onde Comer','Hospedagem','Turísticos','Quiosques','Mapa','Passeio com Guia','Gastronomia','Tatoo'];
-let paginaAnterior='page-home', timerInt=null, fimTrial=0;
+const supabase = window.supabase.createClient('https://fcsffsqfcmrffsqfcmrf.supabase.co','sb_publishable_g4y2eXb3H5Rz9hNfN1O9rQ_LJv2tDZB');
 
-function getLinkEmbaixador(){return LINK_APP+'?ref=xandao'}
-function capturarRefURL(){const u=new URLSearchParams(location.search);const ref=u.get('ref')||u.get('embaixador');if(ref){const v=ref.toLowerCase();if(v==='xandao'||v==='rio-teste'){localStorage.setItem('rio_indicacao','xandao');localStorage.setItem('rio_embaixador','xandao');ativarEmbaixadorXandao();}} else if(localStorage.getItem('rio_embaixador')==='xandao'){ativarEmbaixadorXandao();}}
-function ativarEmbaixadorXandao(){localStorage.setItem('rio_embaixador','xandao');localStorage.setItem('rio_indicacao','xandao');atualizarVisibilidadeEmbaixador();}
-function atualizarVisibilidadeEmbaixador(){const on=localStorage.getItem('rio_embaixador')==='xandao';document.querySelectorAll('#embaHome,#embaMenu,#embaPerfil').forEach(e=>e.classList.toggle('emba-hidden',!on));}
-function copiarLinkEmbaixador(){const l=getLinkEmbaixador();navigator.clipboard?.writeText(l);alert('Link copiado: '+l)}
-function compartilharAppEmbaixador(){const t='🌴 RIO ESTÁ NA MÃO - Seu Guia Turístico Digital 👽 - Entra pelo meu link: '+getLinkEmbaixador()+' - Código XANDAO10';if(navigator.share)navigator.share({text:t});else{navigator.clipboard?.writeText(t);alert(t)}}
-function compartilharApp(){const t='🌴 RIO ESTÁ NA MÃO - Seu Guia Turístico Digital 👽 - Testa 30 min grátis: '+LINK_APP;if(navigator.share)navigator.share({text:t});else{prompt('Copie:',t)}}
-function trocarIdioma(l){localStorage.setItem('rio_idioma',l)}
-function hideAll(){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))}
-function openPage(name){
-  // PEDACO 3.6 - nao entrar direto na IA: sem clique no ENTRAR GRATIS nesta abertura, volta pra tela inicial.
-  if(name!=='page-home'&&name!=='page-pagamento'&&!entradaLiberada){hideAll();document.getElementById('page-home').classList.add('active');window.scrollTo(0,0);return;}
-  if(name!=='page-pagamento'&&name!=='page-home'&&!temAcesso()&&localStorage.getItem('rio_perfil')){showLock();return}paginaAnterior=name==='page-home'?'page-home':paginaAnterior;hideAll();const el=document.getElementById(name);if(el)el.classList.add('active');if(name==='page-menu')renderMenu();if(name==='page-favs')renderFavs();if(name==='page-perfil')renderPerfil();if(name==='page-pagamento')atualizarPrecos();window.scrollTo(0,0)}
-function goBack(){openPage(paginaAnterior||'page-menu')}
-// Renderiza os 3 planos (preco, beneficios, botao Assinar) em qualquer container.
-// Usa a mesma regra de preco da tela de pagamento (cupom ALIEN50/RIO50).
-function renderPlanos(containerId){
-  const cup=(document.getElementById('cupom')?.value||'').trim().toUpperCase();
-  const comDesc=(cup==='RIO50'||cup==='ALIEN50');
-  let h='';
-  PLANOS.forEach(pl=>{
-    const pr=comDesc?PRECOS[pl.id].desc:PRECOS[pl.id].base;
-    h+='<div class="plan '+(pl.id==='B'?'best':'')+'"><b>'+pl.nome+'</b> '+(pl.id==='B'?'<span class="pill" style="background:#2eff7a;color:#000">MAIS ESCOLHIDO</span>':'')+'<p style="font-size:22px;font-weight:900">R$ '+pr.toFixed(2).replace('.',',')+(comDesc?' <span style="font-size:12px;color:#2eff7a">50% OFF com '+cup+'</span>':'')+'</p><ul style="margin:6px 0 10px 18px;font-size:14px;text-align:left">'+pl.beneficios.map(b=>'<li>'+b+'</li>').join('')+'</ul><button class="btn-verde" style="margin:0" onclick="assinarPlano(\''+pl.id+'\')">✅ Assinar</button></div>';
-  });
-  const el=document.getElementById(containerId); if(el) el.innerHTML=h;
-}
-// Assinar = fechar trava (se aberta), abrir a tela de pagamento e gerar o PIX do plano.
-function assinarPlano(plano){
-  var m=document.getElementById('travaAparelhoModal'); if(m) m.style.display='none';
-  showLock('tempo-acabou');
-  pagarPix(plano);
-}
-function showLock(motivo){
-  hideAll();
-  entradaLiberada=false;
-  if(motivo==='tempo-acabou'){
-    var t=document.getElementById('tituloPagamento'); if(t) t.textContent='⏰ Tempo grátis acabou';
-    var st=document.getElementById('subtituloPagamento'); if(st) st.textContent='Gostou dos seus 30 minutos grátis? Para continuar jogando, assine um de nossos planos:';
-  }
-  document.getElementById('page-pagamento').classList.add('active');
-  atualizarPrecos();
-}
-function temAcesso(){const p=JSON.parse(localStorage.getItem('rio_perfil')||'null');if(!p)return false;if(p.plano==='eterno'||p.embaixador)return true;if(p.pagoAte&&Date.now()<p.pagoAte)return true;if(p.trialFim&&Date.now()<p.trialFim)return true;return false}
-function salvarPerfil(){const perfil={nome:document.getElementById('nome').value.trim(),email:document.getElementById('email').value.trim().toLowerCase(),whats:document.getElementById('whats').value.trim(),idioma:document.getElementById('idioma').value,veioPor:localStorage.getItem('rio_indicacao')||'',emb:(localStorage.getItem('rio_embaixador')||'')};const old=JSON.parse(localStorage.getItem('rio_perfil')||'{}');const merged={...old,...perfil};if(merged.nome||merged.email)localStorage.setItem('rio_perfil',JSON.stringify(merged));return merged}
-async function checarTrial30Min(email){try{const r=await fetch(SUPABASE_URL+'/rest/v1/trials?email=eq.'+encodeURIComponent(email),{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});const j=await r.json();if(j&&j[0]){const fim=new Date(j[0].trial_end).getTime();return Math.max(0,Math.floor((fim-Date.now())/1000))}const fim=new Date(Date.now()+30*60000).toISOString();await fetch(SUPABASE_URL+'/rest/v1/trials',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({email,trial_start:new Date().toISOString(),trial_end:fim,status:'active'})});return 1800}catch(e){return null}}
-// ===== PEDACO 3.6 - SEMPRE TELA INICIAL AO ABRIR =====
-// entradaLiberada = so em memoria. Zera ao fechar/recarregar, entao NENHUM
-// login salvo pula a tela inicial. So vira true quando a pessoa clica
-// ENTRAR GRATIS e passa pela trava, ou usa codigo / pagamento no clique.
-let entradaLiberada=false;
-
-// Trava SO no clique do ENTRAR GRATIS. NUNCA esconde formulario/botao no init,
-// senao o botao fica morto e nao tem como preencher.
-// Regra: alien_free_usado existir = BLOQUEAR. Nao existir = mostrar aviso + formulario,
-// e ao liberar salvar na hora alien_free_usado = "true".
-function alienJaUsouTrial(){return localStorage.getItem('alien_free_usado')!==null;}
-function mostrarAvisoFormulario(){document.getElementById('avisoFormModal').classList.add('aberto');}
-function fecharAvisoFormulario(){document.getElementById('avisoFormModal').classList.remove('aberto');var n=document.getElementById('nome');if(n)n.focus();}
-function mostrarTravaAparelho(){
-  // Os 3 planos ja estao em HTML FIXO dentro do modal e do bloco da home
-  // (nao dependem de JS para aparecer). So exibe as telas.
-  document.getElementById('travaAparelhoModal').style.display='flex';
-  var tela=document.getElementById('telaBloqueioAparelho'); if(tela) tela.style.display='block';
-}
-// ===== TRAVA NO SUPABASE - tabela trial_usage =====
-// user_id = CELULAR ou E-MAIL. OBRIGATORIO consultar antes de liberar.
-// Se o celular OU o e-mail ja existir na tabela = NAO libere, trave o botao.
-// So libere e salve se for a primeira vez.
-// O ID do aparelho (rio_aparelho_id) entra como termo EXTRA de consulta e
-// de salvamento, para segurar tambem quem troca celular+e-mail no mesmo aparelho.
-// REGRA DE ERRO: se a consulta FALHAR (sem resposta confiavel do Supabase),
-// NAO libere. Liberar no erro era o furo: RLS bloqueando virava "pode entrar".
-function getAparelhoId(){
-  var id=localStorage.getItem('rio_aparelho_id');
-  if(!id){id='AP-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);localStorage.setItem('rio_aparelho_id',id);}
-  return id;
-}
-function normalizarCelular(whats){
-  return String(whats||'').replace(/\D/g,''); // so digitos
-}
-function variantesCelular(digitos){
-  // cobre o mesmo numero salvo com/sem DDD de pais e com/sem 9 inicial
-  var v=[digitos];
-  if(digitos.length>11 && digitos.startsWith('55')) v.push(digitos.slice(2));
-  if(digitos.length===11) v.push('55'+digitos);
-  if(digitos.length===13 && digitos.startsWith('55')) v.push(digitos.slice(2));
-  return Array.from(new Set(v));
-}
-function travarBotaoEntrar(){
-  ['btnGratisTop','btnEntrar'].forEach(function(id){
-    var b=document.getElementById(id);
-    if(b){b.textContent='🔒 Você já usou seu tempo grátis';b.style.opacity='0.6';}
-  });
-}
-async function verificarTrialUsage(celular, email){
-  // Retorna: {usado:true|false, erro:true|false, status:numero}
-  var termos=[];
-  variantesCelular(normalizarCelular(celular)).forEach(function(c){termos.push('user_id.eq.'+encodeURIComponent(c));});
-  if(email) termos.push('user_id.eq.'+encodeURIComponent(email.toLowerCase()));
-  termos.push('user_id.eq.'+encodeURIComponent(getAparelhoId())); // aparelho, termo extra
-  try{
-    const r=await fetch(SUPABASE_URL+'/rest/v1/trial_usage?or=('+termos.join(',')+')&select=user_id',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});
-    if(!r.ok) return {usado:false, erro:true, status:r.status};
-    const j=await r.json();
-    return {usado:Array.isArray(j) && j.length>0, erro:false, status:r.status};
-  }catch(e){ return {usado:false, erro:true, status:0}; }
-}
-async function salvarTrialUsage(celular, email){
-  // Salva 1 linha por identificador: celular, e-mail e aparelho.
-  // Assim a proxima tentativa e pega por QUALQUER um deles.
-  // 409 (ja existe) = ok, nao e erro.
-  var ids=variantesCelular(normalizarCelular(celular));
-  if(email) ids.push(email.toLowerCase());
-  ids.push(getAparelhoId());
-  ids=Array.from(new Set(ids));
-  var ok=false;
-  for(var i=0;i<ids.length;i++){
-    try{
-      var r=await fetch(SUPABASE_URL+'/rest/v1/trial_usage',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({user_id:ids[i]})});
-      if(r.ok || r.status===409) ok=true;
-    }catch(e){}
-  }
-  return ok;
-}
 async function startFree(){
-  alert("CLICOU");
-  // PEDACO 3.9 - TRAVA ABSOLUTA, PRIMEIRA LINHA, ANTES DE TUDO.
-  // Antes de ler o formulario, antes de salvar qualquer dado novo, antes de
-  // qualquer verificacao de pagamento: se alien_free_usado existir = BLOQUEAR.
-  // Trocar nome / e-mail / telefone nao cria chave nova, nao apaga a trava.
-  // A chave e UMA SO: alien_free_usado, por aparelho.
-  // Quem PAGOU entra pelo botao VERIFICAR PAGAMENTO AGORA ou pelo codigo,
-  // que sao os caminhos de pagamento - nao pelo ENTRAR GRATIS apos ja ter usado o trial.
-   var restanteSalvo = parseInt(localStorage.getItem('rio_trial_restante')||'0');
-  var perfilAntigo = JSON.parse(localStorage.getItem('rio_perfil')||'{}');
-  if(restanteSalvo > 0){
-    var fimRetomar = Date.now() + restanteSalvo*1000;
-    perfilAntigo.trialFim = fimRetomar;
-    localStorage.setItem('rio_perfil', JSON.stringify(perfilAntigo));
-    entradaLiberada=true; iniciarTimer(fimRetomar); openPage('page-menu');
-    return;
-  }
-  
-  // PASSO 1b: NAO usou = mostrar o aviso e abrir o formulario na hora.
-  const nome=document.getElementById('nome').value.trim();
-
-  }
-  // TRAVA NO SUPABASE - OBRIGATORIA, ANTES de liberar:
-  // consulta trial_usage usando CELULAR ou E-MAIL como user_id.
-const check={jaUsou:false};
-  if(check.erro){
-    // Se o Supabase falhar, deixa entrar mesmo assim, nao trava o turista
-    console.log('Supabase falhou, liberando mesmo assim');
-  }
-  if(check.usado===true){
-    // Celular ou e-mail ja existe na tabela = NAO libere
-    localStorage.setItem('alien_free_usado','true');
-    travarBotaoEntrar();
-    mostrarTravaAparelho(); // "Você já usou seu tempo grátis"
-    return;
-  }
-  // PASSO 2: primeira vez = salvar NA HORA alien_free_usado = "true", salvar celular+e-mail na tabela e entrar.
-  salvarPerfil();
-  localStorage.setItem('alien_free_usado','true');
-  //await salvarTrialUsage(whats, email); // salva celular e e-mail como user_id em trial_usage
-  let seg=1800;
-  if(seg===null){seg=1800}
-  if(seg<=0){alert('Seu teste já acabou.');showLock('tempo-acabou');return;}
-  const fim=Date.now()+seg*1000;
-  const perfil=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
-  perfil.trialFim=fim;perfil.trialUsado=true;
-  localStorage.setItem('rio_perfil',JSON.stringify(perfil));
-  localStorage.setItem('rio_trial_aparelho_fim',String(fim));
-  entradaLiberada=true;iniciarTimer(fim);openPage('page-menu');
-  alert('✅ Acesso grátis liberado por 30 minutos! Aproveita o Rio!');
-}
-function iniciarTimer(fim){fimTrial=fim;clearInterval(timerInt);function tick(){const rest=Math.max(0,fim-Date.now());const m=String(Math.floor(rest/60000)).padStart(2,'0'),s=String(Math.floor(rest/1000)%60).padStart(2,'0');document.querySelectorAll('#timerTopo,.timerTopo2').forEach(e=>e.textContent='TEMPO GRÁTIS: '+m+':'+s);if(rest<=0){clearInterval(timerInt);alert('⏰ Seu tempo grátis de 30 minutos acabou.');showLock('tempo-acabou');}}tick();timerInt=setInterval(tick,1000)}
-
-  function liberarApp(plano){entradaLiberada=true;const p=JSON.parse(localStorage.getItem('rio_perfil')||'{}');const dias=plano==='A'?1:plano==='B'?7:plano==='C'?30:36500;p.plano=plano;p.pagoAte=Date.now()+dias*86400000;localStorage.setItem('rio_perfil',JSON.stringify(p));alert('✅ Acesso liberado! Plano '+plano);openPage('page-menu')}
-function usarCodigo(){const c=(document.getElementById('codigoLiberacao').value||document.getElementById('codigoLiberacao2')?.value||'').trim().toUpperCase();if(!c){alert('Digite um código.');return}if(c==='XANDAO10'){const p=JSON.parse(localStorage.getItem('rio_perfil')||'{}');p.plano='eterno';p.emb='xandao';localStorage.setItem('rio_perfil',JSON.stringify(p));ativarEmbaixadorXandao();alert('👽 Bem-vindo, Embaixador Xandão! Acesso eterno liberado.');entradaLiberada=true;openPage('page-menu');return}if(c.startsWith('RIO-')){const p=JSON.parse(localStorage.getItem('rio_perfil')||'{}');p.plano='eterno';p.pagoAte=Date.now()+36500*86400000;localStorage.setItem('rio_perfil',JSON.stringify(p));alert('✅ Código aceito! Acesso liberado.');entradaLiberada=true;openPage('page-menu');return}alert('Código inválido.')}
-function abrirPagamento(){openPage('page-pagamento')}
-function atualizarPrecos(){
-  renderPlanos('planos');
-  // Botao CARTAO em cada plano da tela de pagamento (o Assinar ja vem do renderPlanos)
-  document.querySelectorAll('#planos .plan').forEach((el,i)=>{
-    const pl=PLANOS[i]; if(!pl) return;
-    const b=document.createElement('button');
-    b.className='btn-verde'; b.style.background='#fff'; b.style.marginTop='8px';
-    b.textContent='💳 CARTÃO'; b.setAttribute('onclick',"pagarCartao('"+pl.id+"')");
-    el.appendChild(b);
-  });
-}
-// ===== BLOCO RECONSTRUIDO: pagamento, menu, perfil, admin, audio, init =====
-let pixAtual='';
-function pagarPix(plano){
-  plano=plano||'B';
-  const perfil=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
-  const cup=(document.getElementById('cupom')?.value||'').trim().toUpperCase();
-  const valor=(cup==='RIO50'||cup==='ALIEN50')?PRECOS[plano].desc:PRECOS[plano].base;
-  pixAtual='PIX-RIO-'+plano+'-'+(perfil.email||'cliente')+'-'+Date.now()+'-VALOR-'+valor;
-  document.getElementById('pixCodigo').textContent=pixAtual;
-  alert('PIX gerado! Copie o código e pague. A liberação é automática após o pagamento.');
-}
-function copiarPix(){
-  const t=pixAtual||document.getElementById('pixCodigo').textContent;
-  if(!t||t.indexOf('PIX-RIO-')!==0){alert('Gere o PIX primeiro.');return;}
-  if(navigator.clipboard)navigator.clipboard.writeText(t);
-  alert('PIX copiado: '+t);
-}
-function pagarCartao(plano){
-  plano=plano||'B';
-  const chave=plano+(localStorage.getItem('rio_embaixador')==='xandao'?'_XANDAO':'');
-  const url=STRIPE_LINKS[chave]||STRIPE_LINKS[plano];
-  if(!url||url.indexOf('LINK_STRIPE')!==-1){alert('Link do Stripe do dono ainda não configurado. Fale com o dono ou use PIX.');return;}
-  window.open(url,'_blank');
-}
-async function verificarPagamentoAgora(){
-  const p=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
   try{
-    const r=await fetch('/api/verificar?email='+encodeURIComponent(p.email||'')+'&whats='+encodeURIComponent(p.whats||''));
-    const j=await r.json();
-    if(j&&j.pago){liberarApp(j.plano||'C');return;}
-    alert('Pagamento ainda não encontrado. Se já pagou, aguarde alguns segundos e tente de novo.');
-  }catch(e){alert('Não consegui verificar agora. Tente de novo.');}
+    alert('INICIOU...');
+    const nome = document.getElementById('nome').value.trim();
+    const cidade = document.getElementById('cidade').value.trim();
+    const bairro = document.getElementById('bairro').value.trim();
+    if(!nome || !cidade || !bairro){ alert('Preencha nome, cidade e bairro'); return; }
+    const perfil = {nome: nome, cidade: cidade, bairro: bairro};
+    localStorage.setItem('perfil', JSON.stringify(perfil));
+    try{
+      const {error} = await supabase.from('profiles').insert([{nome: nome, cidade: cidade, bairro: bairro}]);
+      if(error) alert('Aviso Supabase: '+error.message);
+    }catch(e){ alert('Aviso Supabase: '+e.message); }
+    document.getElementById('telaCadastro').classList.add('hidden');
+    document.getElementById('telaApp').classList.remove('hidden');
+    document.getElementById('saudacao').innerText = 'Bem-vindo, '+nome+'!';
+    alert('✅ PERFIL SALVO COM SUCESSO!');
+  }catch(e){ alert('ERRO:'+e.message); }
 }
-function emojiCat(cat){
-  const c=(cat||'').toLowerCase();
-  if(c.indexOf('praia')!==-1)return '🏖️';
-  if(c.indexOf('trilha')!==-1||c.indexOf('aventura')!==-1)return '🥾';
-  if(c.indexOf('gastronomia')!==-1||c.indexOf('comida')!==-1)return '🍽️';
-  if(c.indexOf('cultura')!==-1||c.indexOf('museu')!==-1)return '🏛️';
-  if(c.indexOf('festa')!==-1||c.indexOf('noite')!==-1)return '🎉';
-  if(c.indexOf('mapa')!==-1)return '🗺️';
-  if(c.indexOf('passeio')!==-1||c.indexOf('guia')!==-1)return '🧭';
-  if(c.indexOf('tatoo')!==-1||c.indexOf('tatuagem')!==-1)return '✒️';
-  return '📍';
-}
-function renderMenu(){
-  const perfil=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
-  const nome=perfil.nome||'Visitante';
-  document.querySelectorAll('.nomeUser').forEach(e=>e.textContent=nome);
-  const sa=document.getElementById('saudacao'); if(sa) sa.textContent=nome;
-  const grid=document.getElementById('catGrid'); if(!grid) return;
-  if(!parceiros.length){grid.innerHTML='<div class="card"><b>Nenhum parceiro cadastrado ainda.</b><p>O dono cadastra os parceiros no Admin.</p></div>';return;}
-  const cats=[]; parceiros.forEach(pt=>{if(pt.cat&&cats.indexOf(pt.cat)===-1)cats.push(pt.cat);});
-  grid.innerHTML=cats.map(c=>{
-    const n=parceiros.filter(pt=>pt.cat===c).length;
-    return '<div class="card" onclick="abrirCategoria(\''+c.replace(/'/g,"\\'")+'\')" style="cursor:pointer"><b>'+emojiCat(c)+' '+c+'</b><p>'+n+' parceiro(s)</p></div>';
-  }).join('');
-}
-function cardParceiro(pt){
-  const favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
-  const on=favs.indexOf(String(pt.id))!==-1;
-  let btns='';
-  if(pt.whats) btns+='<a href="https://wa.me/'+pt.whats.replace(/\D/g,'')+'" target="_blank"><button class="btn-verde" style="margin:0">💬 WhatsApp</button></a> ';
-  if(pt.maps) btns+='<a href="'+pt.maps+'" target="_blank"><button class="btn-verde" style="margin:0;background:#fff">🗺️ Mapa</button></a> ';
-  btns+='<button class="btn-verde" style="margin:0" onclick="toggleFav(\''+pt.id+'\')">'+(on?'❤️ Salvo':'🤍 Favoritar')+'</button>';
-  return '<div class="card"><b>'+(pt.nome||'Parceiro')+'</b><p>'+(pt.desc||'')+'</p><div>'+btns+'</div></div>';
-}
-function abrirCategoria(cat){
-  const el=document.getElementById('catTitulo'); if(el) el.textContent=emojiCat(cat)+' '+cat;
-  const lista=document.getElementById('listaParceiros'); if(lista) lista.innerHTML=parceiros.filter(pt=>pt.cat===cat).map(cardParceiro).join('');
-  openPage('page-categoria');
-}
-function toggleFav(id){
-  const favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
-  const i=favs.indexOf(String(id));
-  if(i===-1)favs.push(String(id)); else favs.splice(i,1);
-  localStorage.setItem('rio_favs',JSON.stringify(favs));
-  renderMenu();
-  const lista=document.getElementById('listaFavs'); if(lista) renderFavs();
-  const cat=document.getElementById('catTitulo');
-  if(cat&&cat.textContent)abrirCategoria(cat.textContent.replace(/^\S+\s/,''));
-}
-function renderFavs(){
-  const favs=JSON.parse(localStorage.getItem('rio_favs')||'[]');
-  const lista=document.getElementById('listaFavs'); if(!lista) return;
-  const itens=parceiros.filter(pt=>favs.indexOf(String(pt.id))!==-1);
-  lista.innerHTML=itens.length?itens.map(cardParceiro).join(''):'<div class="card"><b>Nenhum favorito ainda.</b><p>Toque em 🤍 Favoritar num parceiro para salvar aqui.</p></div>';
-}
-function renderPerfil(){
-  const p=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
-  const box=document.getElementById('perfilBox'); if(!box) return;
-  const plano=p.plano==='eterno'?'Eterno (Embaixador)':(p.plano?('Plano '+p.plano):'Teste grátis');
-  box.innerHTML='<p><b>Nome:</b> '+(p.nome||'-')+'</p><p><b>E-mail:</b> '+(p.email||'-')+'</p><p><b>WhatsApp:</b> '+(p.whats||'-')+'</p><p><b>Acesso:</b> '+plano+'</p>';
-  renderAdminLista();
-}
-function renderAdminLista(){
-  const lista=document.getElementById('adminLista'); if(!lista) return;
-  lista.innerHTML=parceiros.length?parceiros.map(pt=>'<div class="card"><b>'+(pt.nome||'Parceiro')+'</b> <span class="small">'+(pt.cat||'')+'</span><button onclick="removerParceiro(\''+pt.id+'\')" style="width:100%;padding:10px;border-radius:10px;background:#c0392b;color:#fff;font-weight:900">🗑️ Remover</button></div>').join(''):'<p class="small">Nenhum parceiro cadastrado.</p>';
-}
-function adminAdd(){
-  const nome=document.getElementById('admNome').value.trim();
-  const cat=document.getElementById('admCat').value.trim();
-  const whats=document.getElementById('admWhats').value.trim();
-  const maps=document.getElementById('admMaps').value.trim();
-  const desc=document.getElementById('admDesc').value.trim();
-  if(!nome){alert('Informe o nome do parceiro.');return;}
-  const p={id:String(Date.now()),nome:nome,cat:cat||'Outros',whats:whats,maps:maps,desc:desc};
-  parceiros.push(p);
-  localStorage.setItem('rio_parceiros',JSON.stringify(parceiros));
-  ['admNome','admCat','admWhats','admMaps','admDesc'].forEach(id=>document.getElementById(id).value='');
-  renderAdminLista(); renderMenu();
-  alert('Parceiro adicionado!');
-}
-function removerParceiro(id){
-  parceiros=parceiros.filter(pt=>String(pt.id)!==String(id));
-  localStorage.setItem('rio_parceiros',JSON.stringify(parceiros));
-  renderAdminLista(); renderMenu();
-}
-function sairApp(){localStorage.removeItem('rio_perfil');location.reload();}
-function toggleMusica(){
-  const a=document.getElementById('audioRio'); if(!a) return;
-  if(a.paused)a.play(); else a.pause();
-}
-function init(){
-  capturarRefURL();
-  atualizarVisibilidadeEmbaixador();
-  renderMenu();
-  const q='https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(LINK_APP);
-  const qrH=document.getElementById('qrHome'); if(qrH) qrH.src=q;
-  const qrE=document.getElementById('qrEmba'); if(qrE) qrE.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&data='+encodeURIComponent(getLinkEmbaixador());
-  const le=document.getElementById('linkEmbaTxt'); if(le) le.textContent=getLinkEmbaixador();
-  const perfil=JSON.parse(localStorage.getItem('rio_perfil')||'{}');
-  if(perfil.nome)document.getElementById('nome').value=perfil.nome;
-  if(perfil.email)document.getElementById('email').value=perfil.email;
-  if(perfil.whats)document.getElementById('whats').value=perfil.whats;
-  if(perfil.idioma)document.getElementById('idioma').value=perfil.idioma;
-  const sa=document.getElementById('saudacao'); if(sa&&perfil.nome)sa.textContent=perfil.nome;
-  if(alienJaUsouTrial()){travarBotaoEntrar();}
-}
-
-init();
 </script>
-
 </body>
-</html> 
+</html>
