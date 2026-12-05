@@ -695,6 +695,7 @@
       </select>
 
       <button type="button" class="btn" onclick="savePerfil()">SALVAR PERFIL</button>
+      <button type="button" onclick="sairUsuario()" style="width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #ff5a5a;background:transparent;color:#ff5a5a;font-weight:700;">SAIR / TROCAR USUÁRIO</button>
       <button type="button" class="btn btn-outline" onclick="verificarPagamentoAgora()">VERIFICAR PAGAMENTO AGORA</button>
 
       <label for="codigoLiberarInput" style="margin-top:10px;">Código de liberação</label>
@@ -1087,7 +1088,13 @@
   const sec = document.getElementById("secaoPlanos");
   if (sec) sec.scrollIntoView({ behavior: "smooth" });
 }
-
+function sairUsuario() {
+  if (!confirm("Sair e trocar de usuário?")) return;
+  localStorage.removeItem("user_current");
+  localStorage.removeItem("KEY_PAID_FLAG");
+  localStorage.removeItem("KEY_PAID_UNTIL");
+  location.reload();
+}
     function openTab(tabId, force = false) {
       closePopupGratis();
       let target = tabId;
