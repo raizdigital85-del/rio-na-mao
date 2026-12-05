@@ -30,24 +30,26 @@ body{background:#111;color:white}
 .titulo{text-align:center;margin:20px 0 12px;font-size:19px;font-weight:900}
 .pilulas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 10px 20px}
 .pilula{background:#111;color:white;border:1.5px solid #00FF88;border-radius:20px;padding:9px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
-.pilula:active{background:#00FF88;color:#111}
 .pagina{display:none;padding:16px;background:#111;min-height:100vh}
 .voltar{background:white;border:0;padding:10px 16px;border-radius:20px}
 .vazio{background:#222;border:2px dashed #00FF88;border-radius:14px;padding:30px 14px;text-align:center;color:#ccc;margin-top:16px}
 .info-aba{background:#222;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;color:#ccc;line-height:1.5}
-.formulario-fundo{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
-.formulario-caixa{background:white;border-radius:20px;padding:24px 18px;text-align:center;color:#222;max-width:340px;width:100%}
-.formulario-caixa h3{font-size:21px;font-weight:900}
-.formulario-caixa p{font-size:14px;margin-top:8px;color:#555;line-height:1.4}
-.campo-form{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;margin-top:12px;font-size:15px;font-weight:bold}
-.btn-form{background:#00FF88;color:#111;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer;width:100%}
+.formulario-fundo{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.formulario-caixa{background:linear-gradient(180deg,#7ED9A8 0%,#4AC8D8 45%,#B06EE8 75%,#E86AB8 100%);border-radius:22px;padding:26px 18px;text-align:center;color:#222;max-width:340px;width:100%;box-shadow:0 0 25px rgba(232,106,184,0.6);border:3px solid white}
+.formulario-caixa h3{font-size:22px;font-weight:900;color:#222}
+.formulario-caixa p{font-size:14.5px;margin-top:8px;color:#222;line-height:1.4;font-weight:700}
+.campo-form{width:100%;padding:13px;border-radius:12px;border:2px solid white;margin-top:12px;font-size:15px;font-weight:bold;background:white;color:#222}
+.btn-form{background:#111;color:#00FF88;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer;width:100%;box-shadow:0 4px 0 #00FF88}
+.planos-caixa{background:linear-gradient(180deg,#7ED9A8 0%,#4AC8D8 45%,#B06EE8 75%,#E86AB8 100%);border-radius:22px;padding:26px 18px;text-align:center;color:#222;max-width:340px;width:100%;box-shadow:0 0 25px rgba(176,110,232,0.7);border:3px solid #FFD700}
+.planos-caixa h3{font-size:22px;font-weight:900;color:#222}
+.planos-caixa p{font-size:14.5px;margin-top:8px;color:#222;line-height:1.4;font-weight:700}
+.btn-plano{background:#111;color:#00FF88;border:2px solid white;padding:14px;border-radius:12px;font-weight:900;font-size:15px;margin-top:10px;cursor:pointer;width:100%}
+.btn-plano-destaque{background:#FFD700;color:#111;border:2px solid white;padding:14px;border-radius:12px;font-weight:900;font-size:15px;margin-top:10px;cursor:pointer;width:100%;box-shadow:0 4px 0 #fff}
 </style>
 </head>
 <body>
-
 <div id="barra" class="barra-topo">⏰ TEMPO GRÁTIS: <span id="timer">30:00</span></div>
 <div id="status" class="status">🟢 ONLINE | <b id="status-plano">ATIVO - MODO GRÁTIS</b> | MODO: <b id="status-modo">MODO GRÁTIS - TESTE</b></div>
-
 <div id="home">
   <div class="topo">
     <button class="btn-tocar" onclick="ativarGratis()">🎵 TOCAR</button>
@@ -56,29 +58,14 @@ body{background:#111;color:white}
     <p class="pills">Hospedagens • Festas • Gastronomia • Praias •<br>Turismo • Tatoo • DESCONTOS</p>
     <button class="btn-preto" onclick="ativarGratis()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
   </div>
-
   <div class="preto">
     <h2>COM O MESMO VALOR DE UMA<br>CAIPIRINHA, VOCÊ ASSINA<br>NOSSO PLANO <span>🍹</span></h2>
-    <div class="qr-grande">
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fraizdigital85-del.github.io%2Frio-na-mao%2F" alt="QR Code Oficial">
-    </div>
+    <div class="qr-grande"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fraizdigital85-del.github.io%2Frio-na-mao%2F" alt="QR Code Oficial"></div>
     <p class="texto-baixo">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
-    <p class="texto-oficial">
-      O Rio raiz de verdade que nenhum Google mostra, o melhor do Rio na palma da sua mão, o seu guia turístico digital com todas as informações que você precisa, além de descontos exclusivos dos estabelecimentos pros assinantes.<br><br>
-      <b>🔥 50% OFF com o cupom ALIEN50</b><br>
-      Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99
-    </p>
+    <p class="texto-oficial">O Rio raiz de verdade que nenhum Google mostra, o melhor do Rio na palma da sua mão, o seu guia turístico digital com todas as informações que você precisa, além de descontos exclusivos dos estabelecimentos pros assinantes.<br><br><b>🔥 50% OFF com o cupom ALIEN50</b><br>Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99</p>
   </div>
-
-  <div class="meio">
-    <button class="btn-verde" onclick="assinar()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
-  </div>
-
-  <div id="aviso" class="aviso-modo">
-    <h3>🔒 VOCÊ ESTÁ NO MODO GRÁTIS</h3>
-    <p style="font-size:12.5px;color:#ccc;margin-top:6px">✅ <b style="color:#00FF88">SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você tem <b>30 minutos</b> para testar tudo.</p>
-  </div>
-
+  <div class="meio"><button class="btn-verde" onclick="assinar()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button></div>
+  <div id="aviso" class="aviso-modo"><h3>🔒 VOCÊ ESTÁ NO MODO GRÁTIS</h3><p style="font-size:12.5px;color:#ccc;margin-top:6px">✅ <b style="color:#00FF88">SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você tem <b>30 minutos</b> para testar tudo.</p></div>
   <div class="titulo">🌴 O QUE VOCÊ QUER HOJE?</div>
   <div class="pilulas">
     <button class="pilula" onclick="abrir('Praias')">🏖️ Praias</button>
@@ -94,23 +81,29 @@ body{background:#111;color:white}
     <button class="pilula" onclick="abrir('Lanche / Café da Orla')">☕ Lanche / Café da Orla</button>
   </div>
 </div>
-
-<div id="pagina" class="pagina">
-  <button class="voltar" onclick="voltar()">⬅ Voltar</button>
-  <h2 id="titulo-pagina" style="margin-top:14px"></h2>
-  <div class="info-aba" id="info-aba"></div>
-  <div class="vazio">📂 Aba vazia por enquanto.<br><br>Depois a gente coloca o conteúdo aqui.</div>
-</div>
+<div id="pagina" class="pagina"><button class="voltar" onclick="voltar()">⬅ Voltar</button><h2 id="titulo-pagina" style="margin-top:14px"></h2><div class="info-aba" id="info-aba"></div><div class="vazio">📂 Aba vazia por enquanto.<br><br>Depois a gente coloca o conteúdo aqui.</div></div>
 
 <div id="formulario" class="formulario-fundo">
   <div class="formulario-caixa">
-    <div style="font-size:40px">🌴</div>
+    <div style="font-size:42px">🌴👽</div>
     <h3>CADASTRE-SE PARA ENTRAR</h3>
-    <p>Preencha o formulário para entrar no seu plano para aproveitar o seu plano grátis de 30 minutos.</p>
+    <p>Preencha o formulário para ganhar seus 30 minutos grátis.</p>
     <input id="nome" class="campo-form" placeholder="Seu nome">
     <input id="email" class="campo-form" placeholder="Seu e-mail" type="email">
     <input id="zap" class="campo-form" placeholder="Seu WhatsApp">
     <button class="btn-form" onclick="enviarFormulario()">👉 ENTRAR GRÁTIS</button>
+  </div>
+</div>
+
+<div id="planos" class="formulario-fundo">
+  <div class="planos-caixa">
+    <div style="font-size:42px">⏰🔥</div>
+    <h3>SEU TEMPO GRÁTIS ACABOU!</h3>
+    <p>Você aproveitou os seus 30 minutos grátis.<br><br><b>Agora, para continuar, assine um de nossos planos.</b></p>
+    <button class="btn-plano" onclick="escolherPlano('DIÁRIO - R$ 19,99')">🍹 DIÁRIO - R$ 19,99</button>
+    <button class="btn-plano-destaque" onclick="escolherPlano('SEMANAL - R$ 39,99')">🔥 SEMANAL - R$ 39,99</button>
+    <button class="btn-plano" onclick="escolherPlano('MENSAL - R$ 89,99')">🌴 MENSAL - R$ 89,99</button>
+    <p style="font-size:12px;margin-top:10px;color:#222">🔥 50% OFF com o cupom ALIEN50</p>
   </div>
 </div>
 
@@ -120,66 +113,103 @@ let intervalo = null;
 let modo = "MODO GRÁTIS - TESTE";
 let cadastroFeito = false;
 let paginaPendente = "";
+let zapAtual = "";
+let emailAtual = "";
+function pegarIdAparelho(){
+  let id = localStorage.getItem("rio_device_id");
+  if(!id){
+    id = "DEV-" + Date.now() + "-" + Math.random().toString(36).substr(2,9);
+    localStorage.setItem("rio_device_id", id);
+  }
+  return id;
+}
+let idAparelho = pegarIdAparelho();
 function formatar(s){let m=Math.floor(s/60);let ss=s%60;return (m<10?"0"+m:m)+":"+(ss<10?"0"+ss:ss);}
-function abrirFormulario(){
-  document.getElementById('formulario').style.display='flex';
+function limparZap(z){return z.replace(/\D/g,"");}
+function jaUsouGratis(zap,email){
+  try{
+    if(localStorage.getItem("rio_device_usou_gratis") === "SIM"){return true;}
+    let lista = JSON.parse(localStorage.getItem("rio_usou_gratis") || "[]");
+    let z = limparZap(zap);
+    let e = email.toLowerCase().trim();
+    return lista.some(function(item){return item.zap === z || item.email === e;});
+  }catch(e){return false;}
+}
+function marcarComoUsou(zap,email){
+  try{
+    localStorage.setItem("rio_device_usou_gratis", "SIM");
+    localStorage.setItem("rio_device_usou_data", new Date().toISOString());
+    let lista = JSON.parse(localStorage.getItem("rio_usou_gratis") || "[]");
+    lista.push({zap: limparZap(zap), email: email.toLowerCase().trim(), device: idAparelho, data: new Date().toISOString()});
+    localStorage.setItem("rio_usou_gratis", JSON.stringify(lista));
+  }catch(e){}
+}
+function abrirFormulario(){document.getElementById('formulario').style.display='flex';}
+function mostrarPlanos(){document.getElementById('planos').style.display='flex';}
+function escolherPlano(plano){
+  document.getElementById('planos').style.display='none';
+  modo="ASSINADO - " + plano;
+  cadastroFeito = true;
+  document.getElementById('barra').style.display='block';
+  document.getElementById('barra').innerHTML="✅ PLANO ASSINADO | 🟢 ONLINE | " + plano;
+  document.getElementById('barra').style.background="#00AA55";
+  document.getElementById('status').style.display='block';
+  document.getElementById('status-modo').innerText="PLANO ASSINADO ✅";
+  document.getElementById('status-plano').innerText="ATIVO - " + plano;
+  document.getElementById('aviso').style.display='block';
+  document.getElementById('aviso').innerHTML="<h3>✅ VOCÊ ESTÁ COM PLANO ASSINADO</h3><p>🟢 <b style='color:#00FF88'>SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Plano: <b>"+plano+"</b><br>Você está online e com acesso total.</p>";
+  alert("✅ PLANO " + plano + " ASSINADO! Acesso total, sem limite.");
 }
 function enviarFormulario(){
   let nome = document.getElementById('nome').value.trim();
   let email = document.getElementById('email').value.trim();
   let zap = document.getElementById('zap').value.trim();
-  if(nome === "" || email === "" || zap === ""){
-    alert("⚠️ Preencha nome, e-mail e WhatsApp para entrar!");
+  if(nome === "" || email === "" || zap === ""){alert("⚠️ Preencha nome, e-mail e WhatsApp para entrar!");return;}
+  if(jaUsouGratis(zap, email)){
+    document.getElementById('formulario').style.display='none';
+    alert("⏰ Você aproveitou os seus 30 minutos grátis. Agora, para continuar, assine um de nossos planos.");
+    mostrarPlanos();
     return;
   }
+  zapAtual = zap;
+  emailAtual = email;
   cadastroFeito = true;
   document.getElementById('formulario').style.display='none';
-  alert("✅ Bem-vindo, " + nome + "! Cadastro feito.");
-  if(paginaPendente !== ""){
-    let p = paginaPendente;
-    paginaPendente = "";
-    abrir(p);
-  } else {
-    ativarGratis();
-  }
+  alert("✅ Bem-vindo, " + nome + "! Cadastro feito. Aproveite seus 30 minutos grátis.");
+  if(paginaPendente !== ""){let p = paginaPendente;paginaPendente = "";abrir(p);} else {ativarGratis();}
 }
 function ativarGratis(){
-  if(!cadastroFeito){
-    abrirFormulario();
-    return;
-  }
+  if(!cadastroFeito){abrirFormulario();return;}
   modo="MODO GRÁTIS - TESTE";
   document.getElementById('barra').style.display='block';
+  document.getElementById('barra').innerHTML="⏰ TEMPO GRÁTIS: <span id='timer'>30:00</span>";
+  document.getElementById('barra').style.background="#E53935";
   document.getElementById('status').style.display='block';
   document.getElementById('aviso').style.display='block';
   document.getElementById('status-modo').innerText="MODO GRÁTIS - TESTE";
   document.getElementById('status-plano').innerText="ATIVO - MODO GRÁTIS";
-  if(!intervalo){intervalo=setInterval(()=>{segundos--;document.getElementById('timer').innerText=formatar(segundos);if(segundos<=0){clearInterval(intervalo);alert("⏰ Seu tempo grátis acabou! Assine para continuar.");}},1000);}
+  if(!intervalo){
+    intervalo=setInterval(()=>{
+      segundos--;
+      let el=document.getElementById('timer');
+      if(el) el.innerText=formatar(segundos);
+      if(segundos<=0){
+        clearInterval(intervalo);
+        intervalo=null;
+        if(zapAtual && emailAtual) marcarComoUsou(zapAtual, emailAtual);
+        alert("⏰ Você aproveitou os seus 30 minutos grátis. Agora, para continuar, assine um de nossos planos.");
+        mostrarPlanos();
+      }
+    },1000);
+  }
   window.scrollTo(0,0);
-  alert("✅ MODO GRÁTIS ATIVADO! Você tem 30 minutos.");
 }
 function assinar(){
-  if(!cadastroFeito){
-    abrirFormulario();
-    return;
-  }
-  modo="ASSINADO";
-  document.getElementById('barra').style.display='block';
-  document.getElementById('barra').innerHTML="✅ PLANO ASSINADO | 🟢 ONLINE | 🎵 TOCAR";
-  document.getElementById('barra').style.background="#00AA55";
-  document.getElementById('status').style.display='block';
-  document.getElementById('status-modo').innerText="PLANO ASSINADO ✅";
-  document.getElementById('status-plano').innerText="ATIVO - PLANO ASSINADO";
-  document.getElementById('aviso').style.display='block';
-  document.getElementById('aviso').innerHTML="<h3>✅ VOCÊ ESTÁ COM PLANO ASSINADO</h3><p>🟢 <b style='color:#00FF88'>SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você está online e com acesso total.</p>";
-  alert("✅ PLANO ASSINADO! Acesso total, sem limite.");
+  if(!cadastroFeito){abrirFormulario();return;}
+  mostrarPlanos();
 }
 function abrir(n){
-  if(!cadastroFeito){
-    paginaPendente = n;
-    abrirFormulario();
-    return;
-  }
+  if(!cadastroFeito){paginaPendente = n;abrirFormulario();return;}
   document.getElementById('home').style.display='none';document.getElementById('pagina').style.display='block';document.getElementById('titulo-pagina').innerText=n;document.getElementById('info-aba').innerHTML="🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";window.scrollTo(0,0);
 }
 function voltar(){document.getElementById('pagina').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
