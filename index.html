@@ -113,7 +113,17 @@ body{background:#111;color:white}
     <button class="btn-form" onclick="enviarFormulario()">👉 ENTRAR GRÁTIS</button>
   </div>
 </div>
-
+<div id="planos" class="formulario-fundo">
+  <div class="formulario-caixa">
+    <div style="font-size:40px">⏰🔥</div>
+    <h3>SEU TEMPO GRÁTIS ACABOU!</h3>
+    <p>Você usou seus 30 minutos grátis.<br><br><b>Assine um plano para continuar.</b></p>
+    <button class="btn-form" onclick="escolherPlano('DIARIO')">🍹 DIÁRIO - R$ 19,99</button>
+    <button class="btn-form" onclick="escolherPlano('SEMANAL')">🔥 SEMANAL - R$ 39,99</button>
+    <button class="btn-form" onclick="escolherPlano('MENSAL')">🌴 MENSAL - R$ 89,99</button>
+    <p style="font-size:12px">🔥 50% OFF com o cupom ALIEN50</p>
+  </div>
+</div>
 <script>
 let segundos = 30*60;
 let intervalo = null;
@@ -138,6 +148,18 @@ function enviarFormulario(){
   if(paginaPendente !== ""){
     let p = paginaPendente;
     paginaPendente = "";
+    let zapAtual = "";
+let emailAtual = "";
+let nomeAtual = "";
+let TEMPO_TOTAL = 1800;
+function pegarIdAparelho(){ let id = localStorage.getItem("rio_device_id"); if(!id){ id = "DEV-" + Date.now() + "-" + Math.random().toString(36).slice(2,9); localStorage.setItem("rio_device_id", id); } return id; }
+let idAparelho = pegarIdAparelho();
+function limparZap(z){ return (z||"").replace(/\D/g,""); }
+function jaUsouGratis(zap,email){ try{ if(localStorage.getItem("rio_device_usou_gratis")==="SIM") return true; let lista = JSON.parse(localStorage.getItem("rio_usou_gratis")||"[]"); let zz = limparZap(zap); let ee = (email||"").toLowerCase().trim(); return lista.some(function(it){ return it.zap===zz || it.email===ee; }); }catch(e){ return false; } }
+function marcarComoUsou(zap,email){ try{ localStorage.setItem("rio_device_usou_gratis","SIM"); let lista = JSON.parse(localStorage.getItem("rio_usou_gratis")||"[]"); lista.push({zap:limparZap(zap),email:(email||"").toLowerCase().trim(),device:idAparelho}); localStorage.setItem("rio_usou_gratis",JSON.stringify(lista)); localStorage.removeItem("rio_tempo_restante"); localStorage.removeItem("rio_usuario_ativo"); }catch(e){} }
+function salvarTempo(){ try{ localStorage.setItem("rio_tempo_restante", String(segundos)); localStorage.setItem("rio_usuario_ativo", JSON.stringify({nome:nomeAtual,zap:zapAtual,email:emailAtual,device:idAparelho})); }catch(e){} }
+function mostrarPlanos(){ document.getElementById('planos').style.display='flex'; }
+function escolherPlano(p){ document.getElementById('planos').style.display='none'; alert("✅ PLANO "+p+" ASSINADO! Acesso total."); }
     abrir(p);
   } else {
     ativarGratis();
