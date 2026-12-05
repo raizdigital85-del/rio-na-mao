@@ -331,6 +331,34 @@
       text-align: center;
     }
 
+    /* TELA CHEIA QUANDO TEMPO GRÁTIS CHEGA A 00:00 */
+    .fullscreen-lock {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 4000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .fullscreen-lock.open {
+      display: flex;
+    }
+
+    .fullscreen-lock-box {
+      width: 100%;
+      max-width: 420px;
+      background: #0e0e0e;
+      border: 2px solid #ff00cc;
+      box-shadow: 0 0 32px rgba(255, 0, 204, 0.35);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -374,7 +402,7 @@
       padding: 10px 16px;
       border-radius: 999px;
       display: none;
-      z-index: 3000;
+      z-index: 5000;
       max-width: 92vw;
       text-align: center;
       pointer-events: none;
@@ -420,6 +448,21 @@
   </div>
 
   <div id="toast"></div>
+
+  <!-- TELA CHEIA QUANDO TEMPO GRÁTIS CHEGA A 00:00 -->
+  <div id="telaTravadaZero" class="fullscreen-lock" role="dialog" aria-modal="true">
+    <div class="fullscreen-lock-box">
+      <h2 style="margin:0 0 10px;font-size:21px;font-weight:900;color:#ffcc00;">
+        SEU TEMPO GRÁTIS ACABOU! Escolha um plano para continuar
+      </h2>
+      <p style="margin:0 0 16px;font-size:14px;color:#ffffff;">
+        Seu período gratuito de 30 minutos foi encerrado. Assine para liberar todo o aplicativo.
+      </p>
+      <button type="button" class="btn btn-pink" onclick="irParaPlanosBloqueado()">VER PLANOS</button>
+      <button type="button" class="btn" onclick="openWhats('5521988906447', 'Olá! Meu tempo grátis acabou e quero assinar o RIO TA NA MÃO DIGITAL')">FALAR NO WHATSAPP</button>
+      <button type="button" class="btn btn-outline" style="margin-top:10px;" onclick="jaPagueiLiberarAcesso()">JÁ PAGUEI, LIBERAR MEU ACESSO</button>
+    </div>
+  </div>
 
   <!-- POPUP CENTRAL DE CADASTRO / CONFIRMAÇÃO DE RETORNO -->
   <div id="popupGratis" class="popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="popupTitulo">
@@ -480,6 +523,8 @@
         <div class="plan-price">R$179,99</div>
         <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06'))">ASSINAR PLANO C - R$179,99</button>
       </div>
+
+      <button type="button" class="btn btn-outline" onclick="jaPagueiLiberarAcesso()">JÁ PAGUEI, LIBERAR MEU ACESSO</button>
     </div>
 
     <div class="card card-pink">
@@ -696,6 +741,7 @@
 
       <button type="button" class="btn" onclick="savePerfil()">SALVAR PERFIL</button>
       <button type="button" class="btn btn-outline" onclick="verificarPagamentoAgora()">VERIFICAR PAGAMENTO AGORA</button>
+      <button type="button" class="btn" onclick="jaPagueiLiberarAcesso()">JÁ PAGUEI, LIBERAR MEU ACESSO</button>
 
       <label for="codigoLiberarInput" style="margin-top:10px;">Código de liberação</label>
       <input id="codigoLiberarInput" type="text" placeholder="Digite RIO-TESTE" />
@@ -715,7 +761,7 @@
         <p style="margin:8px 0 4px;font-weight:900;color:#00ff88;">Chave PIX: PIX-RIO-MAP</p>
       </div>
       <button type="button" class="btn btn-outline" onclick="copiarPix()">COPIAR PIX-RIO-MAP</button>
-      <button type="button" class="btn btn-pink" onclick="confirmarPagamentoPix()">JÁ PAGUEI NO PIX - LIBERAR</button>
+      <button type="button" class="btn btn-pink" onclick="confirmarPagamentoPix()">JÁ PAGUEI, LIBERAR MEU ACESSO</button>
       <button type="button" class="btn btn-outline" onclick="openTab('tab-home', true)">VOLTAR</button>
     </div>
   </section>
@@ -723,7 +769,7 @@
   <!-- ==================== TELA DE BLOQUEIO APÓS 30 MINUTOS ==================== -->
   <section id="tab-lock" class="page">
     <div class="card card-pink">
-      <h2 style="margin:0 0 8px;color:#ffcc00;">⏰ Seu tempo grátis acabou! Escolha um plano para continuar</h2>
+      <h2 style="margin:0 0 8px;color:#ffcc00;">SEU TEMPO GRÁTIS ACABOU! Escolha um plano para continuar</h2>
       <p style="margin:0 0 12px;">Assine um plano para liberar acesso total ao RIO TA NA MÃO DIGITAL.</p>
 
       <div class="plan-card">
@@ -748,6 +794,9 @@
         <strong>CUPOM RIO50 - 50% OFF (A R$19,99 / B R$34,99 / C R$89,99)</strong>
         <button type="button" class="btn btn-pink" onclick="openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09')">ASSINAR COM CUPOM RIO50 - R$34,99</button>
       </div>
+
+      <button type="button" class="btn" onclick="jaPagueiLiberarAcesso()">JÁ PAGUEI, LIBERAR MEU ACESSO</button>
+      <button type="button" class="btn btn-outline" onclick="openWhats('5521988906447', 'Olá! Meu tempo grátis acabou e quero assinar o RIO TA NA MÃO DIGITAL')">FALAR NO WHATSAPP</button>
     </div>
   </section>
 
@@ -764,6 +813,7 @@
     const INITIAL_FREE_SEC = 30 * 60;
     const KEY_ACTIVE_WHATS = "rio_ultimo_whatsapp_v2";
     const KEY_PAID_FLAG = "rio_assinatura_paga_v2";
+    const KEY_PAID_WHATS_LIST = "rio_pagos_whatsapp_v2";
     const KEY_FAVS = "rio_fav_items_v2";
     const KEY_LANG = "rio_app_lang_v2";
     const KEY_PENDING_PAY = "rio_pending_pay_v2";
@@ -804,12 +854,19 @@
     function saveUserRecord(rec) {
       const clean = normWhats(rec.whatsapp);
       if (!clean) return;
+      const existing = loadUserRecord(clean);
+      // Anti-burla: uma vez que usou grátis ou zerou, nunca reseta nem permite ganhar grátis 2 vezes
+      const alreadyUsed = Boolean((existing && existing.ja_usou_gratis) || rec.ja_usou_gratis || (typeof rec.tempo_restante === "number" && rec.tempo_restante <= 0));
+      const nextTime = alreadyUsed
+        ? 0
+        : (typeof rec.tempo_restante === "number" ? Math.max(0, Math.min(existing ? existing.tempo_restante : INITIAL_FREE_SEC, Math.floor(rec.tempo_restante))) : INITIAL_FREE_SEC);
+
       const payload = {
-        nome: rec.nome || "",
+        nome: rec.nome || (existing ? existing.nome : ""),
         whatsapp: clean,
-        email: rec.email || "",
-        tempo_restante: typeof rec.tempo_restante === "number" ? Math.max(0, Math.floor(rec.tempo_restante)) : INITIAL_FREE_SEC,
-        ja_usou_gratis: Boolean(rec.ja_usou_gratis)
+        email: rec.email || (existing ? existing.email : ""),
+        tempo_restante: nextTime,
+        ja_usou_gratis: alreadyUsed || nextTime <= 0
       };
       localStorage.setItem("rio_usuario_" + clean, JSON.stringify(payload));
       localStorage.setItem(KEY_ACTIVE_WHATS, clean);
@@ -821,8 +878,105 @@
       return loadUserRecord(w);
     }
 
+    function getPaidWhatsList() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(KEY_PAID_WHATS_LIST) || "[]");
+        return Array.isArray(arr) ? arr.map(normWhats).filter(Boolean) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function addPaidWhats(w) {
+      const clean = normWhats(w);
+      if (!clean) return;
+      const list = new Set(getPaidWhatsList());
+      list.add(clean);
+      localStorage.setItem(KEY_PAID_WHATS_LIST, JSON.stringify(Array.from(list)));
+    }
+
+    function hasPaidPlanForWhats(w) {
+      const clean = normWhats(w);
+      if (!clean) return false;
+      return getPaidWhatsList().includes(clean);
+    }
+
     function isPaidActive() {
-      return localStorage.getItem(KEY_PAID_FLAG) === "1";
+      if (localStorage.getItem(KEY_PAID_FLAG) === "1") return true;
+      const u = getCurrentUser();
+      if (u && hasPaidPlanForWhats(u.whatsapp)) return true;
+      return false;
+    }
+
+    function isLockedAtZero() {
+      if (isPaidActive()) return false;
+      const u = getCurrentUser();
+      return Boolean(u && (u.tempo_restante <= 0 || u.ja_usou_gratis));
+    }
+
+    function lockScreenAtZero() {
+      const u = getCurrentUser();
+      if (u) {
+        u.tempo_restante = 0;
+        u.ja_usou_gratis = true;
+        saveUserRecord(u);
+      }
+      timerRunning = false;
+      lastTickMs = null;
+      closePopupGratis();
+      updateTimerDisplay();
+      updateStatusText();
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.add("open");
+    }
+
+    function unlockFromZero() {
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.remove("open");
+      updateTimerDisplay();
+      updateStatusText();
+    }
+
+    function irParaPlanosBloqueado() {
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.remove("open");
+      openTab("tab-lock", true);
+    }
+
+    function jaPagueiLiberarAcesso() {
+      const u = getCurrentUser();
+      const perfilInput = document.getElementById("perfilWhats") ? document.getElementById("perfilWhats").value : "";
+      const sugestao = normWhats(perfilInput || (u ? u.whatsapp : ""));
+      const digitado = window.prompt("Digite seu WhatsApp com DDD para verificar seu pagamento:", sugestao);
+      if (digitado === null) return;
+
+      const clean = normWhats(digitado);
+      if (!clean) {
+        showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
+        return;
+      }
+
+      const temPlano = hasPaidPlanForWhats(clean) || (localStorage.getItem(KEY_PAID_FLAG) === "1" && u && normWhats(u.whatsapp) === clean);
+
+      if (temPlano) {
+        addPaidWhats(clean);
+        localStorage.setItem(KEY_PAID_FLAG, "1");
+        localStorage.setItem(KEY_ACTIVE_WHATS, clean);
+        const rec = loadUserRecord(clean);
+        if (rec) {
+          saveUserRecord(rec);
+        }
+        timerRunning = false;
+        lastTickMs = null;
+        unlockFromZero();
+        fillPerfilInputs();
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("PLANO ATIVO!");
+        openTab("tab-home", true);
+      } else {
+        showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
+      }
     }
 
     function formatSec(sec) {
@@ -859,7 +1013,7 @@
     }
 
     function pauseTimerAndSave() {
-      if (!timerRunning) return;
+      if (!timerRunning || isPaidActive()) return;
       const u = getCurrentUser();
       if (u && lastTickMs) {
         const spentSec = Math.floor((Date.now() - lastTickMs) / 1000);
@@ -868,7 +1022,9 @@
           if (u.tempo_restante <= 0) {
             u.tempo_restante = 0;
             u.ja_usou_gratis = true;
-            timerRunning = false;
+            saveUserRecord(u);
+            lockScreenAtZero();
+            return;
           }
           saveUserRecord(u);
           lastTickMs = Date.now();
@@ -880,7 +1036,7 @@
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         pauseTimerAndSave();
-      } else if (timerRunning && !isPaidActive()) {
+      } else if (timerRunning && !isPaidActive() && !isLockedAtZero()) {
         lastTickMs = Date.now();
       }
     });
@@ -890,7 +1046,11 @@
 
     function openPopupGratis(isReturning = false) {
       if (isPaidActive()) {
-        showToast("Acesso total liberado!");
+        showToast("PLANO ATIVO!");
+        return;
+      }
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
         return;
       }
 
@@ -939,18 +1099,21 @@
       const existing = loadUserRecord(whats);
       closePopupGratis();
 
-      if (isPaidActive()) {
+      if (hasPaidPlanForWhats(whats) || localStorage.getItem(KEY_PAID_FLAG) === "1") {
+        addPaidWhats(whats);
+        localStorage.setItem(KEY_ACTIVE_WHATS, whats);
         saveUserRecord({
           nome,
           whatsapp: whats,
           email,
-          tempo_restante: existing ? existing.tempo_restante : 0,
-          ja_usou_gratis: true
+          tempo_restante: existing ? existing.tempo_restante : INITIAL_FREE_SEC,
+          ja_usou_gratis: existing ? existing.ja_usou_gratis : false
         });
+        unlockFromZero();
         fillPerfilInputs();
         updateStatusText();
         updateTimerDisplay();
-        showToast("Acesso liberado!");
+        showToast("PLANO ATIVO!");
         runPendingAction();
         return;
       }
@@ -962,14 +1125,10 @@
         if (existing.tempo_restante <= 0 || existing.ja_usou_gratis) {
           existing.tempo_restante = 0;
           existing.ja_usou_gratis = true;
-          timerRunning = false;
           saveUserRecord(existing);
           fillPerfilInputs();
-          updateStatusText();
-          updateTimerDisplay();
-          pendingAction = null;
-          showToast("Seu tempo grátis acabou! Escolha um plano para continuar");
-          openTab("tab-lock", true);
+          lockScreenAtZero();
+          showToast("SEU TEMPO GRÁTIS ACABOU! Escolha um plano para continuar");
           return;
         }
 
@@ -1010,6 +1169,10 @@
     }
 
     function handleProtectedAction(actionFn) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
       closePopupGratis();
 
       if (isPaidActive()) {
@@ -1025,9 +1188,7 @@
       }
 
       if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
-        timerRunning = false;
-        showToast("Seu tempo grátis acabou! Escolha um plano para continuar");
-        openTab("tab-lock", true);
+        lockScreenAtZero();
         return;
       }
 
@@ -1041,6 +1202,10 @@
     }
 
     function handleTabClick(tabId) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
       closePopupGratis();
 
       if (tabId === "tab-home") {
@@ -1061,9 +1226,7 @@
       }
 
       if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
-        timerRunning = false;
-        showToast("Seu tempo grátis acabou! Escolha um plano para continuar");
-        openTab("tab-lock", true);
+        lockScreenAtZero();
         return;
       }
 
@@ -1077,6 +1240,10 @@
     }
 
     function irParaPlanosDireto() {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
       closePopupGratis();
       openTab("tab-home", true);
       const sec = document.getElementById("secaoPlanos");
@@ -1084,13 +1251,17 @@
     }
 
     function openTab(tabId, force = false) {
+      if (!force && isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
       closePopupGratis();
       let target = tabId;
-      const u = getCurrentUser();
-      const expired = !isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis);
+      const expired = isLockedAtZero();
 
       if (!force && expired && target !== "tab-lock" && target !== "tab-checkout") {
-        target = "tab-lock";
+        lockScreenAtZero();
+        return;
       }
 
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
@@ -1115,10 +1286,18 @@
     }
 
     function openCheckout(nomePlano, valorPlano, stripeUrl) {
-      localStorage.setItem(KEY_PENDING_PAY, JSON.stringify({ nomePlano, valorPlano, at: Date.now() }));
+      const u = getCurrentUser();
+      localStorage.setItem(KEY_PENDING_PAY, JSON.stringify({
+        nomePlano,
+        valorPlano,
+        whatsapp: u ? u.whatsapp : "",
+        at: Date.now()
+      }));
       document.getElementById("checkoutPlanoNome").textContent = nomePlano;
       document.getElementById("checkoutPlanoValor").textContent = valorPlano;
       document.getElementById("checkoutStripeLink").href = stripeUrl;
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.remove("open");
       openTab("tab-checkout", true);
     }
 
@@ -1130,40 +1309,54 @@
     }
 
     function confirmarPagamentoPix() {
+      const u = getCurrentUser();
+      const pending = JSON.parse(localStorage.getItem(KEY_PENDING_PAY) || "{}");
+      const w = normWhats((u && u.whatsapp) || pending.whatsapp || "");
+      if (w) addPaidWhats(w);
       localStorage.setItem(KEY_PAID_FLAG, "1");
       timerRunning = false;
+      unlockFromZero();
       updateTimerDisplay();
       updateStatusText();
-      showToast("Acesso total liberado!");
+      showToast("PLANO ATIVO!");
       openTab("tab-home", true);
     }
 
     function verificarPagamentoAgora() {
       if (isPaidActive()) {
+        unlockFromZero();
         updateTimerDisplay();
         updateStatusText();
-        showToast("Assinatura ativa e confirmada!");
+        showToast("PLANO ATIVO!");
         return;
       }
       if (localStorage.getItem(KEY_PENDING_PAY)) {
+        const u = getCurrentUser();
+        const pending = JSON.parse(localStorage.getItem(KEY_PENDING_PAY) || "{}");
+        const w = normWhats((u && u.whatsapp) || pending.whatsapp || "");
+        if (w) addPaidWhats(w);
         localStorage.setItem(KEY_PAID_FLAG, "1");
         timerRunning = false;
+        unlockFromZero();
         updateTimerDisplay();
         updateStatusText();
-        showToast("Pagamento verificado e acesso liberado!");
+        showToast("PLANO ATIVO!");
         return;
       }
-      showToast("Nenhum pagamento confirmado ainda.");
+      showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
     }
 
     function liberarComCodigo() {
       const val = ((document.getElementById("codigoLiberarInput").value || "").trim()).toUpperCase();
       if (val === "RIO-TESTE") {
+        const u = getCurrentUser();
+        if (u && u.whatsapp) addPaidWhats(u.whatsapp);
         localStorage.setItem(KEY_PAID_FLAG, "1");
         timerRunning = false;
+        unlockFromZero();
         updateTimerDisplay();
         updateStatusText();
-        showToast("Acesso liberado com código RIO-TESTE!");
+        showToast("PLANO ATIVO!");
         openTab("tab-home", true);
       } else {
         showToast("Código inválido. Use RIO-TESTE.");
@@ -1176,6 +1369,10 @@
     }
 
     function toggleFav(id, titulo) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
       let favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
       const idx = favs.findIndex((f) => f.id === id);
       if (idx >= 0) {
@@ -1242,7 +1439,7 @@
       const el = document.getElementById("statusContaTexto");
       if (!el) return;
       if (isPaidActive()) {
-        el.textContent = "Status: ACESSO TOTAL ATIVO";
+        el.textContent = "Status: PLANO ATIVO";
         return;
       }
       const u = getCurrentUser();
@@ -1268,20 +1465,20 @@
 
       const dict = {
         pt: {
-          banner: "VOCÊ ESTÁ NO MODO GRÁTIS",
-          badge: "30 MINUTOS GRÁTIS PARA TESTAR"
+          banner: isPaidActive() ? "PLANO ATIVO" : "VOCÊ ESTÁ NO MODO GRÁTIS",
+          badge: isPaidActive() ? "PLANO ATIVO" : "30 MINUTOS GRÁTIS PARA TESTAR"
         },
         es: {
-          banner: "ESTÁS EN MODO GRATIS",
-          badge: "30 MINUTOS GRATIS PARA PROBAR"
+          banner: isPaidActive() ? "PLANO ATIVO" : "ESTÁS EN MODO GRATIS",
+          badge: isPaidActive() ? "PLANO ATIVO" : "30 MINUTOS GRATIS PARA PROBAR"
         },
         en: {
-          banner: "YOU ARE IN FREE MODE",
-          badge: "30 MINUTES FREE TRIAL"
+          banner: isPaidActive() ? "PLANO ATIVO" : "YOU ARE IN FREE MODE",
+          badge: isPaidActive() ? "PLANO ATIVO" : "30 MINUTES FREE TRIAL"
         }
       }[lang] || {
-        banner: "VOCÊ ESTÁ NO MODO GRÁTIS",
-        badge: "30 MINUTOS GRÁTIS PARA TESTAR"
+        banner: isPaidActive() ? "PLANO ATIVO" : "VOCÊ ESTÁ NO MODO GRÁTIS",
+        badge: isPaidActive() ? "PLANO ATIVO" : "30 MINUTOS GRÁTIS PARA TESTAR"
       };
 
       document.getElementById("modoGratisBanner").textContent = dict.banner;
@@ -1290,34 +1487,39 @@
 
     function updateTimerDisplay() {
       const el = document.getElementById("topTimerLabel");
-      if (!el) return;
+      const bannerEl = document.getElementById("modoGratisBanner");
+      const badgeEl = document.getElementById("mainBadge");
 
       if (isPaidActive()) {
-        el.textContent = "ACESSO TOTAL ATIVO";
+        if (el) el.style.display = "none";
+        if (bannerEl) bannerEl.textContent = "PLANO ATIVO";
+        if (badgeEl) badgeEl.textContent = "PLANO ATIVO";
         return;
       }
 
+      if (el) el.style.display = "block";
       const u = getCurrentUser();
       if (!u) {
-        el.textContent = "TEMPO GRÁTIS: 30:00";
+        if (el) el.textContent = "TEMPO GRÁTIS: 30:00";
         return;
       }
 
       if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
-        el.textContent = "TEMPO GRÁTIS: 00:00";
+        if (el) el.textContent = "TEMPO GRÁTIS: 00:00";
         return;
       }
 
       if (timerRunning) {
-        el.textContent = "TEMPO GRÁTIS: " + formatSec(u.tempo_restante);
+        if (el) el.textContent = "TEMPO GRÁTIS: " + formatSec(u.tempo_restante);
       } else {
-        el.textContent = "TEMPO GRÁTIS PAUSADO: " + formatSec(u.tempo_restante);
+        if (el) el.textContent = "TEMPO GRÁTIS PAUSADO: " + formatSec(u.tempo_restante);
       }
     }
 
     setInterval(() => {
       if (isPaidActive()) {
         timerRunning = false;
+        unlockFromZero();
         updateTimerDisplay();
         return;
       }
@@ -1336,12 +1538,8 @@
       if (u.tempo_restante <= 0) {
         u.tempo_restante = 0;
         u.ja_usou_gratis = true;
-        timerRunning = false;
         saveUserRecord(u);
-        updateTimerDisplay();
-        updateStatusText();
-        showToast("Seu tempo grátis acabou! Escolha um plano para continuar");
-        openTab("tab-lock", true);
+        lockScreenAtZero();
         return;
       }
 
@@ -1350,7 +1548,6 @@
     }, 1000);
 
     (function init() {
-      // Garante que nenhum popup fique travando a tela ao iniciar
       const modal = document.getElementById("popupGratis");
       if (modal) modal.classList.remove("open");
 
@@ -1366,14 +1563,18 @@
       timerRunning = false;
       lastTickMs = null;
 
-      const u = getCurrentUser();
-      if (!isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis)) {
-        u.tempo_restante = 0;
-        u.ja_usou_gratis = true;
-        saveUserRecord(u);
+      if (isPaidActive()) {
+        unlockFromZero();
         updateTimerDisplay();
-        openTab("tab-lock", true);
+        openTab("tab-home", true);
+        return;
+      }
+
+      const u = getCurrentUser();
+      if (u && (u.tempo_restante <= 0 || u.ja_usou_gratis)) {
+        lockScreenAtZero();
       } else {
+        unlockFromZero();
         updateTimerDisplay();
         openTab("tab-home", true);
       }
