@@ -29,6 +29,30 @@
       padding-bottom: 92px;
       overflow-x: hidden;
       line-height: 1.45;
+      pointer-events: auto !important;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    .btn,
+    .pill-btn,
+    .btn-heart,
+    .card,
+    .plan-card,
+    nav.bottom-nav,
+    nav.bottom-nav button {
+      pointer-events: auto !important;
+    }
+
+    button,
+    a,
+    .btn,
+    .pill-btn,
+    .btn-heart,
+    nav.bottom-nav button {
+      cursor: pointer !important;
     }
 
     .top-red-bar {
@@ -97,7 +121,7 @@
     .modo-gratis-box {
       padding: 12px 16px 6px;
       position: relative;
-      z-index: 5;
+      z-index: 15;
     }
 
     .modo-gratis-title {
@@ -116,6 +140,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      position: relative;
+      z-index: 15;
     }
 
     .pill-btn {
@@ -138,7 +164,7 @@
       display: none !important;
       padding: 10px 16px 16px;
       position: relative;
-      z-index: 2;
+      z-index: 10;
     }
 
     .page.active {
@@ -162,6 +188,7 @@
       padding: 14px;
       margin-bottom: 14px;
       position: relative;
+      z-index: 10;
     }
 
     .card-pink {
@@ -187,6 +214,8 @@
       display: block;
       text-align: center;
       text-decoration: none;
+      position: relative;
+      z-index: 15;
     }
 
     .btn-pink {
@@ -223,6 +252,8 @@
       border-radius: 14px;
       padding: 14px;
       margin: 10px 0;
+      position: relative;
+      z-index: 12;
     }
 
     .plan-price {
@@ -298,21 +329,24 @@
       font-weight: 800;
     }
 
-    .popup-backdrop {
+    /* POPUP CENTRAL - QUANDO FECHADO, COMPLETAMENTE INATIVO */
+    .popup-backdrop:not(.open) {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .popup-backdrop.open {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.82);
-      display: none;
+      display: flex !important;
+      visibility: visible !important;
       align-items: center;
       justify-content: center;
       padding: 18px;
       z-index: 2500;
-      pointer-events: none;
-    }
-
-    .popup-backdrop.open {
-      display: flex;
-      pointer-events: auto;
+      pointer-events: auto !important;
     }
 
     .popup-modal {
@@ -326,7 +360,7 @@
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
-      pointer-events: auto;
+      pointer-events: auto !important;
     }
 
     .popup-modal h2 {
@@ -344,20 +378,25 @@
       text-align: center;
     }
 
-    .fullscreen-lock {
+    /* TELA CHEIA QUANDO TEMPO GRÁTIS CHEGA A 00:00 - QUANDO FECHADA, COMPLETAMENTE INATIVA */
+    .fullscreen-lock:not(.open) {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .fullscreen-lock.open {
       position: fixed;
       inset: 0;
       background: #000000;
       z-index: 4000;
-      display: none;
+      display: flex !important;
+      visibility: visible !important;
       align-items: center;
       justify-content: center;
       padding: 20px;
       overflow-y: auto;
-    }
-
-    .fullscreen-lock.open {
-      display: flex;
+      pointer-events: auto !important;
     }
 
     .fullscreen-lock-box {
@@ -369,6 +408,7 @@
       border-radius: 20px;
       padding: 22px 18px;
       text-align: center;
+      pointer-events: auto !important;
     }
 
     nav.bottom-nav {
@@ -382,7 +422,7 @@
       grid-template-columns: repeat(5, 1fr);
       padding: 8px 4px;
       z-index: 1000;
-      pointer-events: auto;
+      pointer-events: auto !important;
     }
 
     nav.bottom-nav button {
@@ -394,6 +434,7 @@
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      pointer-events: auto !important;
     }
 
     nav.bottom-nav button.active,
@@ -417,7 +458,7 @@
       z-index: 5000;
       max-width: 92vw;
       text-align: center;
-      pointer-events: none;
+      pointer-events: none !important;
     }
   </style>
 </head>
@@ -933,4 +974,488 @@
       const u = getCurrentUser();
       if (u) {
         u.tempo_restante = 0;
-        u.ja_usou_gratis =
+        u.ja_usou_gratis = true;
+        saveUserRecord(u);
+      }
+      timerRunning = false;
+      lastTickMs = null;
+      closePopupGratis();
+      syncFrontPageState();
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.add("open");
+    }
+
+    function unlockFromZero() {
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.remove("open");
+      syncFrontPageState();
+    }
+
+    function testarTravaAgora() {
+      const u = getCurrentUser();
+      if (u) {
+        u.tempo_restante = 0;
+        u.ja_usou_gratis = true;
+        saveUserRecord(u);
+      }
+      localStorage.removeItem(KEY_PAID_FLAG);
+      lockScreenAtZero();
+      showToast("Trava de 00:00 ativada para teste!");
+    }
+
+    function sairTrocarUsuario() {
+      pauseTimerAndSave();
+      timerRunning = false;
+      lastTickMs = null;
+      localStorage.removeItem(KEY_ACTIVE_WHATS);
+      localStorage.removeItem(KEY_PAID_FLAG);
+      document.getElementById("perfilNome").value = "";
+      document.getElementById("perfilEmail").value = "";
+      document.getElementById("perfilWhats").value = "";
+      unlockFromZero();
+      openTab("tab-home", true);
+      showToast("Sessão encerrada. Cadastre ou informe outro WhatsApp.");
+    }
+
+    function irParaPlanosBloqueado() {
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.remove("open");
+      openTab("tab-lock", true);
+    }
+
+    function jaPagueiLiberarAcesso() {
+      const u = getCurrentUser();
+      const perfilInput = document.getElementById("perfilWhats") ? document.getElementById("perfilWhats").value : "";
+      const sugestao = normWhats(perfilInput || (u ? u.whatsapp : ""));
+      const digitado = window.prompt("Digite seu WhatsApp com DDD para verificar seu pagamento:", sugestao);
+      if (digitado === null) return;
+
+      const clean = normWhats(digitado);
+      if (!clean) {
+        showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
+        return;
+      }
+
+      const temPlano = hasPaidPlanForWhats(clean) || (localStorage.getItem(KEY_PAID_FLAG) === "1" && u && normWhats(u.whatsapp) === clean);
+
+      if (temPlano) {
+        addPaidWhats(clean);
+        localStorage.setItem(KEY_PAID_FLAG, "1");
+        localStorage.setItem(KEY_ACTIVE_WHATS, clean);
+        const rec = loadUserRecord(clean);
+        if (rec) {
+          saveUserRecord(rec);
+        }
+        timerRunning = false;
+        lastTickMs = null;
+        unlockFromZero();
+        fillPerfilInputs();
+        showToast("PLANO ATIVO!");
+        openTab("tab-home", true);
+      } else {
+        showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
+      }
+    }
+
+    function formatSec(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const mm = String(Math.floor(safe / 60)).padStart(2, "0");
+      const ss = String(safe % 60).padStart(2, "0");
+      return mm + ":" + ss;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 3400);
+    }
+
+    const audio = document.getElementById("audioEntrada");
+    function toggleMusica() {
+      const btn = document.getElementById("btnPararMusica");
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        if (btn) btn.textContent = "PARAR MÚSICA";
+        showToast("Música tocando");
+      } else {
+        audio.pause();
+        if (btn) btn.textContent = "TOCAR MÚSICA";
+        showToast("Música parada");
+      }
+    }
+
+    function pauseTimerAndSave() {
+      if (!timerRunning || isPaidActive()) return;
+      const u = getCurrentUser();
+      if (u && lastTickMs) {
+        const spentSec = Math.floor((Date.now() - lastTickMs) / 1000);
+        if (spentSec > 0) {
+          u.tempo_restante = Math.max(0, u.tempo_restante - spentSec);
+          if (u.tempo_restante <= 0) {
+            u.tempo_restante = 0;
+            u.ja_usou_gratis = true;
+            saveUserRecord(u);
+            lockScreenAtZero();
+            return;
+          }
+          saveUserRecord(u);
+          lastTickMs = Date.now();
+        }
+      }
+      syncFrontPageState();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pauseTimerAndSave();
+      } else if (timerRunning && !isPaidActive() && !isLockedAtZero()) {
+        lastTickMs = Date.now();
+      }
+    });
+
+    window.addEventListener("pagehide", pauseTimerAndSave);
+    window.addEventListener("beforeunload", pauseTimerAndSave);
+
+    function openPopupGratis(isReturning = false) {
+      if (isPaidActive()) {
+        return;
+      }
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+
+      const tituloEl = document.getElementById("popupTitulo");
+      const subEl = document.getElementById("popupSubtitulo");
+      const btnEl = document.getElementById("popupBtnSubmit");
+      const lastW = localStorage.getItem(KEY_ACTIVE_WHATS);
+      const lastUser = lastW ? loadUserRecord(lastW) : null;
+
+      if (isReturning || (lastUser && lastUser.ja_usou_gratis) || (lastUser && lastUser.tempo_restante < INITIAL_FREE_SEC)) {
+        tituloEl.textContent = "Bem-vindo de volta! Confirma seu cadastro pra continuar";
+        subEl.textContent = "Informe seu Nome, WhatsApp e E-mail para conferir seu tempo ou plano";
+        btnEl.textContent = "CONFIRMAR CADASTRO";
+      } else {
+        tituloEl.textContent = "GANHE SEU TEMPO GRÁTIS";
+        subEl.textContent = "Preencha para conhecer o aplicativo e ganhar 30 minutos grátis";
+        btnEl.textContent = "LIBERAR MEU TEMPO GRÁTIS";
+      }
+
+      document.getElementById("popNome").value = "";
+      document.getElementById("popWhats").value = "";
+      document.getElementById("popEmail").value = "";
+
+      const modal = document.getElementById("popupGratis");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closePopupGratis() {
+      const modal = document.getElementById("popupGratis");
+      if (modal) modal.classList.remove("open");
+      pendingAction = null;
+    }
+
+    function submitPopupGratis(e) {
+      if (e && e.preventDefault) e.preventDefault();
+
+      const nome = (document.getElementById("popNome").value || "").trim();
+      const whats = normWhats(document.getElementById("popWhats").value || "");
+      const email = (document.getElementById("popEmail").value || "").trim();
+
+      if (!nome || !whats || !email) {
+        showToast("Preencha Nome, WhatsApp e E-mail!");
+        return;
+      }
+
+      const existing = loadUserRecord(whats);
+      closePopupGratis();
+
+      if (hasPaidPlanForWhats(whats) || localStorage.getItem(KEY_PAID_FLAG) === "1") {
+        addPaidWhats(whats);
+        localStorage.setItem(KEY_ACTIVE_WHATS, whats);
+        saveUserRecord({
+          nome,
+          whatsapp: whats,
+          email,
+          tempo_restante: existing ? existing.tempo_restante : INITIAL_FREE_SEC,
+          ja_usou_gratis: existing ? existing.ja_usou_gratis : false
+        });
+        unlockFromZero();
+        fillPerfilInputs();
+        showToast("PLANO ATIVO!");
+        runPendingAction();
+        return;
+      }
+
+      if (existing) {
+        existing.nome = nome;
+        existing.email = email;
+
+        if (existing.tempo_restante <= 0 || existing.ja_usou_gratis) {
+          existing.tempo_restante = 0;
+          existing.ja_usou_gratis = true;
+          saveUserRecord(existing);
+          fillPerfilInputs();
+          lockScreenAtZero();
+          showToast("SEU TEMPO GRÁTIS ACABOU! Escolha um plano para continuar");
+          return;
+        }
+
+        saveUserRecord(existing);
+        timerRunning = true;
+        lastTickMs = Date.now();
+        fillPerfilInputs();
+        syncFrontPageState();
+        showToast("Bem-vindo de volta, " + existing.nome + "! Você ainda tem " + formatSec(existing.tempo_restante) + " de grátis");
+        runPendingAction();
+        return;
+      }
+
+      const novoUsuario = {
+        nome,
+        whatsapp: whats,
+        email,
+        tempo_restante: INITIAL_FREE_SEC,
+        ja_usou_gratis: false
+      };
+      saveUserRecord(novoUsuario);
+      timerRunning = true;
+      lastTickMs = Date.now();
+      fillPerfilInputs();
+      syncFrontPageState();
+      showToast("AGORA SIM, VOCÊ PODE APROVEITAR SEU TEMPO GRÁTIS!");
+      runPendingAction();
+    }
+
+    function runPendingAction() {
+      if (typeof pendingAction === "function") {
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    }
+
+    function handleProtectedAction(actionFn) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+      closePopupGratis();
+
+      if (isPaidActive()) {
+        actionFn();
+        return;
+      }
+
+      const u = getCurrentUser();
+      if (!u) {
+        pendingAction = actionFn;
+        openPopupGratis(false);
+        return;
+      }
+
+      if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
+        lockScreenAtZero();
+        return;
+      }
+
+      if (!timerRunning) {
+        pendingAction = actionFn;
+        openPopupGratis(true);
+        return;
+      }
+
+      actionFn();
+    }
+
+    function handleBottomNav(item) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+      closePopupGratis();
+
+      if (item === "festas" || item === "comer" || item === "mapa") {
+        openTab("tab-home", true);
+        return;
+      }
+      if (item === "favoritos") {
+        handleTabClick("tab-favoritos");
+        return;
+      }
+      if (item === "perfil") {
+        openTab("tab-perfil", true);
+      }
+    }
+
+    function handleTabClick(tabId) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+      closePopupGratis();
+
+      if (tabId === "tab-home" || tabId === "tab-perfil") {
+        openTab(tabId, true);
+        return;
+      }
+
+      if (isPaidActive()) {
+        openTab(tabId, true);
+        return;
+      }
+
+      const u = getCurrentUser();
+      if (!u) {
+        pendingAction = () => openTab(tabId, true);
+        openPopupGratis(false);
+        return;
+      }
+
+      if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
+        lockScreenAtZero();
+        return;
+      }
+
+      if (!timerRunning) {
+        pendingAction = () => openTab(tabId, true);
+        openPopupGratis(true);
+        return;
+      }
+
+      openTab(tabId, true);
+    }
+
+    function irParaPlanosDireto() {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+      closePopupGratis();
+      openTab("tab-home", true);
+      const sec = document.getElementById("secaoPlanos");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openTab(tabId, force = false) {
+      if (!force && isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+      closePopupGratis();
+      let target = tabId;
+      const expired = isLockedAtZero();
+
+      if (!force && expired && target !== "tab-lock" && target !== "tab-checkout") {
+        lockScreenAtZero();
+        return;
+      }
+
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const el = document.getElementById(target) || document.getElementById("tab-home");
+      if (el) el.classList.add("active");
+
+      document.querySelectorAll(".pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === target);
+      });
+
+      document.querySelectorAll("nav.bottom-nav button").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-nav") === target);
+      });
+
+      if (target === "tab-favoritos") renderFavoritos();
+      if (target === "tab-perfil") {
+        fillPerfilInputs();
+        updateStatusText();
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function openCheckout(nomePlano, valorPlano, stripeUrl) {
+      const u = getCurrentUser();
+      localStorage.setItem(KEY_PENDING_PAY, JSON.stringify({
+        nomePlano,
+        valorPlano,
+        whatsapp: u ? u.whatsapp : "",
+        at: Date.now()
+      }));
+      document.getElementById("checkoutPlanoNome").textContent = nomePlano;
+      document.getElementById("checkoutPlanoValor").textContent = valorPlano;
+      document.getElementById("checkoutStripeLink").href = stripeUrl;
+      const lockEl = document.getElementById("telaTravadaZero");
+      if (lockEl) lockEl.classList.remove("open");
+      openTab("tab-checkout", true);
+    }
+
+    function copiarPix() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("PIX-RIO-MAP").catch(() => {});
+      }
+      showToast("Chave PIX copiada: PIX-RIO-MAP");
+    }
+
+    function confirmarPagamentoPix() {
+      const u = getCurrentUser();
+      const pending = JSON.parse(localStorage.getItem(KEY_PENDING_PAY) || "{}");
+      const w = normWhats((u && u.whatsapp) || pending.whatsapp || "");
+      if (w) addPaidWhats(w);
+      localStorage.setItem(KEY_PAID_FLAG, "1");
+      timerRunning = false;
+      unlockFromZero();
+      showToast("PLANO ATIVO!");
+      openTab("tab-home", true);
+    }
+
+    function verificarPagamentoAgora() {
+      if (isPaidActive()) {
+        unlockFromZero();
+        showToast("PLANO ATIVO!");
+        return;
+      }
+      if (localStorage.getItem(KEY_PENDING_PAY)) {
+        const u = getCurrentUser();
+        const pending = JSON.parse(localStorage.getItem(KEY_PENDING_PAY) || "{}");
+        const w = normWhats((u && u.whatsapp) || pending.whatsapp || "");
+        if (w) addPaidWhats(w);
+        localStorage.setItem(KEY_PAID_FLAG, "1");
+        timerRunning = false;
+        unlockFromZero();
+        showToast("PLANO ATIVO!");
+        return;
+      }
+      showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
+    }
+
+    function liberarComCodigo() {
+      const val = ((document.getElementById("codigoLiberarInput").value || "").trim()).toUpperCase();
+      if (val === "RIO-TESTE") {
+        const u = getCurrentUser();
+        if (u && u.whatsapp) addPaidWhats(u.whatsapp);
+        localStorage.setItem(KEY_PAID_FLAG, "1");
+        timerRunning = false;
+        unlockFromZero();
+        showToast("PLANO ATIVO!");
+        openTab("tab-home", true);
+      } else {
+        showToast("Código inválido. Use RIO-TESTE.");
+      }
+    }
+
+    function openWhats(phone, text) {
+      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener");
+    }
+
+    function toggleFav(id, titulo) {
+      if (isLockedAtZero()) {
+        lockScreenAtZero();
+        return;
+      }
+      let favs = JSON.
