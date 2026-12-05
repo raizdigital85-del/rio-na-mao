@@ -38,7 +38,7 @@ body{background:#111;color:white}
 .formulario-fundo{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
 .formulario-caixa{background:white;border-radius:20px;padding:24px 18px;text-align:center;color:#222;max-width:340px;width:100%}
 .formulario-caixa h3{font-size:21px;font-weight:900}
-.formulario-caixa p{font-size:14px;margin-top:8px;color:#555}
+.formulario-caixa p{font-size:14px;margin-top:8px;color:#555;line-height:1.4}
 .campo-form{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;margin-top:12px;font-size:15px;font-weight:bold}
 .btn-form{background:#00FF88;color:#111;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer;width:100%}
 </style>
@@ -106,8 +106,9 @@ body{background:#111;color:white}
   <div class="formulario-caixa">
     <div style="font-size:40px">🌴</div>
     <h3>CADASTRE-SE PARA ENTRAR</h3>
-    <p>Preencha para liberar seus 30 minutos grátis 👽</p>
+    <p>Preencha o formulário para entrar no seu plano para aproveitar o seu plano grátis de 30 minutos.</p>
     <input id="nome" class="campo-form" placeholder="Seu nome">
+    <input id="email" class="campo-form" placeholder="Seu e-mail" type="email">
     <input id="zap" class="campo-form" placeholder="Seu WhatsApp">
     <button class="btn-form" onclick="enviarFormulario()">👉 ENTRAR GRÁTIS</button>
   </div>
@@ -125,9 +126,10 @@ function abrirFormulario(){
 }
 function enviarFormulario(){
   let nome = document.getElementById('nome').value.trim();
+  let email = document.getElementById('email').value.trim();
   let zap = document.getElementById('zap').value.trim();
-  if(nome === "" || zap === ""){
-    alert("⚠️ Preencha nome e WhatsApp para entrar!");
+  if(nome === "" || email === "" || zap === ""){
+    alert("⚠️ Preencha nome, e-mail e WhatsApp para entrar!");
     return;
   }
   cadastroFeito = true;
