@@ -760,9 +760,13 @@
     <button type="button" data-nav="tab-favoritos" onclick="handleTabClick('tab-favoritos')">Favoritos</button>
     <button type="button" data-nav="tab-perfil" onclick="handleTabClick('tab-perfil')">Perfil</button>
   </nav>
-
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const INITIAL_FREE_SEC = 30 * 60;
+        const SUPABASE_URL = "https://ueeowjpktxmgdibpdtnp.supabase.co ";
+    const SUPABASE_ANON_KEY = "sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2 ";
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const KEY_ACTIVE_WHATS = "rio_ultimo_whatsapp_v2";
     const KEY_PAID_FLAG = "rio_assinatura_paga_v2";
     const KEY_FAVS = "rio_fav_items_v2";
