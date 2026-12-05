@@ -108,13 +108,18 @@ body{background:#111;color:white}
 </div>
 
 <script>
-let segundos = 30*60;
+// ===== CONFIGURAÇÃO DO TEMPO =====
+let TEMPO_TOTAL = 30*60; // 30 minutos
+let segundos = TEMPO_TOTAL;
 let intervalo = null;
 let modo = "MODO GRÁTIS - TESTE";
 let cadastroFeito = false;
 let paginaPendente = "";
 let zapAtual = "";
 let emailAtual = "";
+let nomeAtual = "";
+
+// ===== ID DO APARELHO =====
 function pegarIdAparelho(){
   let id = localStorage.getItem("rio_device_id");
   if(!id){
@@ -124,11 +129,18 @@ function pegarIdAparelho(){
   return id;
 }
 let idAparelho = pegarIdAparelho();
+
 function formatar(s){let m=Math.floor(s/60);let ss=s%60;return (m<10?"0"+m:m)+":"+(ss<10?"0"+ss:ss);}
 function limparZap(z){return z.replace(/\D/g,"");}
+
+// ===== VERIFICA SE JÁ GASTOU TUDO =====
+function jaGastouTudo(){
+  if(localStorage.getItem("rio_device_usou_gratis") === "SIM") return true;
+  return false;
+}
 function jaUsouGratis(zap,email){
   try{
-    if(localStorage.getItem("rio_device_usou_gratis") === "SIM"){return true;}
+    if(jaGastouTudo()) return true;
     let lista = JSON.parse(localStorage.getItem("rio_usou_gratis") || "[]");
     let z = limparZap(zap);
     let e = email.toLowerCase().trim();
@@ -142,10 +154,36 @@ function marcarComoUsou(zap,email){
     let lista = JSON.parse(localStorage.getItem("rio_usou_gratis") || "[]");
     lista.push({zap: limparZap(zap), email: email.toLowerCase().trim(), device: idAparelho, data: new Date().toISOString()});
     localStorage.setItem("rio_usou_gratis", JSON.stringify(lista));
+    // Limpa o tempo salvo, porque já acabou
+    localStorage.removeItem("rio_tempo_restante");
+    localStorage.removeItem("rio_usuario_ativo");
   }catch(e){}
 }
+
+// ===== SALVA O TEMPO TODA HORA - PRA VOLTAR DE ONDE PAROU =====
+function salvarTempo(){
+  try{
+    localStorage.setItem("rio_tempo_restante", segundos);
+    localStorage.setItem("rio_usuario_ativo", JSON.stringify({nome:nomeAtual, zap:zapAtual, email:emailAtual, device:idAparelho}));
+  }catch(e){}
+}
+function carregarTempoSalvo(){
+  try{
+    let t = localStorage.getItem("rio_tempo_restante");
+    if(t !== null){
+      let v = parseInt(t);
+      if(!isNaN(v) && v >= 0 && v <= TEMPO_TOTAL){
+        segundos = v;
+        return true;
+      }
+    }
+  }catch(e){}
+  return false;
+}
+
 function abrirFormulario(){document.getElementById('formulario').style.display='flex';}
 function mostrarPlanos(){document.getElementById('planos').style.display='flex';}
+
 function escolherPlano(plano){
   document.getElementById('planos').style.display='none';
   modo="ASSINADO - " + plano;
@@ -160,59 +198,28 @@ function escolherPlano(plano){
   document.getElementById('aviso').innerHTML="<h3>✅ VOCÊ ESTÁ COM PLANO ASSINADO</h3><p>🟢 <b style='color:#00FF88'>SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Plano: <b>"+plano+"</b><br>Você está online e com acesso total.</p>";
   alert("✅ PLANO " + plano + " ASSINADO! Acesso total, sem limite.");
 }
+
 function enviarFormulario(){
   let nome = document.getElementById('nome').value.trim();
   let email = document.getElementById('email').value.trim();
   let zap = document.getElementById('zap').value.trim();
   if(nome === "" || email === "" || zap === ""){alert("⚠️ Preencha nome, e-mail e WhatsApp para entrar!");return;}
+
+  // SE JÁ GASTOU OS 30 MIN - TRAVA NA HORA
   if(jaUsouGratis(zap, email)){
     document.getElementById('formulario').style.display='none';
     alert("⏰ Você aproveitou os seus 30 minutos grátis. Agora, para continuar, assine um de nossos planos.");
     mostrarPlanos();
     return;
   }
+
+  // SE JÁ TINHA TEMPO SALVO NESSE APARELHO - VOLTA DE ONDE PAROU
+  let tempoSalvo = localStorage.getItem("rio_tempo_restante");
+  let usuarioSalvo = null;
+  try{ usuarioSalvo = JSON.parse(localStorage.getItem("rio_usuario_ativo") || "null"); }catch(e){}
+
   zapAtual = zap;
   emailAtual = email;
+  nomeAtual = nome;
   cadastroFeito = true;
-  document.getElementById('formulario').style.display='none';
-  alert("✅ Bem-vindo, " + nome + "! Cadastro feito. Aproveite seus 30 minutos grátis.");
-  if(paginaPendente !== ""){let p = paginaPendente;paginaPendente = "";abrir(p);} else {ativarGratis();}
-}
-function ativarGratis(){
-  if(!cadastroFeito){abrirFormulario();return;}
-  modo="MODO GRÁTIS - TESTE";
-  document.getElementById('barra').style.display='block';
-  document.getElementById('barra').innerHTML="⏰ TEMPO GRÁTIS: <span id='timer'>30:00</span>";
-  document.getElementById('barra').style.background="#E53935";
-  document.getElementById('status').style.display='block';
-  document.getElementById('aviso').style.display='block';
-  document.getElementById('status-modo').innerText="MODO GRÁTIS - TESTE";
-  document.getElementById('status-plano').innerText="ATIVO - MODO GRÁTIS";
-  if(!intervalo){
-    intervalo=setInterval(()=>{
-      segundos--;
-      let el=document.getElementById('timer');
-      if(el) el.innerText=formatar(segundos);
-      if(segundos<=0){
-        clearInterval(intervalo);
-        intervalo=null;
-        if(zapAtual && emailAtual) marcarComoUsou(zapAtual, emailAtual);
-        alert("⏰ Você aproveitou os seus 30 minutos grátis. Agora, para continuar, assine um de nossos planos.");
-        mostrarPlanos();
-      }
-    },1000);
-  }
-  window.scrollTo(0,0);
-}
-function assinar(){
-  if(!cadastroFeito){abrirFormulario();return;}
-  mostrarPlanos();
-}
-function abrir(n){
-  if(!cadastroFeito){paginaPendente = n;abrirFormulario();return;}
-  document.getElementById('home').style.display='none';document.getElementById('pagina').style.display='block';document.getElementById('titulo-pagina').innerText=n;document.getElementById('info-aba').innerHTML="🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";window.scrollTo(0,0);
-}
-function voltar(){document.getElementById('pagina').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
-</script>
-</body>
-</html>
+  document.getElementById('form
