@@ -36,6 +36,8 @@
       border-bottom: 2px solid #00ff88;
       padding: 12px 16px;
       text-align: center;
+      position: relative;
+      z-index: 10;
     }
 
     .top-timer-line {
@@ -69,6 +71,8 @@
       text-align: center;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
+      position: relative;
+      z-index: 5;
     }
 
     header.app-header h1 {
@@ -92,6 +96,8 @@
 
     .modo-gratis-box {
       padding: 12px 16px 6px;
+      position: relative;
+      z-index: 5;
     }
 
     .modo-gratis-title {
@@ -131,6 +137,8 @@
     .page {
       display: none;
       padding: 10px 16px 16px;
+      position: relative;
+      z-index: 2;
     }
 
     .page.active {
@@ -276,6 +284,7 @@
       color: #00ff88;
     }
 
+    /* POPUP CENTRAL - QUANDO FECHADO, NÃO BLOQUEIA NADA */
     .popup-backdrop {
       position: fixed;
       inset: 0;
@@ -285,10 +294,12 @@
       justify-content: center;
       padding: 18px;
       z-index: 2500;
+      pointer-events: none;
     }
 
     .popup-backdrop.open {
       display: flex;
+      pointer-events: auto;
     }
 
     .popup-modal {
@@ -302,6 +313,7 @@
       position: relative;
       max-height: 88vh;
       overflow-y: auto;
+      pointer-events: auto;
     }
 
     .popup-modal h2 {
@@ -330,6 +342,7 @@
       grid-template-columns: repeat(5, 1fr);
       padding: 8px 4px;
       z-index: 1000;
+      pointer-events: auto;
     }
 
     nav.bottom-nav button {
@@ -364,6 +377,7 @@
       z-index: 3000;
       max-width: 92vw;
       text-align: center;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -430,14 +444,14 @@
 
   <!-- ==================== HOME ==================== -->
   <section id="tab-home" class="page active">
-    <div class="card card-gold">
+    <div class="card card-gold" onclick="openPopupGratis(false)">
       <p style="margin:0 0 8px;font-weight:900;color:#ffcc00;">
         COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹
       </p>
       <p style="margin:0;font-size:13.5px;">
         O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a nossa guia parceira, onde se hospedar, os melhores quiosques, os pontos turísticos e mais, DESCONTOS em diversos estabelecimentos comprando pelo nosso app. Pra fechar, o mapa completo pra você não se perder.
       </p>
-      <button type="button" class="btn btn-pink" style="margin-top:12px;" onclick="openPopupGratis()">CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
+      <button type="button" class="btn btn-pink" style="margin-top:12px;" onclick="event.stopPropagation(); openPopupGratis(false);">CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
     </div>
 
     <div class="qr-box">
@@ -449,44 +463,44 @@
     <div id="secaoPlanos" class="card">
       <h2 class="section-title">💰 PLANOS DE ASSINATURA</h2>
 
-      <div class="plan-card">
+      <div class="plan-card" onclick="handleProtectedAction(() => openCheckout('A - 1 DIA', 'R$39,99', 'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07'))">
         <strong>PLANO A - 1 DIA</strong>
         <div class="plan-price">R$39,99</div>
-        <button type="button" class="btn" onclick="handleProtectedAction(() => openCheckout('A - 1 DIA', 'R$39,99', 'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07'))">ASSINAR PLANO A - R$39,99</button>
+        <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('A - 1 DIA', 'R$39,99', 'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07'))">ASSINAR PLANO A - R$39,99</button>
       </div>
 
-      <div class="plan-card">
+      <div class="plan-card" onclick="handleProtectedAction(() => openCheckout('B - 7 DIAS', 'R$69,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05'))">
         <strong>PLANO B - 7 DIAS</strong>
         <div class="plan-price">R$69,99</div>
-        <button type="button" class="btn" onclick="handleProtectedAction(() => openCheckout('B - 7 DIAS', 'R$69,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05'))">ASSINAR PLANO B - R$69,99</button>
+        <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('B - 7 DIAS', 'R$69,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05'))">ASSINAR PLANO B - R$69,99</button>
       </div>
 
-      <div class="plan-card">
+      <div class="plan-card" onclick="handleProtectedAction(() => openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06'))">
         <strong>PLANO C - 30 DIAS</strong>
         <div class="plan-price">R$179,99</div>
-        <button type="button" class="btn" onclick="handleProtectedAction(() => openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06'))">ASSINAR PLANO C - R$179,99</button>
+        <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06'))">ASSINAR PLANO C - R$179,99</button>
       </div>
     </div>
 
     <div class="card card-pink">
       <h2 class="section-title" style="color:#ff00cc;">🔥 CUPOM RIO50 - 50% OFF</h2>
 
-      <div class="plan-card" style="border-color:#ff00cc;">
+      <div class="plan-card" style="border-color:#ff00cc;" onclick="handleProtectedAction(() => openCheckout('A - RIO50', 'R$19,99', 'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08'))">
         <strong>PLANO A (CUPOM RIO50)</strong>
         <div class="plan-price" style="color:#ff00cc;">R$19,99</div>
-        <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openCheckout('A - RIO50', 'R$19,99', 'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08'))">ASSINAR COM DESCONTO - R$19,99</button>
+        <button type="button" class="btn btn-pink" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('A - RIO50', 'R$19,99', 'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08'))">ASSINAR COM DESCONTO - R$19,99</button>
       </div>
 
-      <div class="plan-card" style="border-color:#ff00cc;">
+      <div class="plan-card" style="border-color:#ff00cc;" onclick="handleProtectedAction(() => openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09'))">
         <strong>PLANO B (CUPOM RIO50)</strong>
         <div class="plan-price" style="color:#ff00cc;">R$34,99</div>
-        <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09'))">ASSINAR COM DESCONTO - R$34,99</button>
+        <button type="button" class="btn btn-pink" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09'))">ASSINAR COM DESCONTO - R$34,99</button>
       </div>
 
-      <div class="plan-card" style="border-color:#ff00cc;">
+      <div class="plan-card" style="border-color:#ff00cc;" onclick="handleProtectedAction(() => openCheckout('C - RIO50', 'R$89,99', 'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a'))">
         <strong>PLANO C (CUPOM RIO50)</strong>
         <div class="plan-price" style="color:#ff00cc;">R$89,99</div>
-        <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openCheckout('C - RIO50', 'R$89,99', 'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a'))">ASSINAR COM DESCONTO - R$89,99</button>
+        <button type="button" class="btn btn-pink" onclick="event.stopPropagation(); handleProtectedAction(() => openCheckout('C - RIO50', 'R$89,99', 'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a'))">ASSINAR COM DESCONTO - R$89,99</button>
       </div>
     </div>
   </section>
@@ -495,143 +509,143 @@
   <section id="tab-guloseimas" class="page">
     <h2 class="section-title">GULOSEIMAS DA ORLA DE COPA</h2>
 
-    <div class="card card-pink">
-      <button id="fav-ei_quero_bolo" type="button" class="btn-heart" onclick="toggleFav('ei_quero_bolo', 'EI, QUERO BOLO')">❤️ FAVORITAR</button>
+    <div class="card card-pink" onclick="handleProtectedAction(() => openWhats('5521981600571', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">
+      <button id="fav-ei_quero_bolo" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('ei_quero_bolo', 'EI, QUERO BOLO')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;color:#00ff88;">EI, QUERO BOLO</h3>
       <p style="margin:0 0 6px;">Bolos caseiros, fatias especiais, sobremesas e doces na orla de Copacabana.</p>
       <p style="margin:0 0 10px;font-weight:900;color:#ffcc00;">Valores: Fatias a partir de R$12 • Bolos especiais sob consulta</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521981600571', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp 21 98160-0571</button>
-      <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openWhats('5511952671566', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp 11 95267-1566</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521981600571', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp 21 98160-0571</button>
+      <button type="button" class="btn btn-pink" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5511952671566', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp 11 95267-1566</button>
     </div>
   </section>
 
   <!-- ==================== FESTAS ==================== -->
   <section id="tab-festas" class="page">
     <h2 class="section-title">FESTAS NO RIO</h2>
-    <div class="card">
-      <button id="fav-festas_pilar" type="button" class="btn-heart" onclick="toggleFav('festas_pilar', 'Pilar - Festas & Bailes')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero informações de Festas no Rio'))">
+      <button id="fav-festas_pilar" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('festas_pilar', 'Pilar - Festas & Bailes')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Pilar - Festas & Bailes Seguros</h3>
       <p style="margin:0 0 10px;">Roteiros noturnos, Lapa e acompanhamento seguro.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero informações de Festas no Rio'))">WhatsApp Pilar (5521988906447)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero informações de Festas no Rio'))">WhatsApp Pilar (5521988906447)</button>
     </div>
   </section>
 
   <!-- ==================== ONDE COMER ==================== -->
   <section id="tab-comer" class="page">
     <h2 class="section-title">ONDE COMER NO RIO</h2>
-    <div class="card">
-      <button id="fav-comer_mariza" type="button" class="btn-heart" onclick="toggleFav('comer_mariza', 'Mariza - Gastronomia')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Quero dicas de onde comer no Rio'))">
+      <button id="fav-comer_mariza" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('comer_mariza', 'Mariza - Gastronomia')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Mariza - Gastronomia & Dicas Locais</h3>
       <p style="margin:0 0 10px;">Onde comer bem e barato no Rio de Janeiro.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Quero dicas de onde comer no Rio'))">WhatsApp Mariza (5521971727383)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Quero dicas de onde comer no Rio'))">WhatsApp Mariza (5521971727383)</button>
     </div>
   </section>
 
   <!-- ==================== LANCHE ==================== -->
   <section id="tab-lanche" class="page">
     <h2 class="section-title">LANCHE</h2>
-    <div class="card">
-      <button id="fav-lanche_denise" type="button" class="btn-heart" onclick="toggleFav('lanche_denise', 'Denise Costa - Lanches')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521986522492', 'Olá Denise Costa! Quero pedir lanche'))">
+      <button id="fav-lanche_denise" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('lanche_denise', 'Denise Costa - Lanches')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Denise Costa - Lanches & Sabores</h3>
       <p style="margin:0 0 10px;">Lanches rápidos e opções para o seu dia no Rio.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521986522492', 'Olá Denise Costa! Quero pedir lanche'))">WhatsApp Denise Costa (5521986522492)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521986522492', 'Olá Denise Costa! Quero pedir lanche'))">WhatsApp Denise Costa (5521986522492)</button>
     </div>
   </section>
 
   <!-- ==================== TATU ==================== -->
   <section id="tab-tatu" class="page">
     <h2 class="section-title">TATU</h2>
-    <div class="card">
-      <button id="fav-tatu_junior" type="button" class="btn-heart" onclick="toggleFav('tatu_junior', 'Junior Rasta - Tatu')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5588993703979', 'Olá Junior Rasta! Vim do RIO TA NA MÃO DIGITAL'))">
+      <button id="fav-tatu_junior" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('tatu_junior', 'Junior Rasta - Tatu')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Junior Rasta - Tatu & Arte</h3>
       <p style="margin:0 0 10px;">Agendamento e atendimento com Junior Rasta.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5588993703979', 'Olá Junior Rasta! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp Junior Rasta (5588993703979)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5588993703979', 'Olá Junior Rasta! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp Junior Rasta (5588993703979)</button>
     </div>
   </section>
 
   <!-- ==================== TRANCISTA DA ORLA ==================== -->
   <section id="tab-trancista" class="page">
     <h2 class="section-title">TRANCISTA DA ORLA</h2>
-    <div class="card">
-      <button id="fav-trancista_junior" type="button" class="btn-heart" onclick="toggleFav('trancista_junior', 'Junior Rasta - Trancista da Orla')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5588993703979', 'Olá! Quero falar sobre Trancista da Orla'))">
+      <button id="fav-trancista_junior" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('trancista_junior', 'Junior Rasta - Trancista da Orla')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Junior Rasta - Trancista da Orla</h3>
       <p style="margin:0 0 10px;">Tranças, estilo e atendimento na orla.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5588993703979', 'Olá! Quero falar sobre Trancista da Orla'))">WhatsApp (5588993703979)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5588993703979', 'Olá! Quero falar sobre Trancista da Orla'))">WhatsApp (5588993703979)</button>
     </div>
   </section>
 
   <!-- ==================== SPACE 4:20 ==================== -->
   <section id="tab-space420" class="page">
     <h2 class="section-title">SPACE 4:20</h2>
-    <div class="card">
-      <button id="fav-space420" type="button" class="btn-heart" onclick="toggleFav('space420', 'Space 4:20')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá! Quero informações sobre Space 4:20'))">
+      <button id="fav-space420" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('space420', 'Space 4:20')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Space 4:20</h3>
       <p style="margin:0 0 10px;">Parceiro oficial Space 4:20 no Rio.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá! Quero informações sobre Space 4:20'))">WhatsApp Space 4:20</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521988906447', 'Olá! Quero informações sobre Space 4:20'))">WhatsApp Space 4:20</button>
     </div>
   </section>
 
   <!-- ==================== PRAIAS ==================== -->
   <section id="tab-praias" class="page">
     <h2 class="section-title">PRAIAS</h2>
-    <div class="card">
-      <button id="fav-praias_saveiros" type="button" class="btn-heart" onclick="toggleFav('praias_saveiros', 'Saveiros Tour - 15% OFF')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521994656620', 'Olá Saveiros Tour! Quero meu desconto de 15% OFF'))">
+      <button id="fav-praias_saveiros" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('praias_saveiros', 'Saveiros Tour - 15% OFF')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Saveiros Tour - 15% OFF</h3>
       <p style="margin:0 0 10px;">Passeios marítimos e praias com 15% OFF para quem está no app.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521994656620', 'Olá Saveiros Tour! Quero meu desconto de 15% OFF'))">WhatsApp Saveiros Tour (5521994656620)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521994656620', 'Olá Saveiros Tour! Quero meu desconto de 15% OFF'))">WhatsApp Saveiros Tour (5521994656620)</button>
     </div>
   </section>
 
   <!-- ==================== TURÍSTICOS ==================== -->
   <section id="tab-turisticos" class="page">
     <h2 class="section-title">TURÍSTICOS</h2>
-    <div class="card">
-      <button id="fav-turisticos_pilar" type="button" class="btn-heart" onclick="toggleFav('turisticos_pilar', 'Pilar - Passeio Turístico')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero fazer passeio turístico no Rio'))">
+      <button id="fav-turisticos_pilar" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('turisticos_pilar', 'Pilar - Passeio Turístico')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Pilar - Passeio Turístico</h3>
       <p style="margin:0 0 10px;">Roteiros pelos pontos turísticos do Rio com guia parceira.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero fazer passeio turístico no Rio'))">WhatsApp Pilar (5521988906447)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero fazer passeio turístico no Rio'))">WhatsApp Pilar (5521988906447)</button>
     </div>
   </section>
 
   <!-- ==================== HOSPEDAGEM ==================== -->
   <section id="tab-hospedagem" class="page">
     <h2 class="section-title">HOSPEDAGEM</h2>
-    <div class="card">
-      <button id="fav-hospedagem_mariza" type="button" class="btn-heart" onclick="toggleFav('hospedagem_mariza', 'Mariza - Hospedagem')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Procuro hospedagem no Rio'))">
+      <button id="fav-hospedagem_mariza" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('hospedagem_mariza', 'Mariza - Hospedagem')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Mariza - Hospedagem</h3>
       <p style="margin:0 0 10px;">Indicações de hospedagem no Rio de Janeiro.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Procuro hospedagem no Rio'))">WhatsApp Mariza (5521971727383)</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Procuro hospedagem no Rio'))">WhatsApp Mariza (5521971727383)</button>
     </div>
   </section>
 
   <!-- ==================== QUIOSQUES ==================== -->
   <section id="tab-quiosques" class="page">
     <h2 class="section-title">QUIOSQUES</h2>
-    <div class="card">
-      <button id="fav-quiosques_nativo" type="button" class="btn-heart" onclick="toggleFav('quiosques_nativo', 'Nativo Posto 4')">❤️ FAVORITAR</button>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521994656620', 'Olá! Quero ir ao Nativo Posto 4 pelo RIO TA NA MÃO DIGITAL'))">
+      <button id="fav-quiosques_nativo" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('quiosques_nativo', 'Nativo Posto 4')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Nativo Posto 4</h3>
       <p style="margin:0 0 10px;">Quiosque parceiro Nativo Posto 4 na orla de Copacabana.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521994656620', 'Olá! Quero ir ao Nativo Posto 4 pelo RIO TA NA MÃO DIGITAL'))">WhatsApp Nativo Posto 4</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521994656620', 'Olá! Quero ir ao Nativo Posto 4 pelo RIO TA NA MÃO DIGITAL'))">WhatsApp Nativo Posto 4</button>
     </div>
   </section>
 
   <!-- ==================== MAPA ==================== -->
   <section id="tab-mapa" class="page">
     <h2 class="section-title">MAPA</h2>
-    <div class="card">
+    <div class="card" onclick="handleProtectedAction(() => window.open('https://maps.google.com/?q=Copacabana+Posto+4+Rio+de+Janeiro', '_blank', 'noopener'))">
       <h3 style="margin:0 0 6px;">Mapa do Rio de Janeiro</h3>
       <p style="margin:0 0 10px;">Navegue pelas regiões e pontos parceiros do Rio.</p>
-      <button type="button" class="btn" onclick="handleProtectedAction(() => window.open('https://maps.google.com/?q=Copacabana+Posto+4+Rio+de+Janeiro', '_blank', 'noopener'))">ABRIR MAPA</button>
+      <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => window.open('https://maps.google.com/?q=Copacabana+Posto+4+Rio+de+Janeiro', '_blank', 'noopener'))">ABRIR MAPA</button>
     </div>
   </section>
 
   <!-- ==================== ÁREA DE RISCO ==================== -->
   <section id="tab-risco" class="page">
     <h2 class="section-title">ÁREA DE RISCO</h2>
-    <div class="card card-pink">
+    <div class="card card-pink" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero orientação de rota segura no Rio'))">
       <h3 style="margin:0 0 6px;color:#ff00cc;">Cuidados e Segurança</h3>
       <p style="margin:0 0 10px;">Evite andar sozinho em ruas desertas à noite e confirme sempre rotas com guia parceiro.</p>
-      <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero orientação de rota segura no Rio'))">FALAR COM GUIA PILAR</button>
+      <button type="button" class="btn btn-pink" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero orientação de rota segura no Rio'))">FALAR COM GUIA PILAR</button>
     </div>
   </section>
 
@@ -702,7 +716,7 @@
       </div>
       <button type="button" class="btn btn-outline" onclick="copiarPix()">COPIAR PIX-RIO-MAP</button>
       <button type="button" class="btn btn-pink" onclick="confirmarPagamentoPix()">JÁ PAGUEI NO PIX - LIBERAR</button>
-      <button type="button" class="btn btn-outline" onclick="openTab('tab-home')">VOLTAR</button>
+      <button type="button" class="btn btn-outline" onclick="openTab('tab-home', true)">VOLTAR</button>
     </div>
   </section>
 
@@ -747,7 +761,7 @@
   </nav>
 
   <script>
-    const INITIAL_FREE_SEC = 30 * 60; // 1800 segundos = 30:00
+    const INITIAL_FREE_SEC = 30 * 60;
     const KEY_ACTIVE_WHATS = "rio_ultimo_whatsapp_v2";
     const KEY_PAID_FLAG = "rio_assinatura_paga_v2";
     const KEY_FAVS = "rio_fav_items_v2";
@@ -863,7 +877,6 @@
       updateTimerDisplay();
     }
 
-    // Sempre que o usuário sai da aba/app, pausa e salva o tempo exato
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         pauseTimerAndSave();
@@ -872,13 +885,8 @@
       }
     });
 
-    window.addEventListener("pagehide", () => {
-      pauseTimerAndSave();
-    });
-
-    window.addEventListener("beforeunload", () => {
-      pauseTimerAndSave();
-    });
+    window.addEventListener("pagehide", pauseTimerAndSave);
+    window.addEventListener("beforeunload", pauseTimerAndSave);
 
     function openPopupGratis(isReturning = false) {
       if (isPaidActive()) {
@@ -896,17 +904,15 @@
         tituloEl.textContent = "Bem-vindo de volta! Confirma seu cadastro pra continuar";
         subEl.textContent = "Informe seu Nome, WhatsApp e E-mail para conferir seu tempo ou plano";
         btnEl.textContent = "CONFIRMAR CADASTRO";
-        document.getElementById("popNome").value = "";
-        document.getElementById("popWhats").value = "";
-        document.getElementById("popEmail").value = "";
       } else {
         tituloEl.textContent = "GANHE SEU TEMPO GRÁTIS";
         subEl.textContent = "Preencha para conhecer o aplicativo e ganhar 30 minutos grátis";
         btnEl.textContent = "LIBERAR MEU TEMPO GRÁTIS";
-        document.getElementById("popNome").value = "";
-        document.getElementById("popWhats").value = "";
-        document.getElementById("popEmail").value = "";
       }
+
+      document.getElementById("popNome").value = "";
+      document.getElementById("popWhats").value = "";
+      document.getElementById("popEmail").value = "";
 
       const modal = document.getElementById("popupGratis");
       if (modal) modal.classList.add("open");
@@ -931,8 +937,7 @@
       }
 
       const existing = loadUserRecord(whats);
-      const modal = document.getElementById("popupGratis");
-      if (modal) modal.classList.remove("open");
+      closePopupGratis();
 
       if (isPaidActive()) {
         saveUserRecord({
@@ -950,7 +955,6 @@
         return;
       }
 
-      // Se esse WhatsApp já existe no aparelho
       if (existing) {
         existing.nome = nome;
         existing.email = email;
@@ -969,7 +973,6 @@
           return;
         }
 
-        // Ainda tem tempo restante: continua exatamente de onde parou (nunca reseta para 30:00)
         saveUserRecord(existing);
         timerRunning = true;
         lastTickMs = Date.now();
@@ -981,7 +984,6 @@
         return;
       }
 
-      // Novo WhatsApp: ganha 30 minutos grátis UMA ÚNICA VEZ
       const novoUsuario = {
         nome,
         whatsapp: whats,
@@ -1008,6 +1010,8 @@
     }
 
     function handleProtectedAction(actionFn) {
+      closePopupGratis();
+
       if (isPaidActive()) {
         actionFn();
         return;
@@ -1027,7 +1031,6 @@
         return;
       }
 
-      // Se voltou e o timer ainda não foi retomado nesta sessão, exige confirmar cadastro primeiro
       if (!timerRunning) {
         pendingAction = actionFn;
         openPopupGratis(true);
@@ -1038,6 +1041,8 @@
     }
 
     function handleTabClick(tabId) {
+      closePopupGratis();
+
       if (tabId === "tab-home") {
         openTab("tab-home", true);
         return;
@@ -1072,12 +1077,14 @@
     }
 
     function irParaPlanosDireto() {
+      closePopupGratis();
       openTab("tab-home", true);
       const sec = document.getElementById("secaoPlanos");
       if (sec) sec.scrollIntoView({ behavior: "smooth" });
     }
 
     function openTab(tabId, force = false) {
+      closePopupGratis();
       let target = tabId;
       const u = getCurrentUser();
       const expired = !isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis);
@@ -1087,4 +1094,290 @@
       }
 
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-      const el = document.get
+      const el = document.getElementById(target) || document.getElementById("tab-home");
+      if (el) el.classList.add("active");
+
+      document.querySelectorAll(".pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === target);
+      });
+
+      document.querySelectorAll("nav.bottom-nav button").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-nav") === target);
+      });
+
+      if (target === "tab-favoritos") renderFavoritos();
+      if (target === "tab-perfil") {
+        fillPerfilInputs();
+        updateStatusText();
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function openCheckout(nomePlano, valorPlano, stripeUrl) {
+      localStorage.setItem(KEY_PENDING_PAY, JSON.stringify({ nomePlano, valorPlano, at: Date.now() }));
+      document.getElementById("checkoutPlanoNome").textContent = nomePlano;
+      document.getElementById("checkoutPlanoValor").textContent = valorPlano;
+      document.getElementById("checkoutStripeLink").href = stripeUrl;
+      openTab("tab-checkout", true);
+    }
+
+    function copiarPix() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("PIX-RIO-MAP").catch(() => {});
+      }
+      showToast("Chave PIX copiada: PIX-RIO-MAP");
+    }
+
+    function confirmarPagamentoPix() {
+      localStorage.setItem(KEY_PAID_FLAG, "1");
+      timerRunning = false;
+      updateTimerDisplay();
+      updateStatusText();
+      showToast("Acesso total liberado!");
+      openTab("tab-home", true);
+    }
+
+    function verificarPagamentoAgora() {
+      if (isPaidActive()) {
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Assinatura ativa e confirmada!");
+        return;
+      }
+      if (localStorage.getItem(KEY_PENDING_PAY)) {
+        localStorage.setItem(KEY_PAID_FLAG, "1");
+        timerRunning = false;
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Pagamento verificado e acesso liberado!");
+        return;
+      }
+      showToast("Nenhum pagamento confirmado ainda.");
+    }
+
+    function liberarComCodigo() {
+      const val = ((document.getElementById("codigoLiberarInput").value || "").trim()).toUpperCase();
+      if (val === "RIO-TESTE") {
+        localStorage.setItem(KEY_PAID_FLAG, "1");
+        timerRunning = false;
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Acesso liberado com código RIO-TESTE!");
+        openTab("tab-home", true);
+      } else {
+        showToast("Código inválido. Use RIO-TESTE.");
+      }
+    }
+
+    function openWhats(phone, text) {
+      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener");
+    }
+
+    function toggleFav(id, titulo) {
+      let favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
+      const idx = favs.findIndex((f) => f.id === id);
+      if (idx >= 0) {
+        favs.splice(idx, 1);
+        showToast("Removido dos favoritos");
+      } else {
+        favs.push({ id, titulo });
+        showToast("Salvo nos favoritos");
+      }
+      localStorage.setItem(KEY_FAVS, JSON.stringify(favs));
+      syncFavButtons();
+      renderFavoritos();
+    }
+
+    function syncFavButtons() {
+      const favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
+      const ids = new Set(favs.map((f) => f.id));
+      document.querySelectorAll(".btn-heart").forEach((btn) => {
+        const id = btn.id.replace("fav-", "");
+        btn.classList.toggle("saved", ids.has(id));
+      });
+    }
+
+    function renderFavoritos() {
+      const box = document.getElementById("favoritosContainer");
+      if (!box) return;
+      const favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
+      if (!favs.length) {
+        box.innerHTML = "<p style='margin:0;'>Nenhum favorito salvo ainda. Toque em ❤️ FAVORITAR nos cards.</p>";
+        return;
+      }
+      box.innerHTML = favs
+        .map((f) => "<div style='padding:8px 0;border-bottom:1px solid #222;font-weight:800;'>❤️ " + f.titulo + "</div>")
+        .join("");
+    }
+
+    function savePerfil() {
+      const nome = (document.getElementById("perfilNome").value || "").trim();
+      const email = (document.getElementById("perfilEmail").value || "").trim();
+      const whats = normWhats(document.getElementById("perfilWhats").value || "");
+      const existing = loadUserRecord(whats);
+
+      saveUserRecord({
+        nome,
+        email,
+        whatsapp: whats,
+        tempo_restante: existing ? existing.tempo_restante : INITIAL_FREE_SEC,
+        ja_usou_gratis: existing ? existing.ja_usou_gratis : false
+      });
+      updateStatusText();
+      updateTimerDisplay();
+      showToast("Perfil salvo!");
+    }
+
+    function fillPerfilInputs() {
+      const u = getCurrentUser();
+      if (!u) return;
+      if (u.nome) document.getElementById("perfilNome").value = u.nome;
+      if (u.email) document.getElementById("perfilEmail").value = u.email;
+      if (u.whatsapp) document.getElementById("perfilWhats").value = u.whatsapp;
+    }
+
+    function updateStatusText() {
+      const el = document.getElementById("statusContaTexto");
+      if (!el) return;
+      if (isPaidActive()) {
+        el.textContent = "Status: ACESSO TOTAL ATIVO";
+        return;
+      }
+      const u = getCurrentUser();
+      if (!u) {
+        el.textContent = "Status: AGUARDANDO CADASTRO GRÁTIS";
+        return;
+      }
+      if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
+        el.textContent = "Status: TEMPO GRÁTIS ESGOTADO";
+        return;
+      }
+      el.textContent = "Status: " + formatSec(u.tempo_restante) + " DE GRÁTIS RESTANTES";
+    }
+
+    function changeLang(lang) {
+      localStorage.setItem(KEY_LANG, lang);
+      applyLangTexts(lang);
+    }
+
+    function applyLangTexts(lang) {
+      const sel = document.getElementById("perfilIdioma");
+      if (sel) sel.value = lang;
+
+      const dict = {
+        pt: {
+          banner: "VOCÊ ESTÁ NO MODO GRÁTIS",
+          badge: "30 MINUTOS GRÁTIS PARA TESTAR"
+        },
+        es: {
+          banner: "ESTÁS EN MODO GRATIS",
+          badge: "30 MINUTOS GRATIS PARA PROBAR"
+        },
+        en: {
+          banner: "YOU ARE IN FREE MODE",
+          badge: "30 MINUTES FREE TRIAL"
+        }
+      }[lang] || {
+        banner: "VOCÊ ESTÁ NO MODO GRÁTIS",
+        badge: "30 MINUTOS GRÁTIS PARA TESTAR"
+      };
+
+      document.getElementById("modoGratisBanner").textContent = dict.banner;
+      document.getElementById("mainBadge").textContent = dict.badge;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("topTimerLabel");
+      if (!el) return;
+
+      if (isPaidActive()) {
+        el.textContent = "ACESSO TOTAL ATIVO";
+        return;
+      }
+
+      const u = getCurrentUser();
+      if (!u) {
+        el.textContent = "TEMPO GRÁTIS: 30:00";
+        return;
+      }
+
+      if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
+        el.textContent = "TEMPO GRÁTIS: 00:00";
+        return;
+      }
+
+      if (timerRunning) {
+        el.textContent = "TEMPO GRÁTIS: " + formatSec(u.tempo_restante);
+      } else {
+        el.textContent = "TEMPO GRÁTIS PAUSADO: " + formatSec(u.tempo_restante);
+      }
+    }
+
+    setInterval(() => {
+      if (isPaidActive()) {
+        timerRunning = false;
+        updateTimerDisplay();
+        return;
+      }
+
+      const u = getCurrentUser();
+      if (!u || !timerRunning) {
+        updateTimerDisplay();
+        return;
+      }
+
+      const now = Date.now();
+      const elapsedSec = lastTickMs ? Math.max(1, Math.floor((now - lastTickMs) / 1000)) : 1;
+      lastTickMs = now;
+
+      u.tempo_restante = Math.max(0, u.tempo_restante - elapsedSec);
+      if (u.tempo_restante <= 0) {
+        u.tempo_restante = 0;
+        u.ja_usou_gratis = true;
+        timerRunning = false;
+        saveUserRecord(u);
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Seu tempo grátis acabou! Escolha um plano para continuar");
+        openTab("tab-lock", true);
+        return;
+      }
+
+      saveUserRecord(u);
+      updateTimerDisplay();
+    }, 1000);
+
+    (function init() {
+      // Garante que nenhum popup fique travando a tela ao iniciar
+      const modal = document.getElementById("popupGratis");
+      if (modal) modal.classList.remove("open");
+
+      const savedLang = localStorage.getItem(KEY_LANG);
+      const navLang = (navigator.language || "pt").toLowerCase();
+      const activeLang = savedLang || (navLang.startsWith("es") ? "es" : (navLang.startsWith("pt") ? "pt" : "en"));
+      applyLangTexts(activeLang);
+
+      fillPerfilInputs();
+      syncFavButtons();
+      updateStatusText();
+
+      timerRunning = false;
+      lastTickMs = null;
+
+      const u = getCurrentUser();
+      if (!isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis)) {
+        u.tempo_restante = 0;
+        u.ja_usou_gratis = true;
+        saveUserRecord(u);
+        updateTimerDisplay();
+        openTab("tab-lock", true);
+      } else {
+        updateTimerDisplay();
+        openTab("tab-home", true);
+      }
+    })();
+  </script>
+</body>
+</html>
