@@ -43,6 +43,7 @@ body{background:#111;color:white}
 .popup-caixa h3{font-size:22px;font-weight:900}
 .popup-caixa p{font-size:15px;font-weight:bold;margin-top:10px;line-height:1.4}
 .btn-popup{background:#111;color:#00FF88;border:0;padding:12px 20px;border-radius:20px;font-weight:900;font-size:15px;margin-top:16px;cursor:pointer;width:100%}
+.campo-form{width:100%;padding:12px;border-radius:10px;border:0;margin-top:10px;font-size:15px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -109,13 +110,24 @@ body{background:#111;color:white}
   <div class="info-aba" id="info-aba"></div>
   <div class="vazio">📂 Aba vazia por enquanto.<br><br>Depois a gente coloca o conteúdo aqui.</div>
 </div>
-
+<div id="popup-form" class="popup-fundo">
+  <div class="popup-caixa" onclick="event.stopPropagation()">
+    <div style="font-size:40px">📝</div>
+    <h3>GANHE SEU ACESSO GRÁTIS!</h3>
+    <p>Preencha o formulário para ganhar seus 30 minutos grátis 👽</p>
+    <input id="f-nome" class="campo-form" placeholder="Seu nome">
+    <input id="f-whats" class="campo-form" placeholder="Seu WhatsApp / Telefone">
+    <input id="f-email" class="campo-form" placeholder="Seu e-mail">
+    <button class="btn-popup" onclick="enviarFormulario()">👉 LIBERAR MEUS 30 MINUTOS GRÁTIS</button>
+  </div>
+</div>
 <div id="popup" class="popup-fundo" onclick="fecharPopup()">
   <div class="popup-caixa" onclick="event.stopPropagation()">
     <div style="font-size:40px">🎉</div>
     <h3>MODO GRÁTIS ATIVADO!</h3>
     <p>🌴 Aproveite seus 30 minutos grátis!<br><br>Explore tudo, sem travar. O Rio tá na sua mão! 👽🍹</p>
-    <button class="btn-popup" onclick="fecharPopup()">👉 COMEÇAR AGORA</button>
+   
+    <button class="btn-popup" onclick="abrirFormulario()">👉 COMEÇAR AGORA</button>
   </div>
 </div>
   <script>
@@ -129,6 +141,16 @@ function tocarMusica(){
     function fecharPopup(){
   document.getElementById('popup').style.display='none';
 }
+    function abrirFormulario(){
+document.getElementById('popup').style.display='none';
+document.getElementById('formulario').style.display='block';
+}
+
+    function enviarFormulario(){
+document.getElementById('formulario').style.display='none';
+ativarGratis();
+}
+
   function ativarGratis(){
   modo="MODO GRÁTIS - TESTE";
   document.getElementById('barra').style.display='block';
