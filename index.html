@@ -199,11 +199,34 @@ function escolherPlano(plano){
   alert("✅ PLANO " + plano + " ASSINADO! Acesso total, sem limite.");
 }
 
-function enviarFormulario(){
-  let nome = document.getElementById('nome').value.trim();
-  let email = document.getElementById('email').value.trim();
-  let zap = document.getElementById('zap').value.trim();
-  if(nome === "" || email === "" || zap === ""){alert("⚠️ Preencha nome, e-mail e WhatsApp para entrar!");return;}
+  function enviarFormulario(){
+  alert("CLICOU - vou testar");
+  try{
+    let nome = document.getElementById('nome').value.trim();
+    let email = document.getElementById('email').value.trim();
+    let zap = document.getElementById('zap').value.trim();
+    if(nome === "" || email === "" || zap === ""){alert("⚠️ Preencha nome, e-mail e WhatsApp!");return;}
+    if(jaUsouGratis(zap, email)){
+      document.getElementById('formulario').style.display='none';
+      alert("⏰ Você já usou os 30 min. Assine para continuar.");
+      mostrarPlanos();
+      return;
+    }
+    zapAtual = zap; emailAtual = email; nomeAtual = nome; cadastroFeito = true;
+    document.getElementById('formulario').style.display='none';
+    let tempoSalvo = localStorage.getItem("rio_tempo_restante");
+    let usuarioSalvo = null;
+    try{ usuarioSalvo = JSON.parse(localStorage.getItem("rio_usuario_ativo") || "null"); }catch(e){}
+    if(tempoSalvo !== null && usuarioSalvo && usuarioSalvo.device === idAparelho){
+      carregarTempoSalvo();
+      alert("✅ Bem-vindo de volta! Você ainda tem " + formatar(segundos));
+    } else {
+      segundos = TEMPO_TOTAL; salvarTempo();
+      alert("✅ Bem-vindo, " + nome + "! Aproveite seus 30 minutos grátis.");
+    }
+    ativarGratis();
+  }catch(e){ alert("ERRO: " + e.message); }
+}
 
   // SE JÁ GASTOU OS 30 MIN - TRAVA NA HORA
   if(jaUsouGratis(zap, email)){
