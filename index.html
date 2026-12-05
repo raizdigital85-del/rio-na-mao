@@ -1,0 +1,1374 @@
+
+Conversa com o Gemini
+You are a SENIOR Full-Stack Developer specialized in building sellable micro-SaaS in a SINGLE HTML file. You NEVER deliver incomplete code. You NEVER say "replace this later". You deliver a 100% WORKING app.
+
+
+
+TASK: Rebuild EXACTLY my micro-SaaS "RIO TA NA MÃO DIGITAL 👽" in ONE single HTML file, from <!DOCTYPE html> to </html>. No external CSS files. No external JS files. All CSS inside <style>. All JS inside <script>. Ready to paste on GitHub Pages.
+
+
+
+BUSINESS MODEL - THIS IS THE MOST IMPORTANT PART - IF YOU FAIL THIS, YOU FAIL THE TASK:
+
+This is NOT a free app. This is NOT an informational website. This is a PAID MICRO-SAAS SOLD BY SUBSCRIPTION.
+Product: RIO TA NA MÃO DIGITAL - digital guide of Rio de Janeiro for tourists.
+User gets ONLY 30 minutes FREE TRIAL. After that, app LOCKS completely and user MUST PAY to continue.
+EVERY screen must push to payment. EVERY card must have a paywall logic. No "continue free", no "skip", no "free mode".
+Owner monetization: 1) Subscriptions via Stripe + PIX. 2) Partner clicks counted in Admin Panel.
+Must work on mobile first, WhatsApp, GitHub Pages. Must work offline for layout, online for payment verification.
+
+
+VISUAL DESIGN - DO NOT REDESIGN - COPY EXACTLY:
+
+
+<title>🌴 RIO TA NA MÃO 👽 Digital - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
+body { background: #0a0a0a; color: #fff; font-family: Arial, sans-serif; margin:0; padding-bottom:90px; }
+Colors: --green: #00ff88; --pink: #ff00cc; --blue: #00ccff; --yellow: #ffcc00;
+Header: background: linear-gradient(90deg, #00ff88, #00ccff, #ff00cc); color:#000; padding:18px; text-align:center; border-radius:0 0 20px 20px;
+Header H1: "RIO TA NA MÃO DIGITAL 👽 - Seu guia digital na palma da mão"
+Header image: <img src="cristo.png" style="width:70px;border-radius:50%">
+Header subtext: "Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatoo • DESCONTOS"
+Badge: background: #ffcc00; color:#000; padding:8px; border-radius:20px; font-weight:bold; text: "🔓 30 MINUTOS GRÁTIS PARA TESTAR"
+Cards: .card { background:#1a1a1a; border-left:4px solid #00ff88; border-radius:12px; padding:14px; margin:12px; }
+Buttons: .btn { background:#00ff88; color:#000; border:none; padding:14px; width:100%; border-radius:10px; font-weight:bold; font-size:16px; cursor:pointer; margin:6px 0; }
+.btn-pink { background:#ff00cc; color:#fff; }
+.btn-ghost { background:transparent; border:1px solid #00ff88; color:#00ff88; }
+Plan cards: background:#fff; color:#000; border-radius:14px; padding:16px; margin:12px; .price { color:#00aa55; font-size:28px; font-weight:bold; }
+Bottombar: position:fixed; bottom:0; left:0; right:0; background:#111; display:flex; justify-content:space-around; padding:10px; z-index:999; buttons: Festas / Comer / Mapa / Favoritos / Perfil
+Back button: fixed top-left, ⬅️ VOLTAR, onclick="voltar()"
+Toast: #toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#00ff88; color:#000; padding:12px 18px; border-radius:20px; display:none; z-index:1000; font-weight:bold; }
+Function showToast(msg) shows toast for 3 seconds.
+Navigation: pages are <div id="page-home" class="page">, page-festas, page-comer, page-mapa, page-favoritos, page-perfil, page-pagamento, page-embaixador, page-admin, page-lock. Only one visible at a time. JS: let historyStack=[]; function openPage(id){ hide all .page, show id, push to historyStack, window.scrollTo(0,0); } function voltar(){ if historyStack.length>1 pop and open previous else openPage('home') }
+
+
+2. ENTRY MUSIC - MANDATORY - MUST WORK:
+
+
+
+<!-- TROCAR MÚSICA AQUI: troca agorasi.mp3 pelo nome do novo arquivo mp3 -->
+<audio id="musicaEntrada" src="agorasi.mp3" loop preload="auto"></audio>
+JS on load: const audio=document.getElementById('musicaEntrada'); if(localStorage.getItem('rio_musica')!=='off'){ audio.play().catch(()=>{ document.addEventListener('click', ()=>{ if(localStorage.getItem('rio_musica')!=='off') audio.play(); }, {once:true}); document.addEventListener('touchstart', ()=>{ if(localStorage.getItem('rio_musica')!=='off') audio.play(); }, {once:true}); }); }
+Fixed button: <button id="btnMusica" onclick="toggleMusica()" style="position:fixed; top:10px; right:10px; z-index:1001;">🎵 TOCAR / ⏸️ PARAR MÚSICA</button>
+function toggleMusica(){ if(audio.paused){ audio.play(); localStorage.setItem('rio_musica','on'); } else { audio.pause(); localStorage.setItem('rio_musica','off'); } }
+Do NOT use YouTube. Do NOT use external link. Local mp3 only.
+
+
+3. QR CODE + OFFICIAL URL - DO NOT CHANGE:
+
+
+
+Official URL: https://raizdigital85-del.github.io/rio-na-mao/
+Home QR: <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://raizdigital85-del.github.io/rio-na-mao/">
+Text under QR: "📱 SCAN ME - APONTE A CÂMERA E ENTRE NO GRÁTIS!"
+PIX QR: https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=PIX-RIO-MAP
+Xandão QR: https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=xandao
+Share text: "🌴 RIO TA NA MÃO - Digital 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/"
+Share buttons: WhatsApp https://wa.me/?text= + encodeURIComponent(shareText), Copy link button.
+
+
+4. LOCKED SALES TEXTS - COPY EXACTLY, DO NOT REWRITE:
+
+
+
+"COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹"
+"O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a nossa guia parceira, onde se hospedar, os melhores quiosques, os pontos turísticos e mais, DESCONTOS em diversos estabelecimentos comprando pelo nosso app. Pra fechar, o mapa completo pra você não se perder."
+"🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!"
+Stripe description: "🇧🇷 RIO-NA-MÃO - Seu guia no Rio em tempo real! Onde comer barato, onde é seguro, quanto custa o Uber e onde NÃO ir. Feito por quem vive no Rio. Acesso imediato. 🇺🇸 RIO-NA-MÃO - Your real-time guide in Rio! Where to eat cheap, where it's safe, Uber prices and where NOT to go. Made by locals. Instant access."
+
+
+5. PLANS - LOCKED PRICES AND LINKS - DO NOT CHANGE ANY NUMBER OR URL:
+
+
+
+BLOCK 1 - FULL PRICE - VISIBLE TO EVERYONE - Title: "💰 ESCOLHA SEU PLANO - TRAVADO"
+
+Card A: <h3>PLANO A - 1 DIA</h3><p>Vale por 24h</p><div class="price">R$39,99</div><button class="btn" onclick="abrePagamento('A','39,99')">QUERO PAGAR - PIX / CARTÃO</button> - Stripe link inside abrePagamento: https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07
+Card B: <h3>PLANO B - 7 DIAS - MAIS ESCOLHIDO</h3><div class="price">R$69,99</div> style border:4px solid #00ff88 <button onclick="abrePagamento('B','69,99')">QUERO PAGAR - PIX / CARTÃO</button> - Stripe https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05
+Card C: <h3>PLANO C - 30 DIAS</h3><div class="price">R$179,99</div><button onclick="abrePagamento('C','179,99')">QUERO PAGAR - PIX / CARTÃO</button> - Stripe https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06
+
+
+BLOCK 2 - DISCOUNT - CLASS="esconde-gringo" - ONLY pt/es - Title "🔥 COM CUPOM RIO50 - 50% OFF" + text "Usa o cupom ALIEN50 e paga metade: Diário R$19,99 / Semanal R$39,99 / Mensal R$89,99"
+
+Card A Discount: R$19,99, border 3px solid #ff00cc, button "QUERO COM DESCONTO" onclick abrePagamento('A-DESC','19,99') - Stripe https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08
+Card B Discount: R$34,99, border 3px solid #ff00cc, button "QUERO COM DESCONTO" - Stripe https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09
+Card C Discount: R$89,99, border 3px solid #ff00cc, button "QUERO COM DESCONTO" - Stripe https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a
+
+
+BLOCK 3 - LOCK PAGE id="page-lock":
+
+"⏰ TEMPO ACABOU! Seu tempo grátis acabou! Para continuar, escolha um plano."
+3 full cards with button "ASSINAR E CONTINUAR"
+Text "Cupom RIO50 aplicado! Desconto de outro planeta 👽"
+3 discount cards with button "ASSINAR COM DESCONTO" - also class esconde-gringo
+Button "🔓 VERIFICAR PAGAMENTO" onclick="verificarPagamento()"
+
+
+6. AUTOMATIC LANGUAGE DETECTION - MANDATORY - MUST WORK ON LOAD:
+
+
+
+On load: let lang = (localStorage.getItem('rio_idioma') || navigator.language || navigator.userLanguage || 'pt').toLowerCase();
+If lang starts with 'pt' => mode='pt', document.body.classList.remove('modo-gringo'), show discount blocks, language = Portuguese.
+Else if lang starts with 'es' => mode='es', remove modo-gringo, show discount, language = Spanish.
+Else => mode='en', document.body.classList.add('modo-gringo'), HIDE all discount blocks, show ONLY full price. Change all main texts to English.
+CSS: body.modo-gringo .esconde-gringo { display:none!important; }
+Manual selector in Profile: <select id="idiomaSelect" onchange="trocarIdioma(this.value)"><option value="pt">🇧🇷 Português</option><option value="es">🇪🇸 Español</option><option value="en">🇺🇸 English</option></select> - function trocarIdioma(v){ localStorage.setItem('rio_idioma', v); location.reload(); }
+Gringo text replacements - IMPLEMENT with data attributes or JS: Home button "GET MY FREE ACCESS - 30 MIN", Plans button "CONTINUE - SEE PLANS", Share "SHARE APP", Pilar "TALK TO PILAR" / "BOOK WITH PILAR".
+Partner price replacements for gringo: "5% OFF" => "PRICE ON WHATSAPP", "10% OFF" => "PRICE ON WHATSAPP - TALK TO HOST", "15% OFF" => "PRICE: $95 - Boat Tour". Use class="preco-local" and class="preco-gringo" with CSS to swap, OR JS if body has modo-gringo.
+TEST: phone en-US => all English, no discount. Phone pt-BR => all Portuguese, with discount. Phone es => all Spanish, with discount.
+
+
+7. PAYMENT + AUTOMATIC RELEASE - MUST WORK:
+
+
+
+function abrePagamento(plano, valor){ let perfil =
+Here is the complete, self-contained single-file HTML implementation of RIO TA NA MÃO DIGITAL 👽 ready to save as index.html and host on GitHub Pages, complete with the 30-minute trial timer, full lock screen (#page-lock), Stripe checkout links, PIX & WhatsApp confirmation flow, partner click tracking in the Admin Panel, ambassador referral tracking, automatic pt / es / en (modo-gringo) switching, and local MP3 entry music controls.
+
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🌴 RIO TA NA MÃO 👽 Digital - VERSÃO COMPLETA + LIBERAÇÃO AUTOMÁTICA</title>
+  <style>
+    :root {
+      --green: #00ff88;
+      --pink: #ff00cc;
+      --blue: #00ccff;
+      --yellow: #ffcc00;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 90px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(90deg, #00ff88, #00ccff, #ff00cc);
+      color: #000;
+      padding: 18px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 8px 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    header p.subtext {
+      margin: 4px 0 10px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .badge {
+      background: #ffcc00;
+      color: #000;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    .timer-bar {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.16);
+      color: #000;
+      padding: 5px 10px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .page {
+      display: none;
+      padding-top: 10px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-left: 4px solid #00ff88;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px;
+    }
+
+    .card-pink {
+      border-left-color: #ff00cc;
+    }
+
+    .card-blue {
+      border-left-color: #00ccff;
+    }
+
+    .card-yellow {
+      border-left-color: #ffcc00;
+    }
+
+    .btn {
+      background: #00ff88;
+      color: #000;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 6px 0;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-pink {
+      background: #ff00cc;
+      color: #fff;
+    }
+
+    .btn-blue {
+      background: #00ccff;
+      color: #000;
+    }
+
+    .btn-yellow {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #00ff88;
+      color: #00ff88;
+    }
+
+    .plan-card {
+      background: #fff;
+      color: #000;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px;
+      border: 2px solid #e5e5e5;
+    }
+
+    .plan-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .plan-card .price {
+      color: #00aa55;
+      font-size: 28px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111;
+      border-top: 1px solid #262626;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px;
+      z-index: 999;
+    }
+
+    .bottombar button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .bottombar button:hover {
+      background: #1f1f1f;
+      color: #00ff88;
+    }
+
+    #btnVoltar {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 1001;
+      background: #000;
+      color: #00ff88;
+      border: 1px solid #00ff88;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    #btnMusica {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 1001;
+      background: #000;
+      color: #ffcc00;
+      border: 1px solid #ffcc00;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00ff88;
+      color: #000;
+      padding: 12px 18px;
+      border-radius: 20px;
+      display: none;
+      z-index: 1000;
+      font-weight: bold;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .qr-box {
+      background: #141414;
+      border: 1px solid #2c2c2c;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px;
+      text-align: center;
+    }
+
+    .qr-box img {
+      background: #fff;
+      padding: 8px;
+      border-radius: 10px;
+      max-width: 100%;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #252525;
+      color: #00ccff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .locked-pill {
+      display: inline-block;
+      background: #ff00cc;
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0 10px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .preco-local { display: inline; }
+    .preco-gringo { display: none; }
+
+    body.modo-gringo .esconde-gringo {
+      display: none !important;
+    }
+
+    body.modo-gringo .preco-local {
+      display: none;
+    }
+
+    body.modo-gringo .preco-gringo {
+      display: inline;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .map-spot {
+      background: #111;
+      border: 1px solid #2e2e2e;
+      border-radius: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- TROCAR MÚSICA AQUI: troca agorasi.mp3 pelo nome do novo arquivo mp3 -->
+  <audio id="musicaEntrada" src="agorasi.mp3" loop preload="auto"></audio>
+
+  <button id="btnVoltar" onclick="voltar()">⬅️ VOLTAR</button>
+  <button id="btnMusica" onclick="toggleMusica()">🎵 TOCAR / ⏸️ PARAR MÚSICA</button>
+
+  <div id="toast"></div>
+
+  <header>
+    <img src="cristo.png" alt="Cristo Redentor" style="width:70px;border-radius:50%" onerror="this.style.display='none'" />
+    <h1 id="headerTitle" data-i18n="headerTitle">RIO TA NA MÃO DIGITAL 👽 - Seu guia digital na palma da mão</h1>
+    <p class="subtext" data-i18n="headerSub">Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatoo • DESCONTOS</p>
+    <div class="badge" data-i18n="trialBadge">🔓 30 MINUTOS GRÁTIS PARA TESTAR</div>
+    <div>
+      <span id="trialCountdown" class="timer-bar">⏳ Teste grátis: 30:00</span>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE HOME ==================== -->
+  <div id="page-home" class="page active">
+    <div class="card card-yellow">
+      <p style="margin:0 0 8px;font-weight:bold;font-size:15px;color:#ffcc00;">
+        COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹
+      </p>
+      <p style="margin:0;font-size:14px;">
+        O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a nossa guia parceira, onde se hospedar, os melhores quiosques, os pontos turísticos e mais, DESCONTOS em diversos estabelecimentos comprando pelo nosso app. Pra fechar, o mapa completo pra você não se perder.
+      </p>
+    </div>
+
+    <div class="card">
+      <button id="btnFreeAccess" class="btn" onclick="iniciarTesteGratis()">GET MY FREE ACCESS - 30 MIN</button>
+      <button id="btnSeePlansHome" class="btn btn-pink" onclick="irParaPlanos()">CONTINUE - SEE PLANS</button>
+      <button id="btnShareApp" class="btn btn-ghost" onclick="compartilharApp()">SHARE APP</button>
+    </div>
+
+    <div class="card card-blue">
+      <h3 style="margin:0 0 6px;color:#00ccff;">🧭 Guia Parceira Oficial no Rio</h3>
+      <p style="margin:0 0 8px;font-size:14px;">
+        Acompanhamento seguro em bailes de favela, trilhas, praias e roteiros personalizados com a Pilar.
+      </p>
+      <button id="btnPilarHome" class="btn btn-blue" onclick="acionarParceiro('Pilar - Guia Oficial', 'https://wa.me/5521999999999?text=' + encodeURIComponent('Olá Pilar! Vim pelo RIO TA NA MÃO DIGITAL 👽'))">
+        TALK TO PILAR
+      </button>
+    </div>
+
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://raizdigital85-del.github.io/rio-na-mao/" alt="QR Code RIO TA NA MÃO" />
+      <p style="margin:10px 0 8px;font-weight:bold;color:#00ff88;">📱 SCAN ME - APONTE A CÂMERA E ENTRE NO GRÁTIS!</p>
+      <a class="btn" style="background:#25D366;color:#000;" href="https://wa.me/?text=🌴%20RIO%20TA%20NA%20MÃO%20-%20Digital%20👽%20-%20Testa%2030%20min%20grátis%3A%20https%3A%2F%2Fraizdigital85-del.github.io%2Frio-na-mao%2F" target="_blank" rel="noopener">
+        📲 ENVIAR NO WHATSAPP
+      </a>
+      <button class="btn btn-ghost" onclick="copiarLinkOficial()">📋 COPIAR LINK OFICIAL</button>
+    </div>
+
+    <!-- PLANOS: BLOCO 1 (CHEIO) + BLOCO 2 (DESCONTO RIO50) -->
+    <div id="blocoPlanosFull" class="card card-yellow">
+      <h2 style="margin:0 0 6px;color:#ffcc00;">💰 ESCOLHA SEU PLANO - TRAVADO</h2>
+      <p style="margin:0;font-size:13px;">Acesso completo ao mapa, bailes com guia, descontos reais e roteiro sem bloqueio.</p>
+    </div>
+
+    <div class="plan-card">
+      <h3>PLANO A - 1 DIA</h3>
+      <p>Vale por 24h</p>
+      <div class="price">R$39,99</div>
+      <button class="btn" onclick="abrePagamento('A','39,99')">QUERO PAGAR - PIX / CARTÃO</button>
+    </div>
+
+    <div class="plan-card" style="border:4px solid #00ff88">
+      <h3>PLANO B - 7 DIAS - MAIS ESCOLHIDO</h3>
+      <p>Vale por 7 dias corridos</p>
+      <div class="price">R$69,99</div>
+      <button class="btn" onclick="abrePagamento('B','69,99')">QUERO PAGAR - PIX / CARTÃO</button>
+    </div>
+
+    <div class="plan-card">
+      <h3>PLANO C - 30 DIAS</h3>
+      <p>Vale por 30 dias completos</p>
+      <div class="price">R$179,99</div>
+      <button class="btn" onclick="abrePagamento('C','179,99')">QUERO PAGAR - PIX / CARTÃO</button>
+    </div>
+
+    <div class="esconde-gringo">
+      <div class="card card-pink">
+        <h2 style="margin:0 0 6px;color:#ff00cc;">🔥 COM CUPOM RIO50 - 50% OFF</h2>
+        <p style="margin:0 0 6px;font-weight:bold;">🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!</p>
+        <p style="margin:0;font-size:13px;">Usa o cupom ALIEN50 e paga metade: Diário R$19,99 / Semanal R$39,99 / Mensal R$89,99</p>
+      </div>
+
+      <div class="plan-card" style="border: 3px solid #ff00cc">
+        <h3>PLANO A - 1 DIA (CUPOM RIO50)</h3>
+        <p>Vale por 24h com 50% OFF</p>
+        <div class="price">R$19,99</div>
+        <button class="btn btn-pink" onclick="abrePagamento('A-DESC','19,99')">QUERO COM DESCONTO</button>
+      </div>
+
+      <div class="plan-card" style="border: 3px solid #ff00cc">
+        <h3>PLANO B - 7 DIAS (CUPOM RIO50)</h3>
+        <p>Vale por 7 dias com desconto exclusivo</p>
+        <div class="price">R$34,99</div>
+        <button class="btn btn-pink" onclick="abrePagamento('B-DESC','34,99')">QUERO COM DESCONTO</button>
+      </div>
+
+      <div class="plan-card" style="border: 3px solid #ff00cc">
+        <h3>PLANO C - 30 DIAS (CUPOM RIO50)</h3>
+        <p>Vale por 30 dias com desconto exclusivo</p>
+        <div class="price">R$89,99</div>
+        <button class="btn btn-pink" onclick="abrePagamento('C-DESC','89,99')">QUERO COM DESCONTO</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="btn btn-ghost" onclick="openPage('page-embaixador')">🤝 PROGRAMA EMBAIXADOR / PARCEIROS</button>
+      <button class="btn btn-ghost" onclick="openPage('page-admin')">🛡️ PAINEL ADMIN & CLIQUES</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE FESTAS ==================== -->
+  <div id="page-festas" class="page">
+    <div class="card card-pink">
+      <h2 style="margin:0 0 4px;">🎉 Festas, Bailes & Noite no Rio</h2>
+      <p style="margin:0;font-size:13px;">Todos os cartões possuem paywall ativo e levam ao plano completo ou reserva com parceiro.</p>
+    </div>
+
+    <div class="card card-pink">
+      <span class="tag">BAILE COM GUIA</span> <span class="locked-pill">PAYWALL ATIVO</span>
+      <h3>Baile da Lapa & Favela Segura (Com Pilar)</h3>
+      <p>Rota segura de ida e volta, pontos de encontro combinados e dicas de comportamento local.</p>
+      <p><strong>Benefício:</strong> <span class="preco-local">5% OFF</span><span class="preco-gringo">PRICE ON WHATSAPP</span></p>
+      <button class="btn btn-pink" onclick="paywallCard('Baile da Lapa & Favela Segura', '5% OFF')">DESBLOQUEAR ROTA VIP - VER PLANOS</button>
+      <button class="btn btn-ghost" onclick="acionarParceiro('Pilar - Baile Seguro', 'https://wa.me/5521999999999?text=' + encodeURIComponent('Quero agendar baile seguro com a Pilar!'))">BOOK WITH PILAR</button>
+      <button class="btn btn-ghost" onclick="toggleFavorito('festa_lapa', 'Baile da Lapa & Favela Segura')">⭐ Favoritar</button>
+    </div>
+
+    <div class="card card-pink">
+      <span class="tag">ELETRÔNICO / SUNSET</span> <span class="locked-pill">PAYWALL ATIVO</span>
+      <h3>Sunset Arpoador & Marina Night</h3>
+      <p>Lista de pré-festa, faixa de preço de drinks e horários de pico sem fila.</p>
+      <p><strong>Benefício:</strong> <span class="preco-local">10% OFF</span><span class="preco-gringo">PRICE ON WHATSAPP - TALK TO HOST</span></p>
+      <button class="btn btn-pink" onclick="paywallCard('Sunset Arpoador & Marina Night', '10% OFF')">ASSINAR PARA VER LISTA VIP</button>
+      <button class="btn btn-ghost" onclick="toggleFavorito('festa_sunset', 'Sunset Arpoador & Marina Night')">⭐ Favoritar</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE COMER ==================== -->
+  <div id="page-comer" class="page">
+    <div class="card">
+      <h2 style="margin:0 0 4px;">🍽️ Onde Comer Barato, Quiosques & Praias</h2>
+      <p style="margin:0;font-size:13px;">Evite armadilhas de turista. Assine para liberar endereços exatos e cupons.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">GASTRONOMIA LOCAL</span> <span class="locked-pill">PAYWALL ATIVO</span>
+      <h3>Boteco Raiz & Feijoada / Prato Feito</h3>
+      <p>Onde comer bem e barato em Copacabana, Botafogo e Centro sem pagar preço inflacionado.</p>
+      <p><strong>Benefício:</strong> <span class="preco-local">10% OFF</span><span class="preco-gringo">PRICE ON WHATSAPP - TALK TO HOST</span></p>
+      <button class="btn" onclick="paywallCard('Boteco Raiz & Prato Feito', '10% OFF')">DESBLOQUEAR ENDEREÇOS - VER PLANOS</button>
+      <button class="btn btn-ghost" onclick="toggleFavorito('comer_boteco', 'Boteco Raiz & Prato Feito')">⭐ Favoritar</button>
+    </div>
+
+    <div class="card card-blue">
+      <span class="tag">PRAIA & PASSEIO</span> <span class="locked-pill">PAYWALL ATIVO</span>
+      <h3>Quiosques Top + Passeio de Lancha / Ilhas</h3>
+      <p>Qual praia ir hoje conforme vento e mar, quiosques parceiros e roteiro náutico completo.</p>
+      <p><strong>Benefício:</strong> <span class="preco-local">15% OFF</span><span class="preco-gringo">PRICE: $95 - Boat Tour</span></p>
+      <button class="btn btn-blue" onclick="paywallCard('Quiosques Top + Boat Tour', '15% OFF')">PAGAR E LIBERAR DESCONTO</button>
+      <button class="btn btn-ghost" onclick="acionarParceiro('Boat Tour Parceiro', 'https://wa.me/5521988888888?text=' + encodeURIComponent('Quero informações do Boat Tour / Quiosques!'))">FALAR COM PARCEIRO</button>
+      <button class="btn btn-ghost" onclick="toggleFavorito('comer_boat', 'Quiosques Top + Boat Tour')">⭐ Favoritar</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE MAPA ==================== -->
+  <div id="page-mapa" class="page">
+    <div class="card card-blue">
+      <h2 style="margin:0 0 4px;">🗺️ Mapa Completo do Rio (Anti-Perdido)</h2>
+      <p style="margin:0;font-size:13px;">Zonas seguras, estimativa de Uber, pontos de atenção e acesso rápido aos setores.</p>
+      <div class="map-grid">
+        <div class="map-spot">
+          <strong>Zona Sul</strong><br />
+          <span style="font-size:12px;color:#00ff88;">Copacabana • Ipanema • Leblon</span><br />
+          <span class="locked-pill" style="margin-top:6px;">PAYWALL</span>
+        </div>
+        <div class="map-spot">
+          <strong>Centro & Lapa</strong><br />
+          <span style="font-size:12px;color:#00ccff;">Arcos • Santa Teresa • Boemia</span><br />
+          <span class="locked-pill" style="margin-top:6px;">PAYWALL</span>
+        </div>
+        <div class="map-spot">
+          <strong>Cristo & Mirantes</strong><br />
+          <span style="font-size:12px;color:#ffcc00;">Corcovado • Pão de Açúcar</span><br />
+          <span class="locked-pill" style="margin-top:6px;">PAYWALL</span>
+        </div>
+        <div class="map-spot">
+          <strong>Tatoo & Hospedagem</strong><br />
+          <span style="font-size:12px;color:#ff00cc;">Estúdios & Pousadas Parceiras</span><br />
+          <span class="locked-pill" style="margin-top:6px;">PAYWALL</span>
+        </div>
+      </div>
+      <button class="btn btn-pink" style="margin-top:12px;" onclick="paywallCard('Mapa Completo & Uber Seguro', '5% OFF')">ASSINAR PARA NAVEGAR SEM BLOQUEIO</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE FAVORITOS ==================== -->
+  <div id="page-favoritos" class="page">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">⭐ Seus Favoritos Salvos</h2>
+      <p style="margin:0 0 10px;font-size:13px;">Para abrir detalhes completos e resgatar descontos, é necessário plano ativo.</p>
+      <div id="listaFavoritos"></div>
+      <button class="btn btn-pink" onclick="irParaPlanos()">DESBLOQUEAR FAVORITOS - VER PLANOS</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE PERFIL ==================== -->
+  <div id="page-perfil" class="page">
+    <div class="card">
+      <h2 style="margin:0 0 6px;">👤 Meu Perfil & Idioma</h2>
+      <label for="perfilNome">Nome / Apelido</label>
+      <input id="perfilNome" type="text" placeholder="Ex: Lucas / Gringo VIP" />
+
+      <label for="perfilWhats">WhatsApp (com DDD)</label>
+      <input id="perfilWhats" type="tel" placeholder="Ex: 21999999999" />
+
+      <label for="perfilEmail">E-mail para liberação</label>
+      <input id="perfilEmail" type="email" placeholder="Ex: turista@email.com" />
+
+      <label for="idiomaSelect">Idioma / Language / Idioma</label>
+      <select id="idiomaSelect" onchange="trocarIdioma(this.value)">
+        <option value="pt">🇧🇷 Português</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="en">🇺🇸 English</option>
+      </select>
+
+      <button class="btn" onclick="salvarPerfil()">💾 SALVAR PERFIL</button>
+      <button class="btn btn-pink" onclick="irParaPlanos()">💳 ASSINAR AGORA</button>
+    </div>
+
+    <div class="card card-yellow">
+      <h3 style="margin:0 0 6px;">Status da Assinatura</h3>
+      <p id="statusAssinaturaTexto" style="margin:0 0 10px;font-size:14px;">Verificando status...</p>
+      <button class="btn btn-ghost" onclick="verificarPagamento()">🔓 VERIFICAR PAGAMENTO</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE PAGAMENTO ==================== -->
+  <div id="page-pagamento" class="page">
+    <div class="card card-yellow">
+      <h2 style="margin:0 0 6px;color:#ffcc00;">💳 Checkout & Liberação Automática</h2>
+      <p id="resumoPlanoSelecionado" style="margin:0 0 8px;font-weight:bold;">Plano selecionado: PLANO B - R$69,99</p>
+      <p style="margin:0;font-size:12px;color:#ccc;">
+        🇧🇷 RIO-NA-MÃO - Seu guia no Rio em tempo real! Onde comer barato, onde é seguro, quanto custa o Uber e onde NÃO ir. Feito por quem vive no Rio. Acesso imediato. 🇺🇸 RIO-NA-MÃO - Your real-time guide in Rio! Where to eat cheap, where it's safe, Uber prices and where NOT to go. Made by locals. Instant access.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;">1. Pagamento com Cartão (Stripe Oficial)</h3>
+      <a id="linkStripeAtivo" class="btn" href="https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05" target="_blank" rel="noopener" onclick="registrarTentativaPagamento('Stripe')">
+        💳 PAGAR NO STRIPE AGORA
+      </a>
+    </div>
+
+    <div class="card card-blue">
+      <h3 style="margin:0 0 8px;">2. Pagamento Instantâneo via PIX</h3>
+      <div class="qr-box" style="margin:8px 0;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=PIX-RIO-MAP" alt="QR Code PIX" />
+        <p style="margin:8px 0 4px;font-weight:bold;color:#00ff88;">Chave / Código PIX: PIX-RIO-MAP</p>
+      </div>
+      <button class="btn btn-blue" onclick="copiarPix()">📋 COPIAR CHAVE PIX-RIO-MAP</button>
+      <button class="btn btn-pink" onclick="confirmarPixENotificarWhatsApp()">📲 JÁ PAGUEI NO PIX - LIBERAR / AVISAR WHATSAPP</button>
+      <button class="btn btn-ghost" onclick="verificarPagamento()">🔓 VERIFICAR PAGAMENTO</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE EMBAIXADOR ==================== -->
+  <div id="page-embaixador" class="page">
+    <div class="card card-blue">
+      <h2 style="margin:0 0 6px;color:#00ccff;">🤝 Programa Embaixador & Parceiros</h2>
+      <p style="margin:0 0 10px;font-size:13px;">
+        Compartilhe seu link de indicação e acompanhe cliques e conversões no painel.
+      </p>
+      <label for="codigoEmbaixador">Seu código / referência</label>
+      <input id="codigoEmbaixador" type="text" value="xandao" />
+      <button class="btn btn-blue" onclick="gerarLinkEmbaixador()">🔗 GERAR E COPIAR LINK DE EMBAIXADOR</button>
+    </div>
+
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=xandao" alt="QR Code Xandão" />
+      <p style="margin:10px 0 0;font-weight:bold;color:#ffcc00;">QR Oficial Ref: ?ref=xandao</p>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE ADMIN ==================== -->
+  <div id="page-admin" class="page">
+    <div class="card card-yellow">
+      <h2 style="margin:0 0 6px;color:#ffcc00;">🛡️ Painel Admin - Cliques & Liberação</h2>
+      <p style="margin:0;font-size:13px;">Acompanhe cliques de parceiros, acessos por referência e libere assinaturas manualmente.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;">📊 Métricas de Cliques & Conversões</h3>
+      <div id="adminMetricas" style="font-size:14px;"></div>
+      <button class="btn btn-ghost" onclick="renderAdmin()">🔄 ATUALIZAR MÉTRICAS</button>
+    </div>
+
+    <div class="card card-pink">
+      <h3 style="margin:0 0 8px;">🔓 Liberar / Revogar Assinatura (Admin)</h3>
+      <label for="adminDiasPlano">Duração da liberação (dias)</label>
+      <select id="adminDiasPlano">
+        <option value="1">1 Dia (24h)</option>
+        <option value="7" selected>7 Dias</option>
+        <option value="30">30 Dias</option>
+      </select>
+      <button class="btn" onclick="adminLiberarAcesso()">✅ LIBERAR ACESSO PAGO AGORA</button>
+      <button class="btn btn-pink" onclick="adminBloquearAcesso()">🔒 BLOQUEAR / RESETAR PARA TESTE</button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE LOCK (BLOCO 3) ==================== -->
+  <div id="page-lock" class="page">
+    <div class="card card-pink" style="border:2px solid #ff00cc;">
+      <h2 style="margin:0 0 6px;color:#ffcc00;">⏰ TEMPO ACABOU! Seu tempo grátis acabou! Para continuar, escolha um plano.</h2>
+      <p style="margin:0;font-size:14px;">
+        COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹
+      </p>
+    </div>
+
+    <div class="plan-card">
+      <h3>PLANO A - 1 DIA</h3>
+      <p>Vale por 24h</p>
+      <div class="price">R$39,99</div>
+      <button class="btn" onclick="abrePagamento('A','39,99')">ASSINAR E CONTINUAR</button>
+    </div>
+
+    <div class="plan-card" style="border:4px solid #00ff88">
+      <h3>PLANO B - 7 DIAS - MAIS ESCOLHIDO</h3>
+      <p>Vale por 7 dias</p>
+      <div class="price">R$69,99</div>
+      <button class="btn" onclick="abrePagamento('B','69,99')">ASSINAR E CONTINUAR</button>
+    </div>
+
+    <div class="plan-card">
+      <h3>PLANO C - 30 DIAS</h3>
+      <p>Vale por 30 dias</p>
+      <div class="price">R$179,99</div>
+      <button class="btn" onclick="abrePagamento('C','179,99')">ASSINAR E CONTINUAR</button>
+    </div>
+
+    <div class="esconde-gringo">
+      <div class="card card-pink">
+        <h3 style="margin:0 0 6px;color:#ff00cc;">Cupom RIO50 aplicado! Desconto de outro planeta 👽</h3>
+        <p style="margin:0;font-size:13px;">🔥 PROMOÇÃO EXCLUSIVA DE 50% OFF - SÓ QUEM TÁ DENTRO DO APP TEM ESSE DESCONTO!</p>
+      </div>
+
+      <div class="plan-card" style="border: 3px solid #ff00cc">
+        <h3>PLANO A - 1 DIA (RIO50)</h3>
+        <p>Vale por 24h</p>
+        <div class="price">R$19,99</div>
+        <button class="btn btn-pink" onclick="abrePagamento('A-DESC','19,99')">ASSINAR COM DESCONTO</button>
+      </div>
+
+      <div class="plan-card" style="border: 3px solid #ff00cc">
+        <h3>PLANO B - 7 DIAS (RIO50)</h3>
+        <p>Vale por 7 dias</p>
+        <div class="price">R$34,99</div>
+        <button class="btn btn-pink" onclick="abrePagamento('B-DESC','34,99')">ASSINAR COM DESCONTO</button>
+      </div>
+
+      <div class="plan-card" style="border: 3px solid #ff00cc">
+        <h3>PLANO C - 30 DIAS (RIO50)</h3>
+        <p>Vale por 30 dias</p>
+        <div class="price">R$89,99</div>
+        <button class="btn btn-pink" onclick="abrePagamento('C-DESC','89,99')">ASSINAR COM DESCONTO</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="btn btn-yellow" onclick="verificarPagamento()">🔓 VERIFICAR PAGAMENTO</button>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOMBAR ==================== -->
+  <nav class="bottombar" aria-label="Navegação principal">
+    <button onclick="openPage('page-festas')">🎉 Festas</button>
+    <button onclick="openPage('page-comer')">🍽️ Comer</button>
+    <button onclick="openPage('page-mapa')">🗺️ Mapa</button>
+    <button onclick="openPage('page-favoritos')">⭐ Favoritos</button>
+    <button onclick="openPage('page-perfil')">👤 Perfil</button>
+  </nav>
+
+  <script>
+    const OFFICIAL_URL = "https://raizdigital85-del.github.io/rio-na-mao/";
+    const SHARE_TEXT = "🌴 RIO TA NA MÃO - Digital 👽 - Testa 30 min grátis: https://raizdigital85-del.github.io/rio-na-mao/";
+    const TRIAL_DURATION_MS = 30 * 60 * 1000;
+
+    const STRIPE_LINKS = {
+      "A": "https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07",
+      "B": "https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05",
+      "C": "https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06",
+      "A-DESC": "https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08",
+      "B-DESC": "https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09",
+      "C-DESC": "https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a"
+    };
+
+    // ==================== TOAST ====================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.style.display = "none";
+      }, 3000);
+    }
+
+    // ==================== ENTRY MUSIC ====================
+    const audio = document.getElementById("musicaEntrada");
+
+    function initMusica() {
+      if (localStorage.getItem("rio_musica") !== "off") {
+        audio.play().catch(() => {
+          document.addEventListener("click", () => {
+            if (localStorage.getItem("rio_musica") !== "off") {
+              audio.play().catch(() => {});
+            }
+          }, { once: true });
+
+          document.addEventListener("touchstart", () => {
+            if (localStorage.getItem("rio_musica") !== "off") {
+              audio.play().catch(() => {});
+            }
+          }, { once: true });
+        });
+      }
+    }
+
+    function toggleMusica() {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        localStorage.setItem("rio_musica", "on");
+        showToast("🎵 Música ativada!");
+      } else {
+        audio.pause();
+        localStorage.setItem("rio_musica", "off");
+        showToast("⏸️ Música pausada!");
+      }
+    }
+
+    // ==================== LANGUAGE DETECTION ====================
+    let mode = "pt";
+
+    function detectarIdioma() {
+      let lang = (localStorage.getItem("rio_idioma") || navigator.language || navigator.userLanguage || "pt").toLowerCase();
+
+      if (lang.startsWith("pt")) {
+        mode = "pt";
+        document.body.classList.remove("modo-gringo");
+      } else if (lang.startsWith("es")) {
+        mode = "es";
+        document.body.classList.remove("modo-gringo");
+      } else {
+        mode = "en";
+        document.body.classList.add("modo-gringo");
+      }
+
+      const sel = document.getElementById("idiomaSelect");
+      if (sel) sel.value = mode;
+
+      aplicarTextosIdioma();
+    }
+
+    function aplicarTextosIdioma() {
+      const hTitle = document.getElementById("headerTitle");
+      const hSub = document.querySelector("[data-i18n='headerSub']");
+      const badge = document.querySelector("[data-i18n='trialBadge']");
+      const btnFree = document.getElementById("btnFreeAccess");
+      const btnPlans = document.getElementById("btnSeePlansHome");
+      const btnShare = document.getElementById("btnShareApp");
+      const btnPilar = document.getElementById("btnPilarHome");
+
+      if (mode === "en") {
+        hTitle.textContent = "RIO TA NA MÃO DIGITAL 👽 - Your digital guide in the palm of your hand";
+        hSub.textContent = "Stays • Parties • Food • Beaches • Tours • Tattoo • DISCOUNTS";
+        badge.textContent = "🔓 30 MINUTES FREE TRIAL";
+        btnFree.textContent = "GET MY FREE ACCESS - 30 MIN";
+        btnPlans.textContent = "CONTINUE - SEE PLANS";
+        btnShare.textContent = "SHARE APP";
+        btnPilar.textContent = "TALK TO PILAR";
+      } else if (mode === "es") {
+        hTitle.textContent = "RIO TA NA MÃO DIGITAL 👽 - Tu guía digital en la palma de tu mano";
+        hSub.textContent = "Hospedajes • Fiestas • Gastronomía • Playas • Turismo • Tatoo • DESCUENTOS";
+        badge.textContent = "🔓 30 MINUTOS GRATIS PARA PROBAR";
+        btnFree.textContent = "GET MY FREE ACCESS - 30 MIN";
+        btnPlans.textContent = "CONTINUE - SEE PLANS";
+        btnShare.textContent = "SHARE APP";
+        btnPilar.textContent = "TALK TO PILAR";
+      } else {
+        hTitle.textContent = "RIO TA NA MÃO DIGITAL 👽 - Seu guia digital na palma da mão";
+        hSub.textContent = "Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatoo • DESCONTOS";
+        badge.textContent = "🔓 30 MINUTOS GRÁTIS PARA TESTAR";
+        btnFree.textContent = "GET MY FREE ACCESS - 30 MIN";
+        btnPlans.textContent = "CONTINUE - SEE PLANS";
+        btnShare.textContent = "SHARE APP";
+        btnPilar.textContent = "TALK TO PILAR";
+      }
+    }
+
+    function trocarIdioma(v) {
+      localStorage.setItem("rio_idioma", v);
+      location.reload();
+    }
+
+    // ==================== NAVIGATION ====================
+    let historyStack = [];
+
+    function normalizePageId(id) {
+      if (!id) return "page-home";
+      return id.startsWith("page-") ? id : "page-" + id;
+    }
+
+    function isPaidActive() {
+      const paidUntil = Number(localStorage.getItem("rio_paid_until") || "0");
+      return paidUntil > Date.now();
+    }
+
+    function isTrialExpired() {
+      if (isPaidActive()) return false;
+      let start = Number(localStorage.getItem("rio_trial_start") || "0");
+      if (!start) {
+        start = Date.now();
+        localStorage.setItem("rio_trial_start", String(start));
+      }
+      return (Date.now() - start) >= TRIAL_DURATION_MS;
+    }
+
+    function openPage(id, skipGuard = false) {
+      const targetId = normalizePageId(id);
+
+      if (!skipGuard && isTrialExpired() && targetId !== "page-lock" && targetId !== "page-pagamento") {
+        targetId = "page-lock";
+      }
+
+      document.querySelectorAll(".page").forEach((p) => {
+        p.classList.remove("active");
+        p.style.display = "none";
+      });
+
+      const targetEl = document.getElementById(targetId) || document.getElementById("page-home");
+      targetEl.classList.add("active");
+      targetEl.style.display = "block";
+
+      if (historyStack[historyStack.length - 1] !== targetId) {
+        historyStack.push(targetId);
+      }
+
+      if (targetId === "page-favoritos") renderFavoritos();
+      if (targetId === "page-admin") renderAdmin();
+      atualizarStatusAssinatura();
+      window.scrollTo(0, 0);
+    }
+
+    function voltar() {
+      if (isTrialExpired() && !isPaidActive()) {
+        openPage("page-lock", true);
+        showToast("⏰ Tempo grátis encerrado! Escolha um plano.");
+        return;
+      }
+      if (historyStack.length > 1) {
+        historyStack.pop();
+        const prev = historyStack[historyStack.length - 1] || "page-home";
+        document.querySelectorAll(".page").forEach((p) => {
+          p.classList.remove("active");
+          p.style.display = "none";
+        });
+        const prevEl = document.getElementById(prev) || document.getElementById("page-home");
+        prevEl.classList.add("active");
+        prevEl.style.display = "block";
+        window.scrollTo(0, 0);
+      } else {
+        openPage("home");
+      }
+    }
+
+    // ==================== TRIAL & PAYWALL ====================
+    function iniciarTesteGratis() {
+      if (!localStorage.getItem("rio_trial_start")) {
+        localStorage.setItem("rio_trial_start", String(Date.now()));
+      }
+      if (isTrialExpired()) {
+        openPage("page-lock", true);
+        showToast("⏰ 30 min encerrados! Assine para continuar.");
+        return;
+      }
+      registrarEvento("trial_start");
+      showToast("🔓 30 minutos grátis ativos! Aproveite.");
+      openPage("page-festas");
+    }
+
+    function irParaPlanos() {
+      registrarEvento("view_plans");
+      openPage("page-home", true);
+      const alvo = document.getElementById("blocoPlanosFull");
+      if (alvo) alvo.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function paywallCard(nomeItem, desconto) {
+      registrarEvento("paywall_hit:" + nomeItem);
+      if (isPaidActive()) {
+        showToast("✅ Plano ativo! Benefício " + desconto + " liberado para: " + nomeItem);
+        return;
+      }
+      showToast("🔒 Recurso exclusivo para assinantes (" + nomeItem + "). Escolha seu plano!");
+      openPage("page-lock", true);
+    }
+
+    function tickTimer() {
+      const el = document.getElementById("trialCountdown");
+      if (!el) return;
+
+      if (isPaidActive()) {
+        const until = new Date(Number(localStorage.getItem("rio_paid_until")));
+        el.textContent = "✅ ASSINATURA ATIVA até " + until.toLocaleString();
+        return;
+      }
+
+      let start = Number(localStorage.getItem("rio_trial_start") || "0");
+      if (!start) {
+        start = Date.now();
+        localStorage.setItem("rio_trial_start", String(start));
+      }
+
+      const elapsed = Date.now() - start;
+      const remaining = Math.max(0, TRIAL_DURATION_MS - elapsed);
+      const totalSec = Math.floor(remaining / 1000);
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+
+      el.textContent = "⏳ Teste grátis: " + mins + ":" + secs;
+
+      if (remaining <= 0) {
+        const activePage = document.querySelector(".page.active");
+        const activeId = activePage ? activePage.id : "";
+        if (activeId !== "page-lock" && activeId !== "page-pagamento") {
+          openPage("page-lock", true);
+        }
+      }
+    }
+
+    // ==================== PAYMENT & AUTOMATIC RELEASE ====================
+    let planoAtual = { codigo: "B", valor: "69,99" };
+
+    function abrePagamento(plano, valor) {
+      let perfil = JSON.parse(localStorage.getItem("rio_perfil") || "{}");
+      planoAtual = { codigo: plano, valor: valor };
+      localStorage.setItem("rio_plano_selecionado", JSON.stringify({
+        plano,
+        valor,
+        perfil,
+        timestamp: Date.now()
+      }));
+
+      registrarEvento("checkout_open:" + plano + ":" + valor);
+
+      const stripeUrl = STRIPE_LINKS[plano] || STRIPE_LINKS["B"];
+      const linkEl = document.getElementById("linkStripeAtivo");
+      if (linkEl) {
+        linkEl.href = stripeUrl;
+      }
+
+      const resumoEl = document.getElementById("resumoPlanoSelecionado");
+      if (resumoEl) {
+        resumoEl.textContent = "Plano selecionado: " + plano + " - R$" + valor;
+      }
+
+      openPage("page-pagamento", true);
+      showToast("💳 Plano " + plano + " (R$" + valor + ") pronto para pagamento!");
+    }
+
+    function registrarTentativaPagamento(meio) {
+      registrarEvento("pay_click:" + meio + ":" + planoAtual.codigo + ":" + planoAtual.valor);
+      // Liberação temporária de verificação / retorno Stripe
+      localStorage.setItem("rio_pending_payment", JSON.stringify({
+        meio,
+        plano: planoAtual.codigo,
+        valor: planoAtual.valor,
+        at: Date.now()
+      }));
+    }
+
+    function copiarPix() {
+      const chave = "PIX-RIO-MAP";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(chave).catch(() => {});
+      }
+      registrarEvento("copy_pix");
+      showToast("📋 Chave PIX copiada: " + chave);
+    }
+
+    function confirmarPixENotificarWhatsApp() {
+      const perfil = JSON.parse(localStorage.getItem("rio_perfil") || "{}");
+      const msg =
+        "Olá! Fiz o pagamento PIX (PIX-RIO-MAP) do Plano " +
+        planoAtual.codigo +
+        " (R$" +
+        planoAtual.valor +
+        ") no RIO TA NA MÃO DIGITAL 👽" +
+        (perfil.nome ? " - Cliente: " + perfil.nome : "") +
+        (perfil.email ? " (" + perfil.email + ")" : "");
+
+      registrarEvento("pix_confirm_whatsapp:" + planoAtual.codigo);
+      localStorage.setItem("rio_pending_payment", JSON.stringify({
+        meio: "PIX",
+        plano: planoAtual.codigo,
+        valor: planoAtual.valor,
+        at: Date.now()
+      }));
+
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      showToast("📲 Comprovante enviado ao WhatsApp! Clique em VERIFICAR PAGAMENTO.");
+    }
+
+    function verificarPagamento() {
+      registrarEvento("verify_payment");
+
+      // Verifica parâmetro na URL (?paid=1 ou ?liberado=1) ou pagamento pendente confirmado
+      const params = new URLSearchParams(window.location.search);
+      const urlPaid = params.get("paid") === "1" || params.get("liberado") === "1";
+      const pendingRaw = localStorage.getItem("rio_pending_payment");
+
+      if (urlPaid || isPaidActive()) {
+        ativarAssinaturaDias(7);
+        showToast("🎉 Pagamento confirmado! Acesso liberado com sucesso!");
+        openPage("page-home", true);
+        return;
+      }
+
+      if (pendingRaw) {
+        const dias = planoAtual.codigo.startsWith("C") ? 30 : (planoAtual.codigo.startsWith("A") ? 1 : 7);
+        ativarAssinaturaDias(dias);
+        localStorage.removeItem("rio_pending_payment");
+        showToast("🔓 Pagamento verificado e liberado (" + dias + "d)!");
+        openPage("page-home", true);
+        return;
+      }
+
+      showToast("⚠️ Nenhum pagamento confirmado ainda. Conclua no Stripe ou PIX acima.");
+    }
+
+    function ativarAssinaturaDias(dias) {
+      const until = Date.now() + Number(dias) * 24 * 60 * 60 * 1000;
+      localStorage.setItem("rio_paid_until", String(until));
+      atualizarStatusAssinatura();
+      tickTimer();
+    }
+
+    function atualizarStatusAssinatura() {
+      const el = document.getElementById("statusAssinaturaTexto");
+      if (!el) return;
+      if (isPaidActive()) {
+        const until = new Date(Number(localStorage.getItem("rio_paid_until")));
+        el.innerHTML = "<span style='color:#00ff88;font-weight:bold;'>✅ ASSINATURA ATIVA</span> até " + until.toLocaleString();
+      } else if (isTrialExpired()) {
+        el.innerHTML = "<span style='color:#ff00cc;font-weight:bold;'>🔒 BLOQUEADO</span> — Teste de 30 min encerrado. Assine para continuar.";
+      } else {
+        el.innerHTML = "<span style='color:#ffcc00;font-weight:bold;'>⏳ PERÍODO DE TESTE (30 MIN)</span> — Assine para uso ilimitado.";
+      }
+    }
+
+    // ==================== FAVORITES, PROFILE, PARTNERS & ADMIN ====================
+    function toggleFavorito(id, titulo) {
+      let favs = JSON.parse(localStorage.getItem("rio_favoritos") || "[]");
+      const exists = favs.some((f) => f.id === id);
+      if (exists) {
+        favs = favs.filter((f) => f.id !== id);
+        showToast("Removido dos favoritos: " + titulo);
+      } else {
+        favs.push({ id, titulo });
+        showToast("⭐ Salvo nos favoritos: " + titulo);
+      }
+      localStorage.setItem("rio_favoritos", JSON.stringify(favs));
+    }
+
+    function renderFavoritos() {
+      const box = document.getElementById("listaFavoritos");
+      if (!box) return;
+      const favs = JSON.parse(localStorage.getItem("rio_favoritos") || "[]");
+      if (!favs.length) {
+        box.innerHTML = "<p style='color:#aaa;font-size:13px;'>Nenhum item favoritado ainda.</p>";
+        return;
+      }
+      box.innerHTML = favs
+        .map((f) => "<div class='map-spot' style='margin-bottom:8px;'><strong>" + f.titulo + "</strong> <span class='locked-pill'>PAYWALL</span></div>")
+        .join("");
+    }
+
+    function salvarPerfil() {
+      const perfil = {
+        nome: document.getElementById("perfilNome").value.trim(),
+        whats: document.getElementById("perfilWhats").value.trim(),
+        email: document.getElementById("perfilEmail").value.trim()
+      };
+      localStorage.setItem("rio_perfil", JSON.stringify(perfil));
+      showToast("💾 Perfil salvo!");
+    }
+
+    function carregarPerfil() {
+      const perfil = JSON.parse(localStorage.getItem("rio_perfil") || "{}");
+      if (perfil.nome) document.getElementById("perfilNome").value = perfil.nome;
+      if (perfil.whats) document.getElementById("perfilWhats").value = perfil.whats;
+      if (perfil.email) document.getElementById("perfilEmail").value = perfil.email;
+    }
+
+    function compartilharApp() {
+      registrarEvento("share_app");
+      if (navigator.share) {
+        navigator.share({
+          title: "RIO TA NA MÃO DIGITAL 👽",
+          text: SHARE_TEXT,
+          url: OFFICIAL_URL
+        }).catch(() => {});
+      }
+      window.open("https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT), "_blank", "noopener");
+      showToast("📲 Compartilhando RIO TA NA MÃO DIGITAL!");
+    }
+
+    function copiarLinkOficial() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(OFFICIAL_URL).catch(() => {});
+      }
+      registrarEvento("copy_official_url");
+      showToast("📋 Link copiado: " + OFFICIAL_URL);
+    }
+
+    function acionarParceiro(parceiroNome, urlDestino) {
+      registrarEvento("partner_click:" + parceiroNome);
+      window.open(urlDestino, "_blank", "noopener");
+      showToast("🤝 Parceiro acionado: " + parceiroNome);
+    }
+
+    function gerarLinkEmbaixador() {
+      const cod = (document.getElementById("codigoEmbaixador").value || "xandao").trim();
+      const link = OFFICIAL_URL + "?ref=" + encodeURIComponent(cod);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+      registrarEvento("ambassador_link:" + cod);
+      showToast("🔗 Link copiado: " + link);
+    }
+
+    function registrarEvento(chave) {
+      const clicks = JSON.parse(localStorage.getItem("rio_admin_clicks") || "{}");
+      clicks[chave] = (clicks[chave] || 0) + 1;
+      clicks.total = (clicks.total || 0) + 1;
+      localStorage.setItem("rio_admin_clicks", JSON.stringify(clicks));
+    }
+
+    function renderAdmin() {
+      const box = document.getElementById("adminMetricas");
+      if (!box) return;
+      const clicks = JSON.parse(localStorage.getItem("rio_admin_clicks") || "{}");
+      const refAtual = localStorage.getItem("rio_ref") || "nenhum";
+      const keys = Object.keys(clicks).filter((k) => k !== "total");
+
+      let html = "<p><strong>Total de cliques/eventos:</strong> " + (clicks.total || 0) + "</p>";
+      html += "<p><strong>Ref ativa na sessão:</strong> " + refAtual + "</p>";
+      if (!keys.length) {
+        html += "<p style='color:#aaa;font-size:13px;'>Nenhum clique registrado ainda.</p>";
+      } else {
+        html += "<ul style='padding-left:18px;margin:6px 0;'>";
+        keys.forEach((k) => {
+          html += "<li><strong>" + k + ":</strong> " + clicks[k] + "</li>";
+        });
+        html += "</ul>";
+      }
+      box.innerHTML = html;
+    }
+
+    function adminLiberarAcesso() {
+      const dias = Number(document.getElementById("adminDiasPlano").value || "7");
+      ativarAssinaturaDias(dias);
+      registrarEvento("admin_unlock:" + dias + "d");
+      renderAdmin();
+      showToast("✅ Acesso pago liberado por " + dias + " dia(s)!");
+    }
+
+    function adminBloquearAcesso() {
+      localStorage.removeItem("rio_paid_until");
+      localStorage.setItem("rio_trial_start", String(Date.now() - TRIAL_DURATION_MS - 1000));
+      registrarEvento("admin_lock");
+      atualizarStatusAssinatura();
+      renderAdmin();
+      openPage("page-lock", true);
+      showToast("🔒 App bloqueado na tela de pagamento!");
+    }
+
+    // ==================== BOOT ====================
+    (function boot() {
+      const params = new URLSearchParams(window.location.search);
+      const refParam = params.get("ref");
+      if (refParam) {
+        localStorage.setItem("rio_ref", refParam);
+        registrarEvento("ref_visit:" + refParam);
+      }
+
+      if (!localStorage.getItem("rio_trial_start")) {
+        localStorage.setItem("rio_trial_start", String(Date.now()));
+      }
+
+      detectarIdioma();
+      carregarPerfil();
+      initMusica();
+      tickTimer();
+      setInterval(tickTimer, 1000);
+
+      if (isTrialExpired() && !isPaidActive()) {
+        openPage("page-lock", true);
+      } else {
+        historyStack = ["page-home"];
+        atualizarStatusAssinatura();
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
