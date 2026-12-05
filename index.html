@@ -10,19 +10,16 @@ body{background:#111;color:white}
 .barra-topo{display:none;background:#E53935;padding:10px 12px;text-align:center;font-weight:900;font-size:14px}
 .status{display:none;background:#222;padding:9px 12px;text-align:center;font-size:12px;border-bottom:1px solid #333}
 .status b{color:#00FF88}
-/* TOPO COLORIDO - IGUAL ORIGINAL */
 .topo{background:linear-gradient(180deg,#7ED9A8 0%,#4AC8D8 45%,#B06EE8 75%,#E86AB8 100%);padding:22px 14px 18px;text-align:center;color:#222;position:relative}
 .btn-tocar{position:absolute;top:14px;right:12px;background:#A8E063;color:#222;border:0;padding:6px 12px;border-radius:12px;font-weight:900;font-size:12px;cursor:pointer}
 .topo h1{font-size:34px;line-height:1.1;font-weight:900;color:#333}
 .topo .sub{font-size:22px;font-weight:900;line-height:1.25;margin-top:8px;color:#333}
 .topo .pills{font-size:13px;font-weight:900;margin-top:12px;color:#222;line-height:1.4}
 .btn-preto{background:#111;color:#00FF88;border:0;padding:11px 18px;border-radius:20px;font-weight:900;font-size:13.5px;margin-top:14px;cursor:pointer;width:100%;max-width:340px}
-/* PARTE PRETA - IGUAL ORIGINAL */
 .preto{background:#111;padding:22px 16px 30px;text-align:center}
 .preto h2{font-size:24px;line-height:1.25;font-weight:900}
 .preto h2 span{font-size:26px}
-.qr-grande{background:white;padding:10px;border-radius:2px;max-width:260px;margin:12px auto 0}
-.btn-entrar-gratis{background:#00FF88;color:#111;border:0;width:100%;max-width:260px;padding:13px;border-radius:12px;font-weight:900;font-size:15px;margin:14px auto 0;cursor:pointer;display:block}
+.qr-grande{background:white;padding:14px;border-radius:2px;max-width:320px;margin:20px auto 0}
 .qr-grande img{width:100%;display:block}
 .texto-baixo{font-size:17px;line-height:1.45;font-weight:bold;margin-top:18px;color:white}
 .texto-oficial{font-size:14px;line-height:1.5;color:#ccc;margin-top:16px}
@@ -38,12 +35,12 @@ body{background:#111;color:white}
 .voltar{background:white;border:0;padding:10px 16px;border-radius:20px}
 .vazio{background:#222;border:2px dashed #00FF88;border-radius:14px;padding:30px 14px;text-align:center;color:#ccc;margin-top:16px}
 .info-aba{background:#222;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;color:#ccc;line-height:1.5}
-  .popup-fundo{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
-.popup-caixa{background:linear-gradient(180deg,#7ED9A8,#4AC8D8,#B06EE8,#E86AB8);border-radius:20px;padding:24px 18px;text-align:center;color:#222;max-width:320px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
-.popup-caixa h3{font-size:22px;font-weight:900}
-.popup-caixa p{font-size:15px;font-weight:bold;margin-top:10px;line-height:1.4}
-.btn-popup{background:#111;color:#00FF88;border:0;padding:12px 20px;border-radius:20px;font-weight:900;font-size:15px;margin-top:16px;cursor:pointer;width:100%}
-.campo-form{width:100%;padding:12px;border-radius:10px;border:0;margin-top:10px;font-size:15px;font-weight:bold}
+.formulario-fundo{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.formulario-caixa{background:white;border-radius:20px;padding:24px 18px;text-align:center;color:#222;max-width:340px;width:100%}
+.formulario-caixa h3{font-size:21px;font-weight:900}
+.formulario-caixa p{font-size:14px;margin-top:8px;color:#555}
+.campo-form{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;margin-top:12px;font-size:15px;font-weight:bold}
+.btn-form{background:#00FF88;color:#111;border:0;padding:14px;border-radius:12px;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer;width:100%}
 </style>
 </head>
 <body>
@@ -52,26 +49,20 @@ body{background:#111;color:white}
 <div id="status" class="status">🟢 ONLINE | <b id="status-plano">ATIVO - MODO GRÁTIS</b> | MODO: <b id="status-modo">MODO GRÁTIS - TESTE</b></div>
 
 <div id="home">
-  <!-- TOPO COLORIDO IGUAL ORIGINAL -->
   <div class="topo">
-    <button class="btn-tocar" onclick="tocarMusica()">🎵 TOCAR</button>
+    <button class="btn-tocar" onclick="ativarGratis()">🎵 TOCAR</button>
     <h1>🌴 RIO TA NA MÃO<br>DIGITAL 👽</h1>
     <p class="sub">Seu guia turístico<br>digital na palma<br>da mão</p>
     <p class="pills">Hospedagens • Festas • Gastronomia • Praias •<br>Turismo • Tatoo • DESCONTOS</p>
     <button class="btn-preto" onclick="ativarGratis()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
   </div>
 
-  <!-- PARTE PRETA IGUAL ORIGINAL -->
   <div class="preto">
     <h2>COM O MESMO VALOR DE UMA<br>CAIPIRINHA, VOCÊ ASSINA<br>NOSSO PLANO <span>🍹</span></h2>
-
-   <button class="btn-entrar-gratis" onclick="abrirFormulario()">👉 CLIQUE AQUI PARA ENTRAR GRÁTIS</button>
     <div class="qr-grande">
 <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fraizdigital85-del.github.io%2Frio-na-mao%2F" alt="QR Code Oficial">
     </div>
-
     <p class="texto-baixo">O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a guia parceira.</p>
-
     <p class="texto-oficial">
       O Rio raiz de verdade que nenhum Google mostra, o melhor do Rio na palma da sua mão, o seu guia turístico digital com todas as informações que você precisa, além de descontos exclusivos dos estabelecimentos pros assinantes.<br><br>
       <b>🔥 50% OFF com o cupom ALIEN50</b><br>
@@ -110,59 +101,66 @@ body{background:#111;color:white}
   <div class="info-aba" id="info-aba"></div>
   <div class="vazio">📂 Aba vazia por enquanto.<br><br>Depois a gente coloca o conteúdo aqui.</div>
 </div>
-<div id="popup-form" class="popup-fundo">
-  <div class="popup-caixa" onclick="event.stopPropagation()">
-    <div style="font-size:40px">📝</div>
-    <h3>GANHE SEU ACESSO GRÁTIS!</h3>
-    <p>Preencha o formulário para ganhar seus 30 minutos grátis 👽</p>
-    <input id="f-nome" class="campo-form" placeholder="Seu nome">
-    <input id="f-whats" class="campo-form" placeholder="Seu WhatsApp / Telefone">
-    <input id="f-email" class="campo-form" placeholder="Seu e-mail">
-    <button class="btn-popup" onclick="enviarFormulario()">👉 LIBERAR MEUS 30 MINUTOS GRÁTIS</button>
+
+<div id="formulario" class="formulario-fundo">
+  <div class="formulario-caixa">
+    <div style="font-size:40px">🌴</div>
+    <h3>CADASTRE-SE PARA ENTRAR</h3>
+    <p>Preencha para liberar seus 30 minutos grátis 👽</p>
+    <input id="nome" class="campo-form" placeholder="Seu nome">
+    <input id="zap" class="campo-form" placeholder="Seu WhatsApp">
+    <button class="btn-form" onclick="enviarFormulario()">👉 ENTRAR GRÁTIS</button>
   </div>
 </div>
-<div id="popup" class="popup-fundo" onclick="fecharPopup()">
-  <div class="popup-caixa" onclick="event.stopPropagation()">
-    <div style="font-size:40px">🎉</div>
-    <h3>MODO GRÁTIS ATIVADO!</h3>
-    <p>🌴 Aproveite seus 30 minutos grátis!<br><br>Explore tudo, sem travar. O Rio tá na sua mão! 👽🍹</p>
-   
-    <button class="btn-popup" onclick="abrirFormulario()">👉 COMEÇAR AGORA</button>
-  </div>
-</div>
-  <script>
+
+<script>
 let segundos = 30*60;
 let intervalo = null;
 let modo = "MODO GRÁTIS - TESTE";
+let cadastroFeito = false;
+let paginaPendente = "";
 function formatar(s){let m=Math.floor(s/60);let ss=s%60;return (m<10?"0"+m:m)+":"+(ss<10?"0"+ss:ss);}
-function tocarMusica(){
-  alert("🎵 TOCANDO...");
+function abrirFormulario(){
+  document.getElementById('formulario').style.display='flex';
 }
-    function fecharPopup(){
-  document.getElementById('popup').style.display='none';
+function enviarFormulario(){
+  let nome = document.getElementById('nome').value.trim();
+  let zap = document.getElementById('zap').value.trim();
+  if(nome === "" || zap === ""){
+    alert("⚠️ Preencha nome e WhatsApp para entrar!");
+    return;
+  }
+  cadastroFeito = true;
+  document.getElementById('formulario').style.display='none';
+  alert("✅ Bem-vindo, " + nome + "! Cadastro feito.");
+  if(paginaPendente !== ""){
+    let p = paginaPendente;
+    paginaPendente = "";
+    abrir(p);
+  } else {
+    ativarGratis();
+  }
 }
-    function abrirFormulario(){
-  document.getElementById('formulario').style.display='block';
-}
-
-    function enviarFormulario(){
-document.getElementById('formulario').style.display='none';
-ativarGratis();
-}
-
-  function ativarGratis(){
+function ativarGratis(){
+  if(!cadastroFeito){
+    abrirFormulario();
+    return;
+  }
   modo="MODO GRÁTIS - TESTE";
   document.getElementById('barra').style.display='block';
   document.getElementById('status').style.display='block';
   document.getElementById('aviso').style.display='block';
   document.getElementById('status-modo').innerText="MODO GRÁTIS - TESTE";
-    
   document.getElementById('status-plano').innerText="ATIVO - MODO GRÁTIS";
   if(!intervalo){intervalo=setInterval(()=>{segundos--;document.getElementById('timer').innerText=formatar(segundos);if(segundos<=0){clearInterval(intervalo);alert("⏰ Seu tempo grátis acabou! Assine para continuar.");}},1000);}
   window.scrollTo(0,0);
-  document.getElementById('popup').style.display='flex';
+  alert("✅ MODO GRÁTIS ATIVADO! Você tem 30 minutos.");
 }
 function assinar(){
+  if(!cadastroFeito){
+    abrirFormulario();
+    return;
+  }
   modo="ASSINADO";
   document.getElementById('barra').style.display='block';
   document.getElementById('barra').innerHTML="✅ PLANO ASSINADO | 🟢 ONLINE | 🎵 TOCAR";
@@ -174,10 +172,15 @@ function assinar(){
   document.getElementById('aviso').innerHTML="<h3>✅ VOCÊ ESTÁ COM PLANO ASSINADO</h3><p>🟢 <b style='color:#00FF88'>SEU PLANO TÁ ATIVO - USA SEM TRAVAR!</b><br>Você está online e com acesso total.</p>";
   alert("✅ PLANO ASSINADO! Acesso total, sem limite.");
 }
-function abrir(n){document.getElementById('home').style.display='none';document.getElementById('pagina').style.display='block';document.getElementById('titulo-pagina').innerText=n;document.getElementById('info-aba').innerHTML="🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";window.scrollTo(0,0);}
+function abrir(n){
+  if(!cadastroFeito){
+    paginaPendente = n;
+    abrirFormulario();
+    return;
+  }
+  document.getElementById('home').style.display='none';document.getElementById('pagina').style.display='block';document.getElementById('titulo-pagina').innerText=n;document.getElementById('info-aba').innerHTML="🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";window.scrollTo(0,0);
+}
 function voltar(){document.getElementById('pagina').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
-
-
-  </script>
+</script>
 </body>
 </html>
