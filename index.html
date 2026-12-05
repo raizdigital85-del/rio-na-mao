@@ -211,14 +211,11 @@ window.addEventListener('load', function(){
     var fim = parseInt(localStorage.getItem("rio_fim_gratis")||"0");
     if(salvo && fim > Date.now()){
       nomeAtual = salvo.nome; zapAtual = salvo.zap; emailAtual = salvo.email;
-      cadastroFeito = true;
+      cadastroFeito = false;
       segundos = Math.floor((fim - Date.now())/1000);
-      document.getElementById('barra').style.display='block';
-      document.getElementById('status').style.display='block';
-      document.getElementById('aviso').style.display='block';
-      document.getElementById('status-plano').innerText = "ATIVO - MODO GRÁTIS - " + nomeAtual;
+      
       document.getElementById('timer').innerText = formatar(segundos);
-      ativarGratis();
+      
     }
   }catch(e){}
 });
