@@ -1077,11 +1077,16 @@
     }
 
     function irParaPlanosDireto() {
-      closePopupGratis();
-      openTab("tab-home", true);
-      const sec = document.getElementById("secaoPlanos");
-      if (sec) sec.scrollIntoView({ behavior: "smooth" });
-    }
+  closePopupGratis();
+  const u = getCurrentUser();
+  if (!isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis)) {
+    openTab("tab-lock", true);
+    return;
+  }
+  openTab("tab-home", true);
+  const sec = document.getElementById("secaoPlanos");
+  if (sec) sec.scrollIntoView({ behavior: "smooth" });
+}
 
     function openTab(tabId, force = false) {
       closePopupGratis();
@@ -1089,9 +1094,9 @@
       const u = getCurrentUser();
       const expired = !isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis);
 
-      if (!force && expired && target !== "tab-lock" && target !== "tab-checkout") {
-        target = "tab-lock";
-      }
+      if (expired && target !== "tab-lock" && target !== "tab-checkout" && target !== "tab-perfil") {
+  target = "tab-lock";
+}
 
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       const el = document.getElementById(target) || document.getElementById("tab-home");
