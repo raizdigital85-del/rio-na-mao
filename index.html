@@ -379,10 +379,40 @@
       text-align: center;
       pointer-events: none;
     }
+    .capa-topo { background: linear-gradient(160deg, #00ff88 0%, #00d4ff 48%, #ff2ea6 100%); color: #000; text-align: center; padding: 18px 16px 24px; position: relative; }
+.capa-topo h1 { font-size: 36px; font-weight: 900; line-height: 1.05; margin: 8px 0 8px; }
+.capa-topo h2 { font-size: 28px; font-weight: 900; line-height: 1.15; margin: 0 0 10px; }
+.capa-sub { font-size: 15px; font-weight: 800; line-height: 1.4; margin: 0 0 16px; }
+.btn-capa { background: #000000; color: #00ff88; border: none; border-radius: 999px; padding: 14px 10px; font-size: 17px; font-weight: 900; width: 100%; line-height: 1.3; }
+.capa-preto { background: #000000; color: #fff; text-align: center; padding: 20px 16px 22px; }
+.capa-preto h3 { font-size: 21px; font-weight: 900; line-height: 1.35; margin: 0; }
+.btn-capa-verde { background: #00ff88; color: #000; border: none; border-radius: 14px; padding: 13px 10px; font-size: 17px; font-weight: 900; width: 100%; margin-top: 16px; line-height: 1.3; }
+.capa-branca { background: #ffffff; color: #000; text-align: center; padding: 18px 16px 22px; }
+#btnMusicaCapa { position: absolute; top: 10px; right: 10px; background: #00ff88; color: #000; border: 2px solid #000; border-radius: 999px; padding: 6px 14px; font-weight: 900; font-size: 13px; }
   </style>
 </head>
 <body>
   <audio id="audioEntrada" src="agorasi.mp3" loop preload="auto"></audio>
+  <!-- PRIMEIRA PÁGINA - SÓ O CELULAR DA FOTO -->
+<div id="capaPrincipal">
+  <div class="capa-topo">
+    <button id="btnMusicaCapa" type="button" onclick="toggleMusica()">🎵 TOCAR</button>
+    <div style="font-size:42px;line-height:1;">🌴</div>
+    <h1>RIO TA NA MÃO<br>DIGITAL 👽</h1>
+    <h2>Seu guia digital<br>turístico na palma<br>da mão</h2>
+    <p class="capa-sub">Hospedagens • Festas • Gastronomia •<br>Praias • Turismo • Tatoo •<br>DESCONTOS</p>
+    <button type="button" class="btn-capa" onclick="openPopupGratis(false)">🔓 30 MINUTOS GRÁTIS<br>PARA TESTAR</button>
+  </div>
+  <div class="capa-preto">
+    <h3>COM O MESMO VALOR DE<br>UMA CAIPIRINHA, VOCÊ<br>ASSINA NOSSO PLANO 🍹</h3>
+    <button type="button" class="btn-capa-verde" onclick="openPopupGratis(false)">👉 CLIQUE AQUI E GARANTE<br>SEU ACESSO GRÁTIS</button>
+  </div>
+  <div class="capa-branca">
+    <p style="font-size:26px;font-weight:900;margin:0 0 6px;">📱 SCAN ME</p>
+    <p style="font-size:15px;font-weight:900;margin:0;">APONTE A CÂMERA E ENTRE<br>NO GRÁTIS!</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=https://raizdigital85-del.github.io/rio-na-mao/" alt="QR" style="width:180px;height:180px;margin-top:12px;" />
+  </div>
+</div>
 
   <div class="top-red-bar">
     <div id="topTimerLabel" class="top-timer-line">TEMPO GRÁTIS: 30:00</div>
