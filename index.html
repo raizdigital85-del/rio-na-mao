@@ -150,10 +150,12 @@ function enviarFormulario(){
     alert("⚠️ Preencha nome, e-mail e WhatsApp para entrar!");
     return;
   }
+ var cadastroAntigo = JSON.parse(localStorage.getItem("rio_cadastro") || "null");
+var ehRetorno = cadastroAntigo && cadastroAntigo.nome && cadastroAntigo.nome.trim().toLowerCase() === nome.trim().toLowerCase();
   cadastroFeito = true;
   zapAtual = zap; emailAtual = email; nomeAtual = nome;
   document.getElementById('formulario').style.display='none';
-  alert("✅ Bem-vindo, " + nome + "! Cadastro feito.");
+if(ehRetorno){ alert("Bem-vindo de volta, " + nome + "! Continue aproveitando seu tempo grátis."); } else { alert("✅ Bem-vindo, " + nome + "! Cadastro feito."); localStorage.setItem("rio_cadastro", JSON.stringify({nome: nome, email: email, zap: zap})); }
   if(paginaPendente !== ""){
     let p = paginaPendente;
     paginaPendente = "";
