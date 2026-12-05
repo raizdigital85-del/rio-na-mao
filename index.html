@@ -205,6 +205,23 @@ function abrir(n){
   document.getElementById('home').style.display='none';document.getElementById('pagina').style.display='block';document.getElementById('titulo-pagina').innerText=n;document.getElementById('info-aba').innerHTML="🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";window.scrollTo(0,0);
 }
 function voltar(){document.getElementById('pagina').style.display='none';document.getElementById('home').style.display='block';window.scrollTo(0,0);}
+window.addEventListener('load', function(){
+  try{
+    var salvo = JSON.parse(localStorage.getItem("rio_usuario_ativo")||"null");
+    var fim = parseInt(localStorage.getItem("rio_fim_gratis")||"0");
+    if(salvo && fim > Date.now()){
+      nomeAtual = salvo.nome; zapAtual = salvo.zap; emailAtual = salvo.email;
+      cadastroFeito = true;
+      segundos = Math.floor((fim - Date.now())/1000);
+      document.getElementById('barra').style.display='block';
+      document.getElementById('status').style.display='block';
+      document.getElementById('aviso').style.display='block';
+      document.getElementById('status-plano').innerText = "ATIVO - MODO GRÁTIS - " + nomeAtual;
+      document.getElementById('timer').innerText = formatar(segundos);
+      ativarGratis();
+    }
+  }catch(e){}
+});
 </script>
 </body>
 </html>
