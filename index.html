@@ -1089,10 +1089,9 @@
   if (sec) sec.scrollIntoView({ behavior: "smooth" });
 }
 function sairUsuario() {
-  if (!confirm("Sair e trocar de usuário?")) return;
-  localStorage.removeItem("user_current");
-  localStorage.removeItem("KEY_PAID_FLAG");
-  localStorage.removeItem("KEY_PAID_UNTIL");
+  if (!confirm("Sair e trocar de usuário? Isso vai limpar o cadastro e o plano deste celular.")) return;
+  localStorage.clear();
+  sessionStorage.clear();
   location.reload();
 }
     function openTab(tabId, force = false) {
