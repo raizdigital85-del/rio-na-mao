@@ -135,14 +135,14 @@
     }
 
     .page {
-      display: none;
+      display: none !important;
       padding: 10px 16px 16px;
       position: relative;
       z-index: 2;
     }
 
     .page.active {
-      display: block;
+      display: block !important;
     }
 
     .section-title {
@@ -282,6 +282,20 @@
       font-size: 13px;
       font-weight: 800;
       color: #00ff88;
+    }
+
+    .info-box {
+      background: #000000;
+      border: 1.5px solid #00ff88;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 0 12px;
+      font-size: 13.5px;
+    }
+
+    .info-row {
+      margin: 4px 0;
+      font-weight: 800;
     }
 
     .popup-backdrop {
@@ -702,22 +716,17 @@
   <section id="tab-perfil" class="page">
     <h2 class="section-title">PERFIL</h2>
 
-    <div class="card card-gold">
-      <h3 style="margin:0 0 6px;color:#ffcc00;">👽 XANDÃO - EMBAIXADOR OFICIAL</h3>
-      <p style="margin:0 0 8px;font-weight:900;">Código: XANDAO10</p>
-      <div class="qr-box" style="margin:8px 0 0;">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10" alt="QR XANDAO10" />
-        <p style="margin:8px 0 0;font-size:12px;color:#ffcc00;font-weight:800;">https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10</p>
-      </div>
-    </div>
-
     <div class="card">
       <div class="media-row">
         <img src="junior-1.jpg" alt="Junior 1" onerror="this.style.display='none'" />
         <img src="junior-2.jpg" alt="Junior 2" onerror="this.style.display='none'" />
       </div>
 
-      <p id="statusContaTexto" style="font-weight:900;color:#00ff88;margin:8px 0;">Status: Modo gratuito</p>
+      <div class="info-box">
+        <div id="perfilResumoWhats" class="info-row">WhatsApp: Não informado</div>
+        <div id="statusContaTexto" class="info-row" style="color:#00ff88;">Status: MODO GRÁTIS</div>
+        <div id="perfilTempoRestante" class="info-row" style="color:#ffcc00;">Tempo restante: 30:00</div>
+      </div>
 
       <label for="perfilNome">Nome</label>
       <input id="perfilNome" type="text" placeholder="Seu nome" />
@@ -736,12 +745,23 @@
       </select>
 
       <button type="button" class="btn" onclick="savePerfil()">SALVAR PERFIL</button>
-      <button type="button" class="btn btn-outline" onclick="verificarPagamentoAgora()">VERIFICAR PAGAMENTO AGORA</button>
+      <button type="button" class="btn btn-pink" onclick="testarTravaAgora()">TESTAR TRAVA AGORA</button>
       <button type="button" class="btn" onclick="jaPagueiLiberarAcesso()">JÁ PAGUEI, LIBERAR MEU ACESSO</button>
 
       <label for="codigoLiberarInput" style="margin-top:10px;">Código de liberação</label>
       <input id="codigoLiberarInput" type="text" placeholder="Digite RIO-TESTE" />
-      <button type="button" class="btn btn-pink" onclick="liberarComCodigo()">LIBERAR COM CÓDIGO RIO-TESTE</button>
+      <button type="button" class="btn btn-outline" onclick="liberarComCodigo()">LIBERAR COM CÓDIGO RIO-TESTE</button>
+
+      <button type="button" class="btn btn-outline" style="margin-top:10px;border-color:#ff00cc;color:#ff00cc;" onclick="sairTrocarUsuario()">SAIR / TROCAR USUÁRIO</button>
+    </div>
+
+    <div class="card card-gold">
+      <h3 style="margin:0 0 6px;color:#ffcc00;">👽 XANDÃO - EMBAIXADOR OFICIAL</h3>
+      <p style="margin:0 0 8px;font-weight:900;">Código: XANDAO10</p>
+      <div class="qr-box" style="margin:8px 0 0;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10" alt="QR XANDAO10" />
+        <p style="margin:8px 0 0;font-size:12px;color:#ffcc00;font-weight:800;">https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10</p>
+      </div>
     </div>
   </section>
 
@@ -798,11 +818,11 @@
 
   <!-- BARRA INFERIOR FIXA -->
   <nav class="bottom-nav" aria-label="Navegação inferior">
-    <button type="button" data-nav="tab-festas" onclick="handleTabClick('tab-festas')">Festas</button>
-    <button type="button" data-nav="tab-comer" onclick="handleTabClick('tab-comer')">Comer</button>
-    <button type="button" data-nav="tab-mapa" onclick="handleTabClick('tab-mapa')">Mapa</button>
-    <button type="button" data-nav="tab-favoritos" onclick="handleTabClick('tab-favoritos')">Favoritos</button>
-    <button type="button" data-nav="tab-perfil" onclick="handleTabClick('tab-perfil')">Perfil</button>
+    <button type="button" data-nav="tab-festas" onclick="handleBottomNav('festas')">Festas</button>
+    <button type="button" data-nav="tab-comer" onclick="handleBottomNav('comer')">Comer</button>
+    <button type="button" data-nav="tab-mapa" onclick="handleBottomNav('mapa')">Mapa</button>
+    <button type="button" data-nav="tab-favoritos" onclick="handleBottomNav('favoritos')">Favoritos</button>
+    <button type="button" data-nav="tab-perfil" onclick="handleBottomNav('perfil')">Perfil</button>
   </nav>
 
   <script>
@@ -913,166 +933,4 @@
       const u = getCurrentUser();
       if (u) {
         u.tempo_restante = 0;
-        u.ja_usou_gratis = true;
-        saveUserRecord(u);
-      }
-      timerRunning = false;
-      lastTickMs = null;
-      closePopupGratis();
-      syncFrontPageState();
-      const lockEl = document.getElementById("telaTravadaZero");
-      if (lockEl) lockEl.classList.add("open");
-    }
-
-    function unlockFromZero() {
-      const lockEl = document.getElementById("telaTravadaZero");
-      if (lockEl) lockEl.classList.remove("open");
-      syncFrontPageState();
-    }
-
-    function irParaPlanosBloqueado() {
-      const lockEl = document.getElementById("telaTravadaZero");
-      if (lockEl) lockEl.classList.remove("open");
-      openTab("tab-lock", true);
-    }
-
-    function jaPagueiLiberarAcesso() {
-      const u = getCurrentUser();
-      const perfilInput = document.getElementById("perfilWhats") ? document.getElementById("perfilWhats").value : "";
-      const sugestao = normWhats(perfilInput || (u ? u.whatsapp : ""));
-      const digitado = window.prompt("Digite seu WhatsApp com DDD para verificar seu pagamento:", sugestao);
-      if (digitado === null) return;
-
-      const clean = normWhats(digitado);
-      if (!clean) {
-        showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
-        return;
-      }
-
-      const temPlano = hasPaidPlanForWhats(clean) || (localStorage.getItem(KEY_PAID_FLAG) === "1" && u && normWhats(u.whatsapp) === clean);
-
-      if (temPlano) {
-        addPaidWhats(clean);
-        localStorage.setItem(KEY_PAID_FLAG, "1");
-        localStorage.setItem(KEY_ACTIVE_WHATS, clean);
-        const rec = loadUserRecord(clean);
-        if (rec) {
-          saveUserRecord(rec);
-        }
-        timerRunning = false;
-        lastTickMs = null;
-        unlockFromZero();
-        fillPerfilInputs();
-        showToast("PLANO ATIVO!");
-        openTab("tab-home", true);
-      } else {
-        showToast("Ainda não encontramos seu pagamento. Chama no WhatsApp");
-      }
-    }
-
-    function formatSec(sec) {
-      const safe = Math.max(0, Math.floor(sec));
-      const mm = String(Math.floor(safe / 60)).padStart(2, "0");
-      const ss = String(safe % 60).padStart(2, "0");
-      return mm + ":" + ss;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 3400);
-    }
-
-    const audio = document.getElementById("audioEntrada");
-    function toggleMusica() {
-      const btn = document.getElementById("btnPararMusica");
-      if (!audio) return;
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        if (btn) btn.textContent = "PARAR MÚSICA";
-        showToast("Música tocando");
-      } else {
-        audio.pause();
-        if (btn) btn.textContent = "TOCAR MÚSICA";
-        showToast("Música parada");
-      }
-    }
-
-    function pauseTimerAndSave() {
-      if (!timerRunning || isPaidActive()) return;
-      const u = getCurrentUser();
-      if (u && lastTickMs) {
-        const spentSec = Math.floor((Date.now() - lastTickMs) / 1000);
-        if (spentSec > 0) {
-          u.tempo_restante = Math.max(0, u.tempo_restante - spentSec);
-          if (u.tempo_restante <= 0) {
-            u.tempo_restante = 0;
-            u.ja_usou_gratis = true;
-            saveUserRecord(u);
-            lockScreenAtZero();
-            return;
-          }
-          saveUserRecord(u);
-          lastTickMs = Date.now();
-        }
-      }
-      syncFrontPageState();
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        pauseTimerAndSave();
-      } else if (timerRunning && !isPaidActive() && !isLockedAtZero()) {
-        lastTickMs = Date.now();
-      }
-    });
-
-    window.addEventListener("pagehide", pauseTimerAndSave);
-    window.addEventListener("beforeunload", pauseTimerAndSave);
-
-    function openPopupGratis(isReturning = false) {
-      if (isPaidActive()) {
-        return;
-      }
-      if (isLockedAtZero()) {
-        lockScreenAtZero();
-        return;
-      }
-
-      const tituloEl = document.getElementById("popupTitulo");
-      const subEl = document.getElementById("popupSubtitulo");
-      const btnEl = document.getElementById("popupBtnSubmit");
-      const lastW = localStorage.getItem(KEY_ACTIVE_WHATS);
-      const lastUser = lastW ? loadUserRecord(lastW) : null;
-
-      if (isReturning || (lastUser && lastUser.ja_usou_gratis) || (lastUser && lastUser.tempo_restante < INITIAL_FREE_SEC)) {
-        tituloEl.textContent = "Bem-vindo de volta! Confirma seu cadastro pra continuar";
-        subEl.textContent = "Informe seu Nome, WhatsApp e E-mail para conferir seu tempo ou plano";
-        btnEl.textContent = "CONFIRMAR CADASTRO";
-      } else {
-        tituloEl.textContent = "GANHE SEU TEMPO GRÁTIS";
-        subEl.textContent = "Preencha para conhecer o aplicativo e ganhar 30 minutos grátis";
-        btnEl.textContent = "LIBERAR MEU TEMPO GRÁTIS";
-      }
-
-      document.getElementById("popNome").value = "";
-      document.getElementById("popWhats").value = "";
-      document.getElementById("popEmail").value = "";
-
-      const modal = document.getElementById("popupGratis");
-      if (modal) modal.classList.add("open");
-    }
-
-    function closePopupGratis() {
-      const modal = document.getElementById("popupGratis");
-      if (modal) modal.classList.remove("open");
-      pendingAction = null;
-    }
-
-    function submitPopupGratis(e) {
-      if (e && e.preventDefault) e.
+        u.ja_usou_gratis =
