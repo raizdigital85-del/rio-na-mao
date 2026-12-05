@@ -143,6 +143,7 @@ function enviarFormulario(){
     return;
   }
   cadastroFeito = true;
+  zapAtual = zap; emailAtual = email; nomeAtual = nome;
   document.getElementById('formulario').style.display='none';
   alert("✅ Bem-vindo, " + nome + "! Cadastro feito.");
   if(paginaPendente !== ""){
@@ -180,7 +181,7 @@ function ativarGratis(){
   if(!intervalo){intervalo=setInterval(()=>{segundos--;document.getElementById('timer').innerText=formatar(segundos);if(segundos<=0){clearInterval(intervalo);alert("⏰ Seu tempo grátis acabou! Assine para continuar.");}},1000);}
   window.scrollTo(0,0);
   alert("✅ MODO GRÁTIS ATIVADO! Você tem 30 minutos.");
-  try{ marcarGratisUsado(); }catch(e){}
+  try{ marcarComoUsou(zapAtual, emailAtual); }catch(e){}
 try{ mostrarBoasVindas("","Aproveite seus 30 minutos grátis!"); }catch(e){}
 }
 function assinar(){
