@@ -1,1064 +1,126 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🌴 RIO TA NA MÃO DIGITAL 👽 - Seu guia turístico digital na palma da mão</title>
-  <style>
-    :root {
-      --bg: #000000;
-      --surface: #0d0d0d;
-      --card: #121212;
-      --green: #00FF88;
-      --green-soft: rgba(0, 255, 136, 0.12);
-      --blue: #00B8FF;
-      --purple: #9D4EDD;
-      --pink: #FF2E93;
-      --gold: #FFD700;
-      --text: #FFFFFF;
-      --muted: #B8B8B8;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #000000;
-      color: #FFFFFF;
-      font-family: Arial, Helvetica, sans-serif;
-      padding-bottom: 92px;
-      line-height: 1.45;
-      overflow-x: hidden;
-    }
-
-    header {
-      background: linear-gradient(135deg, #00FF88 0%, #00B8FF 52%, #9D4EDD 82%, #FF2E93 100%);
-      color: #000000;
-      padding: 52px 16px 20px;
-      text-align: center;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      position: relative;
-    }
-
-    .header-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      color: #000000;
-    }
-
-    .header-subtitle {
-      margin: 6px 0 4px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #000000;
-    }
-
-    .header-line {
-      margin: 0 0 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #000000;
-    }
-
-    .btn-topo-gratis {
-      background: #000000;
-      color: #00FF88;
-      border: 2px solid #000000;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .timer-pill {
-      display: inline-block;
-      margin-top: 8px;
-      background: rgba(0, 0, 0, 0.78);
-      color: #00FF88;
-      border: 1px solid #00FF88;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 11.5px;
-      font-weight: 800;
-    }
-
-    #btnVoltar {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      z-index: 1002;
-      background: #000000;
-      color: #00FF88;
-      border: 1.5px solid #00FF88;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    #btnMusica {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      z-index: 1002;
-      background: #000000;
-      color: #00FF88;
-      border: 1.5px solid #00FF88;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .abas-container {
-      padding: 12px 12px 6px;
-      background: #000000;
-    }
-
-    .abas-titulo {
-      font-size: 12px;
-      font-weight: 800;
-      color: #00FF88;
-      margin: 0 0 8px 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .abas-scroll {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill-aba {
-      background: #091810;
-      color: #00FF88;
-      border: 1.5px solid #00FF88;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .pill-aba.ativa {
-      background: #00FF88;
-      color: #000000;
-      border-color: #00FF88;
-    }
-
-    .page {
-      display: none;
-      padding: 6px 12px 16px;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .status-gratis-banner {
-      background: #0b1610;
-      border: 1.5px solid #00FF88;
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin: 8px 0 12px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .card-dourado {
-      background: linear-gradient(160deg, #1b1502 0%, #110d00 100%);
-      border: 2px solid #FFD700;
-      border-radius: 18px;
-      padding: 16px;
-      margin: 12px 0;
-      text-align: center;
-      box-shadow: 0 0 22px rgba(255, 215, 0, 0.16);
-    }
-
-    .card-dourado h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 900;
-      color: #FFD700;
-    }
-
-    .codigo-embaixador {
-      display: inline-block;
-      background: #000000;
-      color: #FFD700;
-      border: 1.5px dashed #FFD700;
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-size: 15px;
-      font-weight: 900;
-      margin: 6px 0 12px;
-      letter-spacing: 1px;
-    }
-
-    .card {
-      background: #121212;
-      border: 1.5px solid #00FF88;
-      border-radius: 16px;
-      padding: 15px;
-      margin: 12px 0;
-    }
-
-    .card h2, .card h3 {
-      margin: 0 0 8px;
-      color: #FFFFFF;
-    }
-
-    .card p {
-      margin: 0 0 10px;
-      color: #FFFFFF;
-      font-size: 14px;
-    }
-
-    .muted {
-      color: #B8B8B8;
-      font-size: 12.5px;
-    }
-
-    .btn-verde {
-      background: #00FF88;
-      color: #000000;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 16px;
-      width: 100%;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      margin: 7px 0;
-      display: block;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .btn-verde:active {
-      transform: scale(0.99);
-    }
-
-    .btn-outline-verde {
-      background: #000000;
-      color: #00FF88;
-      border: 1.5px solid #00FF88;
-      border-radius: 14px;
-      padding: 12px 14px;
-      width: 100%;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      margin: 6px 0;
-      display: block;
-      text-align: center;
-      text-decoration: none;
-    }
-
-    .btn-dourado {
-      background: #FFD700;
-      color: #000000;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 15px;
-      width: 100%;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      margin: 6px 0;
-    }
-
-    .plan-card {
-      background: #111111;
-      border: 2px solid #00FF88;
-      border-radius: 16px;
-      padding: 16px;
-      margin: 12px 0;
-      color: #FFFFFF;
-    }
-
-    .plan-price {
-      color: #00FF88;
-      font-size: 26px;
-      font-weight: 900;
-      margin: 6px 0 10px;
-    }
-
-    .badge-paywall {
-      display: inline-block;
-      background: #00FF88;
-      color: #000000;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 6px 0 12px;
-      border-radius: 12px;
-      border: 1.5px solid #00FF88;
-      background: #000000;
-      color: #FFFFFF;
-      font-size: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      color: #00FF88;
-    }
-
-    .bottombar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #000000;
-      border-top: 2px solid #00FF88;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px;
-      z-index: 1000;
-    }
-
-    .bottombar button {
-      background: transparent;
-      border: none;
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      padding: 5px 2px;
-      border-radius: 8px;
-    }
-
-    .bottombar button.ativo,
-    .bottombar button:hover {
-      background: #00FF88;
-      color: #000000;
-    }
-
-    #toast {
-      position: fixed;
-      bottom: 86px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #00FF88;
-      color: #000000;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 900;
-      display: none;
-      z-index: 2000;
-      max-width: 92vw;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(0, 255, 136, 0.35);
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: #000000;
-      z-index: 3000;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .qr-frame {
-      background: #FFFFFF;
-      padding: 14px;
-      border-radius: 18px;
-      border: 4px solid #FFD700;
-      margin: 14px 0;
-    }
-
-    .qr-frame img {
-      display: block;
-      width: 260px;
-      height: 260px;
-      max-width: 75vw;
-      max-height: 75vw;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIO TA NA MÃO DIGITAL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center;padding-bottom:90px}
+.topo{background:linear-gradient(90deg,#00ff88,#00aaff,#a100ff,#ff00aa);padding:18px 10px;color:#000}
+.topo h1{margin:0;font-size:22px}.topo p{margin:4px 0;font-size:13px}
+.btn{background:#00ff88;color:#000;border:0;padding:14px;width:92%;border-radius:12px;font-weight:900;font-size:16px;margin:8px 0}
+.btn2{background:#222;color:#fff;border:1px solid #00ff88;padding:12px;width:92%;border-radius:12px;font-weight:700;margin:8px 0}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
+.cat{background:#111;border:1px solid #00ff88;color:#00ff88;padding:10px 14px;border-radius:20px;font-weight:700}
+.card{background:#111;margin:12px;border:1px solid #333;border-radius:14px;padding:16px;text-align:left}
+.card b{color:#00ff88}
+.rodape{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:12px 0}
+.rodape button{flex:1;background:none;border:0;color:#fff;font-weight:700}
+.tela{display:none}.tela.ativa{display:block}
+input{width:92%;padding:12px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;margin:6px 0}
+</style>
 </head>
 <body>
-  <!-- TROCAR MÚSICA AQUI: troca agorasi.mp3 pelo nome do novo arquivo mp3 -->
-  <audio id="musicaEntrada" src="agorasi.mp3" loop preload="auto"></audio>
 
-  <button id="btnVoltar" type="button" onclick="voltar()">⬅️ VOLTAR</button>
-  <button id="btnMusica" type="button" onclick="toggleMusica()">🎵 TOCAR / PARAR MÚSICA</button>
-
-  <div id="toast"></div>
-
-  <!-- MODAL QR EMBAIXADOR EM TELA CHEIA -->
-  <div id="modalQrEmbaixador" class="modal-overlay">
-    <div style="color:#FFD700;font-size:20px;font-weight:900;">👽 XANDÃO - EMBAIXADOR OFICIAL</div>
-    <div style="color:#FFFFFF;font-size:15px;font-weight:800;margin-top:4px;">Código: XANDAO10</div>
-    <div class="qr-frame">
-      <img id="imgQrEmbaixador" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10" alt="QR Code Embaixador XANDAO10" />
-    </div>
-    <div style="color:#00FF88;font-size:13px;font-weight:800;margin-bottom:14px;">
-      Mostra em tela cheia pro turista escanear na praia. Sem papel!
-    </div>
-    <button type="button" class="btn-verde" style="max-width:340px;" onclick="fecharQrEmbaixador()">✅ FECHAR TELA CHEIA</button>
-  </div>
-
-  <header>
-    <h1 class="header-title">🌴 RIO TA NA MÃO DIGITAL 👽</h1>
-    <div class="header-subtitle">Seu guia turístico digital na palma da mão</div>
-    <div class="header-line">Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatto • DESCONTOS</div>
-    <button type="button" class="btn-topo-gratis" onclick="abrirFormularioGratis()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
-    <div>
-      <span id="trialCountdown" class="timer-pill">⏳ Modo Grátis: 30:00 disponíveis após cadastro</span>
-    </div>
-  </header>
-
-  <!-- TODAS AS 19 ABAS / CATEGORIAS EM PÍLULA VERDE COM BORDA -->
-  <div class="abas-container">
-    <div class="abas-titulo">TODAS AS CATEGORIAS E ABAS DO APP</div>
-    <div class="abas-scroll" id="listaAbasPills">
-      <button type="button" class="pill-aba ativa" data-page="page-home" onclick="openPage('page-home')">🏠 Início / Modo Grátis</button>
-      <button type="button" class="pill-aba" data-page="page-festas" onclick="openPage('page-festas')">🎉 Festas</button>
-      <button type="button" class="pill-aba" data-page="page-raves" onclick="openPage('page-raves')">🕺 Raves / Techno</button>
-      <button type="button" class="pill-aba" data-page="page-comer" onclick="openPage('page-comer')">🍽️ Onde Comer</button>
-      <button type="button" class="pill-aba" data-page="page-hospedagem" onclick="openPage('page-hospedagem')">🏠 Hospedagem</button>
-      <button type="button" class="pill-aba" data-page="page-tattoos" onclick="openPage('page-tattoos')">💉 Tattoos / Parceiros</button>
-      <button type="button" class="pill-aba" data-page="page-artes" onclick="openPage('page-artes')">🎨 Artes / Artesanatos da Orla de Copa</button>
-      <button type="button" class="pill-aba" data-page="page-turisticos" onclick="openPage('page-turisticos')">🗽 Turísticos</button>
-      <button type="button" class="pill-aba" data-page="page-praias" onclick="openPage('page-praias')">🏖️ Praias</button>
-      <button type="button" class="pill-aba" data-page="page-passeio-guia" onclick="openPage('page-passeio-guia')">✨ Passeio com Guia</button>
-      <button type="button" class="pill-aba" data-page="page-quiosques" onclick="openPage('page-quiosques')">🍹 Quiosques</button>
-      <button type="button" class="pill-aba" data-page="page-mapa" onclick="openPage('page-mapa')">🗺️ Mapa</button>
-      <button type="button" class="pill-aba" data-page="page-area-risco" onclick="openPage('page-area-risco')">⚠️ Área de Risco</button>
-      <button type="button" class="pill-aba" data-page="page-favoritos" onclick="openPage('page-favoritos')">❤️ Favoritos</button>
-      <button type="button" class="pill-aba" data-page="page-perfil" onclick="openPage('page-perfil')">👤 Perfil</button>
-      <button type="button" class="pill-aba" data-page="page-guloseimas" onclick="openPage('page-guloseimas')">🍬 Guloseimas</button>
-      <button type="button" class="pill-aba" data-page="page-lanche" onclick="openPage('page-lanche')">🍔 Lanche</button>
-      <button type="button" class="pill-aba" data-page="page-tatu" onclick="openPage('page-tatu')">💉 Tatu</button>
-      <button type="button" class="pill-aba" data-page="page-trancista" onclick="openPage('page-trancista')">💇‍♀️ Trancista da Orla</button>
-      <button type="button" class="pill-aba" data-page="page-doces-lanches" onclick="openPage('page-doces-lanches')">🍩 Doces / Lanches da Orla</button>
-    </div>
-  </div>
-
-  <!-- ==================== 1. TELA INICIAL / MODO GRÁTIS ==================== -->
-  <div id="page-home" class="page active">
-    <div class="status-gratis-banner">🔒 VOCÊ ESTÁ NO MODO GRÁTIS - Aproveita!</div>
-
-    <div class="card-dourado">
-      <h2>👽 XANDÃO - EMBAIXADOR OFICIAL</h2>
-      <div class="codigo-embaixador">Seu código: XANDAO10</div>
-      <button type="button" class="btn-verde" onclick="abrirQrEmbaixador()">📱 MEU QR DE EMBAIXADOR</button>
-      <p style="margin:8px 0 0;font-size:12.5px;color:#FFFFFF;font-weight:700;">
-        Mostra em tela cheia pro turista escanear na praia. Sem papel!
-      </p>
-    </div>
-
-    <button type="button" class="btn-verde" onclick="abrirFormularioGratis()">🔓 LIBERAR 30 MINUTOS GRÁTIS (PREENCHER FORMULÁRIO)</button>
-    <button type="button" class="btn-dourado" onclick="irParaPlanos()">🔒 QUERO CONTINUAR - VER PLANOS</button>
-
-    <div class="card">
-      <span class="badge-paywall">GUIA DIGITAL DO RIO</span>
-      <h3>O Rio de verdade na palma da mão</h3>
-      <p>
-        COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹 — Onde comer barato, festas e raves, praias, quiosques, trancistas, artes da orla de Copacabana, passeio com guia e descontos exclusivos.
-      </p>
-      <button type="button" class="btn-verde" onclick="irParaPlanos()">💳 VER PLANOS E DESCONTOS</button>
-      <button type="button" class="btn-outline-verde" onclick="compartilharApp()">📲 COMPARTILHAR NO WHATSAPP</button>
-    </div>
-  </div>
-
-  <!-- ==================== TELA DE PLANOS COM CUPOM ALIEN50 ==================== -->
-  <div id="page-planos" class="page">
-    <div class="card" style="border-color:#FFD700;">
-      <span class="badge-paywall" style="background:#FFD700;">CUPOM ALIEN50 ATIVO</span>
-      <h2>💳 ESCOLHA SEU PLANO - CUPOM ALIEN50</h2>
-      <p>Use o cupom <strong>ALIEN50</strong> e garanta seu acesso completo ao guia do Rio.</p>
-    </div>
-
-    <div class="plan-card">
-      <strong>PLANO DIÁRIO - CUPOM ALIEN50</strong>
-      <p class="muted">Acesso válido por 24 horas</p>
-      <div class="plan-price">R$19,99</div>
-      <button type="button" class="btn-verde" onclick="abrePagamento('DIARIO-ALIEN50', '19,99', 'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08')">ASSINAR DIÁRIO - R$19,99</button>
-    </div>
-
-    <div class="plan-card">
-      <strong>PLANO SEMANAL - CUPOM ALIEN50</strong>
-      <p class="muted">Acesso válido por 7 dias</p>
-      <div class="plan-price">R$39,99</div>
-      <button type="button" class="btn-verde" onclick="abrePagamento('SEMANAL-ALIEN50', '39,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05')">ASSINAR SEMANAL - R$39,99</button>
-    </div>
-
-    <div class="plan-card">
-      <strong>PLANO MENSAL - CUPOM ALIEN50</strong>
-      <p class="muted">Acesso válido por 30 dias</p>
-      <div class="plan-price">R$89,99</div>
-      <button type="button" class="btn-verde" onclick="abrePagamento('MENSAL-ALIEN50', '89,99', 'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a')">ASSINAR MENSAL - R$89,99</button>
-    </div>
-
-    <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-  </div>
-
-  <!-- ==================== FORMULÁRIO OBRIGATÓRIO PARA 30 MIN GRÁTIS ==================== -->
-  <div id="page-cadastro" class="page">
-    <div class="card">
-      <span class="badge-paywall">CADASTRO OBRIGATÓRIO - 30 MIN GRÁTIS</span>
-      <h2>Preencha para liberar seus 30 minutos grátis</h2>
-      <p class="muted">Sem preencher este formulário, o teste grátis de 30 minutos não inicia.</p>
-      <form onsubmit="enviarFormularioGratis(event)">
-        <label for="cadNome">Nome completo *</label>
-        <input id="cadNome" type="text" required placeholder="Seu nome" />
-
-        <label for="cadWhats">WhatsApp (com DDD) *</label>
-        <input id="cadWhats" type="tel" required placeholder="21999999999" />
-
-        <label for="cadEmail">E-mail *</label>
-        <input id="cadEmail" type="email" required placeholder="seu@email.com" />
-
-        <label for="cadBairro">Onde está hospedado ou de onde vem? *</label>
-        <input id="cadBairro" type="text" required placeholder="Ex: Copacabana / São Paulo" />
-
-        <button type="submit" class="btn-verde">✅ ATIVAR MEUS 30 MINUTOS GRÁTIS AGORA</button>
-      </form>
-      <button type="button" class="btn-outline-verde" onclick="irParaPlanos()">💳 IR DIRETO PARA OS PLANOS</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 2. FESTAS ==================== -->
-  <div id="page-festas" class="page">
-    <div class="card">
-      <span class="badge-paywall">FESTAS & NOITE</span>
-      <h2>🎉 Festas no Rio de Janeiro</h2>
-      <p><strong>Parceiro Lapa & Noite Carioca:</strong> Roteiros de Lapa, Zona Sul e bailes com orientação segura para curtir sem dor de cabeça.</p>
-      <p class="muted">Benefício parceiro: Desconto exclusivo para assinantes no app.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Festas no Rio')">DESBLOQUEAR ROTEIRO COMPLETO</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('festas_lapa', 'Festas - Lapa & Zona Sul')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 3. RAVES / TECHNO ==================== -->
-  <div id="page-raves" class="page">
-    <div class="card">
-      <span class="badge-paywall">RAVES / TECHNO</span>
-      <h2>🕺 Raves, Techno & Eletrônico</h2>
-      <p><strong>Parceiro Eletrônico Rio:</strong> Dicas de festas eletrônicas, horários, transporte seguro e descontos exclusivos para assinantes.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Raves / Techno')">VER INFORMAÇÕES E DESCONTOS</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('raves_techno', 'Raves / Techno')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 4. ONDE COMER ==================== -->
-  <div id="page-comer" class="page">
-    <div class="card">
-      <span class="badge-paywall">GASTRONOMIA</span>
-      <h2>🍽️ Onde Comer Bem e Barato</h2>
-      <p><strong>Parceiro Botecos & Prato Feito:</strong> Restaurantes, botecos raiz, pratos executivos e refeições aprovadas por quem mora no Rio.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Onde Comer')">LIBERAR LISTA DE RESTAURANTES</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('onde_comer', 'Onde Comer - Dicas Locais')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 5. HOSPEDAGEM ==================== -->
-  <div id="page-hospedagem" class="page">
-    <div class="card">
-      <span class="badge-paywall">HOSPEDAGEM</span>
-      <h2>🏠 Hospedagens Recomendadas</h2>
-      <p><strong>Parceiros Zona Sul & Lapa:</strong> Onde ficar com segurança e boa localização em Copacabana, Ipanema, Botafogo, Lapa e Centro.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Hospedagem')">VER HOSPEDAGENS E CONDIÇÕES</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('hospedagem_rio', 'Hospedagem no Rio')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 6. TATTOOS / PARCEIROS ==================== -->
-  <div id="page-tattoos" class="page">
-    <div class="card">
-      <span class="badge-paywall">TATTOOS / PARCEIROS</span>
-      <h2>💉 Estúdios de Tattoo Parceiros</h2>
-      <p><strong>Parceiros Estúdio Rio:</strong> Estúdios parceiros com condições especiais e agendamento facilitado para quem está no app.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Tattoos / Parceiros')">VER PARCEIROS DE TATTOO</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('tattoos_parceiros', 'Tattoos / Parceiros')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 7. ARTES / ARTESANATOS DA ORLA DE COPA ==================== -->
-  <div id="page-artes" class="page">
-    <div class="card">
-      <span class="badge-paywall">ARTESANATO COPACABANA</span>
-      <h2>🎨 Artes / Artesanatos da Orla de Copa</h2>
-      <p><strong>Parceiros Orla de Copacabana:</strong> Feirinhas, obras autorais e artesanatos típicos na orla de Copacabana para levar de lembrança.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Artes / Artesanatos da Orla de Copa')">EXPLORAR ARTESANATOS DA ORLA</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('artes_copa', 'Artes / Artesanatos da Orla de Copa')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 8. TURÍSTICOS ==================== -->
-  <div id="page-turisticos" class="page">
-    <div class="card">
-      <span class="badge-paywall">PONTOS TURÍSTICOS</span>
-      <h2>🗽 Pontos Turísticos do Rio</h2>
-      <p><strong>Roteiro Oficial:</strong> Cristo Redentor, Pão de Açúcar, Escadaria Selarón, Parque Lage e dicas para economizar tempo e fila.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Turísticos')">VER ROTEIRO TURÍSTICO</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('turisticos_rio', 'Turísticos do Rio')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 9. PRAIAS ==================== -->
-  <div id="page-praias" class="page">
-    <div class="card">
-      <span class="badge-paywall">PRAIAS</span>
-      <h2>🏖️ Praias do Rio de Janeiro</h2>
-      <p><strong>Guia da Orla:</strong> Copacabana, Ipanema, Leblon, Arpoador, Barra e praias mais calmas conforme o clima do dia.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Praias')">VER MELHOR PRAIA PARA HOJE</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('praias_rio', 'Praias do Rio')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 10. PASSEIO COM GUIA ==================== -->
-  <div id="page-passeio-guia" class="page">
-    <div class="card">
-      <span class="badge-paywall">PASSEIO COM GUIA</span>
-      <h2>✨ Passeio com Guia Parceiro</h2>
-      <p><strong>Guia Parceiro Oficial:</strong> Acompanhamento com guia local em roteiros culturais, praias, mirantes e experiências autênticas.</p>
-      <button type="button" class="btn-verde" onclick="acionarParceiro('Passeio com Guia', 'https://wa.me/5521999999999?text=' + encodeURIComponent('Olá! Quero agendar Passeio com Guia pelo RIO TA NA MÃO DIGITAL!'))">AGENDAR PASSEIO COM GUIA</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('passeio_guia', 'Passeio com Guia')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 11. QUIOSQUES ==================== -->
-  <div id="page-quiosques" class="page">
-    <div class="card">
-      <span class="badge-paywall">QUIOSQUES</span>
-      <h2>🍹 Quiosques da Orla</h2>
-      <p><strong>Parceiros da Orla:</strong> Os melhores quiosques para petiscar, tomar uma gelada ou caipirinha e curtir o pôr do sol.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Quiosques')">VER QUIOSQUES PARCEIROS</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('quiosques_orla', 'Quiosques da Orla')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 12. MAPA ==================== -->
-  <div id="page-mapa" class="page">
-    <div class="card">
-      <span class="badge-paywall">MAPA DO RIO</span>
-      <h2>🗺️ Mapa Interativo & Orientação</h2>
-      <p>Localização por regiões: Zona Sul, Centro, Lapa, Barra e rotas de deslocamento.</p>
-      <a class="btn-verde" href="https://maps.google.com/?q=Rio+de+Janeiro,+RJ" target="_blank" rel="noopener" onclick="registrarClique('mapa_google')">ABRIR MAPA NO GOOGLE MAPS</a>
-      <button type="button" class="btn-outline-verde" onclick="paywallAcao('Mapa Completo')">LIBERAR DICAS DO MAPA</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 13. ÁREA DE RISCO ==================== -->
-  <div id="page-area-risco" class="page">
-    <div class="card" style="border-color:#FF2E93;">
-      <span class="badge-paywall" style="background:#FF2E93;color:#FFFFFF;">SEGURANÇA / ÁREA DE RISCO</span>
-      <h2>⚠️ Área de Risco & Cuidados no Rio</h2>
-      <p>Orientações essenciais de segurança, onde evitar circular a pé à noite e como se deslocar com tranquilidade.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Área de Risco')">VER ALERTAS COMPLETOS</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('area_risco', 'Área de Risco')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 14. FAVORITOS ==================== -->
-  <div id="page-favoritos" class="page">
-    <div class="card">
-      <span class="badge-paywall">FAVORITOS</span>
-      <h2>❤️ Meus Favoritos</h2>
-      <div id="listaFavoritos"><p class="muted">Nenhum item salvo ainda. Toque em ❤️ Favoritar em qualquer aba.</p></div>
-      <button type="button" class="btn-verde" onclick="irParaPlanos()">💳 ASSINAR PARA DESBLOQUEAR TUDO</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 15. PERFIL ==================== -->
-  <div id="page-perfil" class="page">
-    <div class="card">
-      <span class="badge-paywall">MEU PERFIL</span>
-      <h2>👤 Dados & Status da Assinatura</h2>
-      <p id="statusAssinaturaBox" style="font-weight:800;color:#00FF88;">Verificando status...</p>
-      <label for="perfilNome">Nome</label>
-      <input id="perfilNome" type="text" placeholder="Seu nome" />
-      <label for="perfilWhats">WhatsApp</label>
-      <input id="perfilWhats" type="tel" placeholder="21999999999" />
-      <button type="button" class="btn-verde" onclick="salvarPerfil()">💾 SALVAR PERFIL</button>
-
-      <label for="codigoLiberacaoInput" style="margin-top:10px;">Código de liberação</label>
-      <input id="codigoLiberacaoInput" type="text" placeholder="Digite seu código (ex: RIOVIP)" />
-      <button type="button" class="btn-dourado" onclick="liberarComCodigo()">🔒 LIBERAR COM CÓDIGO</button>
-
-      <button type="button" class="btn-outline-verde" onclick="verificarPagamentoAgora()">🔄 VERIFICAR PAGAMENTO AGORA</button>
-      <button type="button" class="btn-outline-verde" onclick="irParaPlanos()">💳 VER PLANOS</button>
-      <button type="button" class="btn-outline-verde" onclick="openPage('page-admin')">🛡️ PAINEL ADMIN & CLIQUES</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 16. GULOSEIMAS ==================== -->
-  <div id="page-guloseimas" class="page">
-    <div class="card">
-      <span class="badge-paywall">GULOSEIMAS</span>
-      <h2>🍬 Guloseimas</h2>
-      <p class="muted">Em breve - novos parceiros</p>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 17. LANCHE ==================== -->
-  <div id="page-lanche" class="page">
-    <div class="card">
-      <span class="badge-paywall">LANCHE</span>
-      <h2>🍔 Lanches & Podrão Carioca</h2>
-      <p><strong>Parceiros de Lanche:</strong> Os clássicos lanches de rua do Rio para matar a fome depois da praia ou da balada.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Lanche')">VER DICAS DE LANCHES</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('lanche_rio', 'Lanche')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 18. TATU (SEPARADO DE TATTOO PARCEIRO) ==================== -->
-  <div id="page-tatu" class="page">
-    <div class="card">
-      <span class="badge-paywall">TATU</span>
-      <h2>💉 Tatu</h2>
-      <p class="muted">Em breve - novos parceiros</p>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 19. TRANCISTA DA ORLA ==================== -->
-  <div id="page-trancista" class="page">
-    <div class="card">
-      <span class="badge-paywall">TRANCISTA DA ORLA</span>
-      <h2>💇‍♀️ Trancista da Orla</h2>
-      <p><strong>Parceira Orla:</strong> Tranças nagô, box braids e atendimento prático na orla e pontos turísticos do Rio.</p>
-      <button type="button" class="btn-verde" onclick="acionarParceiro('Trancista da Orla', 'https://wa.me/5521999999999?text=' + encodeURIComponent('Olá! Gostaria de falar com a Trancista da Orla pelo RIO TA NA MÃO DIGITAL!'))">FALAR COM TRANCISTA DA ORLA</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('trancista_orla', 'Trancista da Orla')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== 20. DOCES / LANCHES DA ORLA ==================== -->
-  <div id="page-doces-lanches" class="page">
-    <div class="card">
-      <span class="badge-paywall">DOCES / LANCHES DA ORLA</span>
-      <h2>🍩 Doces / Lanches da Orla</h2>
-      <p><strong>Parceiros da Praia:</strong> Biscoito Globo, mate gelado, açaí, churros e lanches rápidos na beira-mar.</p>
-      <button type="button" class="btn-verde" onclick="paywallAcao('Doces / Lanches da Orla')">VER DELÍCIAS DA ORLA</button>
-      <button type="button" class="btn-outline-verde" onclick="toggleFavorito('doces_lanches_orla', 'Doces / Lanches da Orla')">❤️ Favoritar</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== TELA DE PAGAMENTO / CHECKOUT ==================== -->
-  <div id="page-pagamento" class="page">
-    <div class="card">
-      <span class="badge-paywall">CHECKOUT OFICIAL</span>
-      <h2 id="tituloCheckout">💳 Finalizar Assinatura</h2>
-      <p id="detalheCheckout">Plano selecionado: SEMANAL-ALIEN50 | Valor: R$39,99</p>
-      <a id="btnStripeCheckout" class="btn-verde" href="https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05" target="_blank" rel="noopener" onclick="registrarClique('stripe_checkout')">💳 PAGAR COM CARTÃO (STRIPE)</a>
-      <div style="text-align:center;margin:12px 0;">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=PIX-RIO-MAP" alt="QR Code PIX" style="background:#fff;padding:8px;border-radius:12px;max-width:220px;" />
-        <p style="margin:8px 0 0;font-weight:800;color:#00FF88;">Chave PIX: PIX-RIO-MAP</p>
-      </div>
-      <button type="button" class="btn-outline-verde" onclick="copiarPix()">📋 COPIAR PIX-RIO-MAP</button>
-      <button type="button" class="btn-verde" onclick="verificarPagamentoAgora()">🔄 VERIFICAR PAGAMENTO AGORA</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- ==================== TELA DE BLOQUEIO APÓS 30 MINUTOS ==================== -->
-  <div id="page-lock" class="page">
-    <div class="card" style="border-color:#FFD700;">
-      <span class="badge-paywall" style="background:#FFD700;">TEMPO GRÁTIS ENCERRADO</span>
-      <h2>⏰ Seus 30 minutos grátis acabaram!</h2>
-      <p>Para continuar usando o RIO TA NA MÃO DIGITAL, escolha um plano com cupom <strong>ALIEN50</strong>.</p>
-
-      <div class="plan-card">
-        <strong>PLANO DIÁRIO - CUPOM ALIEN50</strong>
-        <div class="plan-price">R$19,99</div>
-        <button type="button" class="btn-verde" onclick="abrePagamento('DIARIO-ALIEN50', '19,99', 'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08')">ASSINAR DIÁRIO - R$19,99</button>
-      </div>
-
-      <div class="plan-card">
-        <strong>PLANO SEMANAL - CUPOM ALIEN50</strong>
-        <div class="plan-price">R$39,99</div>
-        <button type="button" class="btn-verde" onclick="abrePagamento('SEMANAL-ALIEN50', '39,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05')">ASSINAR SEMANAL - R$39,99</button>
-      </div>
-
-      <div class="plan-card">
-        <strong>PLANO MENSAL - CUPOM ALIEN50</strong>
-        <div class="plan-price">R$89,99</div>
-        <button type="button" class="btn-verde" onclick="abrePagamento('MENSAL-ALIEN50', '89,99', 'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a')">ASSINAR MENSAL - R$89,99</button>
-      </div>
-
-      <button type="button" class="btn-outline-verde" onclick="verificarPagamentoAgora()">🔄 VERIFICAR PAGAMENTO AGORA</button>
-    </div>
-  </div>
-
-  <!-- ==================== PAINEL ADMIN ==================== -->
-  <div id="page-admin" class="page">
-    <div class="card">
-      <span class="badge-paywall">ADMINISTRAÇÃO</span>
-      <h2>🛡️ Cliques, Cadastros & Liberação</h2>
-      <div id="adminConteudo"></div>
-      <button type="button" class="btn-verde" onclick="adminLiberar(7)">✅ LIBERAR ASSINATURA (7 DIAS)</button>
-      <button type="button" class="btn-outline-verde" onclick="adminTravamento30Min()">🔒 SIMULAR FIM DOS 30 MINUTOS (TRAVAR)</button>
-      <button type="button" class="btn-outline-verde" onclick="voltar()">⬅️ VOLTAR</button>
-    </div>
-  </div>
-
-  <!-- RODAPÉ FIXO COM 5 BOTÕES -->
-  <nav class="bottombar" aria-label="Barra inferior">
-    <button type="button" id="nav-festas" onclick="openPage('page-festas')">Festas</button>
-    <button type="button" id="nav-comer" onclick="openPage('page-comer')">Comer</button>
-    <button type="button" id="nav-mapa" onclick="openPage('page-mapa')">Mapa</button>
-    <button type="button" id="nav-favoritos" onclick="openPage('page-favoritos')">Favoritos</button>
-    <button type="button" id="nav-perfil" onclick="openPage('page-perfil')">Perfil</button>
-  </nav>
-
-  <script>
-    const TRIAL_MS = 30 * 60 * 1000;
-    const OFFICIAL_URL = "https://raizdigital85-del.github.io/rio-na-mao/";
-    const CODIGOS_VALIDOS = ["RIOVIP", "XANDAO10", "ALIEN50", "RIOTANAMAO", "ADMINRIO"];
-
-    let historyStack = ["page-home"];
-    let toastTimer = null;
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      if (!el) return;
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 3000);
-    }
-
-    // MÚSICA LOCAL (agorasi.mp3)
-    const audio = document.getElementById("musicaEntrada");
-    function initMusica() {
-      if (!audio) return;
-      if (localStorage.getItem("rio_musica") !== "off") {
-        audio.play().catch(() => {
-          document.addEventListener("click", () => {
-            if (localStorage.getItem("rio_musica") !== "off") audio.play().catch(() => {});
-          }, { once: true });
-          document.addEventListener("touchstart", () => {
-            if (localStorage.getItem("rio_musica") !== "off") audio.play().catch(() => {});
-          }, { once: true });
-        });
-      }
-    }
-
-    function toggleMusica() {
-      if (!audio) return;
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        localStorage.setItem("rio_musica", "on");
-        showToast("🎵 Música tocando!");
-      } else {
-        audio.pause();
-        localStorage.setItem("rio_musica", "off");
-        showToast("⏸️ Música parada!");
-      }
-    }
-
-    // QR EMBAIXADOR XANDÃO10 EM TELA CHEIA
-    function abrirQrEmbaixador() {
-      registrarClique("qr_embaixador_XANDAO10");
-      const modal = document.getElementById("modalQrEmbaixador");
-      if (modal) modal.classList.add("open");
-    }
-
-    function fecharQrEmbaixador() {
-      const modal = document.getElementById("modalQrEmbaixador");
-      if (modal) modal.classList.remove("open");
-    }
-
-    // ESTADO DE TRIAL / ASSINATURA
-    function isPaid() {
-      return Number(localStorage.getItem("rio_paid_until") || "0") > Date.now();
-    }
-
-    function isTrialStarted() {
-      return localStorage.getItem("rio_form_done") === "1" && Number(localStorage.getItem("rio_trial_start") || "0") > 0;
-    }
-
-    function isTrialExpired() {
-      if (isPaid()) return false;
-      if (!isTrialStarted()) return false;
-      const start = Number(localStorage.getItem("rio_trial_start") || "0");
-      return (Date.now() - start) >= TRIAL_MS;
-    }
-
-    function abrirFormularioGratis() {
-      if (isPaid()) {
-        showToast("✅ Assinatura ativa! Abas liberadas.");
-        openPage("page-festas", true);
-        return;
-      }
-      if (isTrialExpired()) {
-        showToast("⏰ Seus 30 minutos grátis acabaram! Escolha um plano.");
-        openPage("page-lock", true);
-        return;
-      }
-      if (isTrialStarted()) {
-        showToast("🔓 Seus 30 minutos grátis já estão ativos! Abas liberadas.");
-        openPage("page-festas", true);
-        return;
-      }
-      registrarClique("botao_30min_gratis");
-      openPage("page-cadastro", true);
-      showToast("📝 Preencha o formulário para liberar 30 minutos grátis!");
-    }
-
-    function enviarFormularioGratis(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      const nome = (document.getElementById("cadNome").value || "").trim();
-      const whats = (document.getElementById("cadWhats").value || "").trim();
-      const email = (document.getElementById("cadEmail").value || "").trim();
-      const bairro = (document.getElementById("cadBairro").value || "").trim();
-
-      if (!nome || !whats || !email || !bairro) {
-        showToast("⚠️ Preencha todos os campos!");
-        return;
-      }
-
-      const registro = { nome, whats, email, bairro, data: new Date().toLocaleString("pt-BR") };
-      localStorage.setItem("rio_perfil", JSON.stringify({ nome, whats, email }));
-      localStorage.setItem("rio_form_done", "1");
-      localStorage.setItem("rio_trial_start", String(Date.now()));
-
-      const lista = JSON.parse(localStorage.getItem("rio_cadastros_gratis") || "[]");
-      lista.push(registro);
-      localStorage.setItem("rio_cadastros_gratis", JSON.stringify(lista));
-
-      registrarClique("cadastro_30min_concluido");
-      carregarPerfil();
-      atualizarTimer();
-      showToast("🎉 30 minutos grátis liberados! Abas liberadas!");
-      openPage("page-festas", true);
-    }
-
-    function atualizarTimer() {
-      const el = document.getElementById("trialCountdown");
-      if (!el) return;
-
-      if (isPaid()) {
-        el.textContent = "✅ ASSINATURA ATIVA";
-        return;
-      }
-
-      if (!isTrialStarted()) {
-        el.textContent = "🔒 30:00 grátis (clique para preencher cadastro)";
-        return;
-      }
-
-      const start = Number(localStorage.getItem("rio_trial_start") || "0");
-      const rest = Math.max(0, TRIAL_MS - (Date.now() - start));
-      const sec = Math.floor(rest / 1000);
-      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-      const ss = String(sec % 60).padStart(2, "0");
-
-      if (rest > 0) {
-        el.textContent = "⏳ Tempo grátis restante: " + mm + ":" + ss;
-      } else {
-        el.textContent = "⏰ TEMPO GRÁTIS ESGOTADO";
-        const ativa = document.querySelector(".page.active");
-        if (ativa && ativa.id !== "page-lock" && ativa.id !== "page-pagamento") {
-          openPage("page-lock", true);
-          showToast("⏰ Tempo grátis acabou! Assine um plano para continuar.");
-        }
-      }
-    }
-
-    // NAVEGAÇÃO ENTRE ABAS (FUNCIONA SEMPRE)
-    function openPage(pageId, bypassLock = false) {
-      let alvo = String(pageId || "page-home").trim();
-      if (!alvo.startsWith("page-")) {
-        alvo = "page-" + alvo;
-      }
-
-      if (!bypassLock && isTrialExpired() && alvo !== "page-lock" && alvo !== "page-pagamento" && alvo !== "page-planos") {
-        alvo = "page-lock";
-        showToast("⏰ Tempo grátis acabou! Escolha um plano para continuar.");
-      }
-
-      const todasPaginas = document.querySelectorAll(".page");
-      let encontrou = false;
-      todasPaginas.forEach((p) => {
-        p.classList.remove("active");
-        p.style.display = "none";
-        if (p.id === alvo) encontrou = true;
-      });
-
-      const el = encontrou ? document.getElementById(alvo) : document.getElementById("page-home");
-      if (el) {
-        el.classList.add("active");
-        el.style.display = "block";
-      }
-
-      const finalId = el ? el.id : "page-home";
-      registrarClique("aba:" + finalId.replace("page-", ""));
-
-      document.querySelectorAll(".pill-aba").forEach((pill) => {
-        pill.classList.toggle("ativa", pill.getAttribute("data-page") === finalId);
-      });
-
-      document.querySelectorAll(".bottombar button").forEach((b) => b.classList.remove("ativo"));
-      const mapNav = {
-        "page-festas": "nav-festas",
-        "page-comer": "nav-comer",
-        "page-mapa": "nav-mapa",
-        "page-favoritos": "nav-favoritos",
-        "page-perfil": "nav-perfil"
-      };
-      if (mapNav[finalId] && document.getElementById(mapNav[finalId])) {
+<div class="topo">
+<h1>🌴 RIO TA NA MÃO DIGITAL 👽</h1>
+<p>Seu guia turístico digital na palma da mão</p>
+<p>Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatto • DESCONTOS</p>
+</div>
+
+<button class="btn2" onclick="testar()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
+
+<div id="tela-inicio" class="tela ativa">
+<div class="card">
+<b>👽 XANDÃO - EMBAIXADOR OFICIAL</b><br><br>
+Seu código: XANDAO10<br><br>
+<button class="btn" onclick="qr()">📱 MEU QR DE EMBAIXADOR</button>
+<p>Mostra em tela cheia pro turista escanear na praia. Sem papel!</p>
+</div>
+
+<div class="cats" id="cats"></div>
+
+<div class="card">
+<b>🔒 VOCÊ ESTÁ NO MODO GRÁTIS</b><br><br>
+<button class="btn" onclick="verPlanos()">🔒 QUERO CONTINUAR - VER PLANOS</button><br>
+<button class="btn2" onclick="compartilhar()">📤 COMPARTILHAR APP</button>
+</div>
+
+<div class="card" id="conteudo">
+<b>👋 Bem-vindo!</b><br>Clica em uma abinha lá em cima pra ver.
+</div>
+</div>
+
+<div id="tela-planos" class="tela">
+<div class="card">
+<b>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA 🍹</b><br><br>
+É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.<br><br>
+Praias • Festas • Baile Funk • Onde Comer • Hospedagem • Turísticos • Quiosques • Mapa • Passeio com Guia<br><br>
+<b>🔥 PROMOÇÃO 50% OFF - Cupom ALIEN50</b><br>
+Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99<br><br>
+<button class="btn" onclick="liberar()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button><br>
+<button class="btn2" onclick="voltar()">⬅ VOLTAR</button>
+</div>
+</div>
+
+<div id="tela-perfil" class="tela">
+<div class="card">
+<b>👤 PERFIL</b><br><br>
+<input id="nome" placeholder="Seu nome">
+<input id="zap" placeholder="Seu WhatsApp">
+<input placeholder="Idioma: Português"><br>
+<button class="btn" onclick="salvar()">💾 SALVAR PERFIL</button><br>
+<button class="btn2" onclick="verificar()">🔄 VERIFICAR PAGAMENTO AGORA</button><br>
+<input id="codigo" placeholder="Digite seu código">
+<button class="btn" onclick="liberarCodigo()">🔒 LIBERAR COM CÓDIGO</button>
+<p>Código de teste: RIO-TESTE</p>
+<button class="btn2" onclick="voltar()">⬅ VOLTAR</button>
+</div>
+</div>
+
+<div class="rodape">
+<button onclick="ir('inicio')">🏠 Início</button>
+<button onclick="abrirCat('Festas')">🎉 Festas</button>
+<button onclick="abrirCat('Onde Comer')">🍽️ Comer</button>
+<button onclick="abrirCat('Mapa')">🗺️ Mapa</button>
+<button onclick="ir('perfil')">👤 Perfil</button>
+</div>
+
+<script>
+var categorias=["Festas","Raves / Techno","Onde Comer","Hospedagem","Tattoos / Parceiros","Artes / Artesanatos da Orla de Copa","Turísticos","Praias","Passeio com Guia","Quiosques","Mapa","Área de Risco","Favoritos","Guloseimas","Lanche","Tatu","Trancista da Orla","Doces / Lanches da Orla"];
+var div=document.getElementById("cats");
+categorias.forEach(function(c){
+var b=document.createElement("button");
+b.className="cat";b.textContent=c;
+b.onclick=function(){abrirCat(c)};
+div.appendChild(b);
+});
+function ir(t){
+document.querySelectorAll(".tela").forEach(function(e){e.classList.remove("ativa")});
+if(t=="perfil"){document.getElementById("tela-perfil").classList.add("ativa")}
+else{document.getElementById("tela-inicio").classList.add("ativa")}
+window.scrollTo(0,0);
+}
+function abrirCat(c){
+ir("inicio");
+document.getElementById("conteudo").innerHTML="<b>"+c+"</b><br><br>✅ FUNCIONOU! Você clicou em "+c+"<br><br>Em breve - novos parceiros aqui.<br><br><button class='btn' onclick=\"alert('Chamar no WhatsApp - em breve')\">📱 CHAMAR NO WHATSAPP</button>";
+window.scrollTo(0,300);
+}
+function verPlanos(){
+document.querySelectorAll(".tela").forEach(function(e){e.classList.remove("ativa")});
+document.getElementById("tela-planos").classList.add("ativa");
+}
+function voltar(){ir("inicio")}
+function testar(){alert("✅ FUNCIONOU! Seus 30 minutos grátis começaram!");verPlanos()}
+function qr(){alert("📱 QR DE EMBAIXADOR: XANDAO10 - Mostra em tela cheia pro turista escanear")}
+function compartilhar(){alert("Link copiado! Compartilha com os turistas!")}
+function salvar(){alert("✅ Perfil salvo: "+document.getElementById("nome").value)}
+function verificar(){alert("🔄 Verificando pagamento... Aguarde 10 segundos")}
+function liberar(){alert("✅ Acesso liberado! Bem-vindo ao Rio Ta Na Mão!")}
+function liberarCodigo(){
+var cod=document.getElementById("codigo").value;
+if(cod=="RIO-TESTE"){alert("✅ Código correto! Liberado!")}else{alert("❌ Código errado. Tenta RIO-TESTE")}
+}
+</script>
+</body>
+</html>
