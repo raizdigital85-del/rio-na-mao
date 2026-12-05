@@ -223,3 +223,49 @@ function enviarFormulario(){
   nomeAtual = nome;
   cadastroFeito = true;
   document.getElementById('form
+ulario').style.display='none';
+  if(tempoSalvo !== null && usuarioSalvo && usuarioSalvo.device === idAparelho){
+    carregarTempoSalvo();
+    alert("✅ Bem-vindo de volta, " + nome + "! Você ainda tem " + formatar(segundos) + ". Continuando de onde parou.");
+  } else {
+    segundos = TEMPO_TOTAL;
+    salvarTempo();
+    alert("✅ Bem-vindo, " + nome + "! Aproveite seus 30 minutos grátis.");
+  }
+  if(paginaPendente !== ""){
+    let p = paginaPendente;
+    paginaPendente = "";
+    abrir(p);
+  } else {
+    ativarGratis();
+  }
+}
+function ativarGratis(){
+  if(!cadastroFeito){ abrirFormulario(); return; }
+  modo="MODO GRÁTIS - TESTE";
+  document.getElementById('barra').style.display='block';
+  document.getElementById('barra').innerHTML="⏰ TEMPO GRÁTIS: <span id='timer'>"+formatar(segundos)+"</span>";
+  document.getElementById('barra').style.background="#E53935";
+  document.getElementById('status').style.display='block';
+  document.getElementById('aviso').style.display='block';
+  document.getElementById('status-modo').innerText="MODO GRÁTIS - TESTE";
+  document.getElementById('status-plano').innerText="ATIVO - MODO GRÁTIS";
+  if(!intervalo){ intervalo=setInterval(()=>{ segundos--; salvarTempo(); let el=document.getElementById('timer'); if(el) el.innerText=formatar(segundos); if(segundos<=0){ clearInterval(intervalo); intervalo=null; marcarComoUsou(zapAtual,emailAtual); alert("⏰ Seu tempo grátis acabou! Assine para continuar."); mostrarPlanos(); } },1000); }
+  window.scrollTo(0,0);
+}
+function assinar(){
+  if(!cadastroFeito){ abrirFormulario(); return; }
+  mostrarPlanos();
+}
+function abrir(n){
+  if(!cadastroFeito){ paginaPendente = n; abrirFormulario(); return; }
+  document.getElementById('home').style.display='none';
+  document.getElementById('pagina').style.display='block';
+  document.getElementById('titulo-pagina').innerText=n;
+  document.getElementById('info-aba').innerHTML="🟢 <b>Você está ONLINE</b> | Modo atual: <b>"+modo+"</b><br>Você abriu: <b>"+n+"</b><br>✅ Seu acesso está ativo - usa sem travar!";
+  window.scrollTo(0,0);
+}
+function voltar(){ document.getElementById('pagina').style.display='none'; document.getElementById('home').style.display='block'; window.scrollTo(0,0); }
+</script>
+</body>
+</html>
