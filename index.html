@@ -1,126 +1,1158 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RIO TA NA MÃO DIGITAL</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center;padding-bottom:90px}
-.topo{background:linear-gradient(90deg,#00ff88,#00aaff,#a100ff,#ff00aa);padding:18px 10px;color:#000}
-.topo h1{margin:0;font-size:22px}.topo p{margin:4px 0;font-size:13px}
-.btn{background:#00ff88;color:#000;border:0;padding:14px;width:92%;border-radius:12px;font-weight:900;font-size:16px;margin:8px 0}
-.btn2{background:#222;color:#fff;border:1px solid #00ff88;padding:12px;width:92%;border-radius:12px;font-weight:700;margin:8px 0}
-.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
-.cat{background:#111;border:1px solid #00ff88;color:#00ff88;padding:10px 14px;border-radius:20px;font-weight:700}
-.card{background:#111;margin:12px;border:1px solid #333;border-radius:14px;padding:16px;text-align:left}
-.card b{color:#00ff88}
-.rodape{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;border-top:1px solid #333;padding:12px 0}
-.rodape button{flex:1;background:none;border:0;color:#fff;font-weight:700}
-.tela{display:none}.tela.ativa{display:block}
-input{width:92%;padding:12px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;margin:6px 0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🌴 RIO TA NA MÃO DIGITAL 👽</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0e0e0e;
+      --green: #00ff88;
+      --pink: #ff00cc;
+      --yellow: #ffcc00;
+      --red-top: #c8102e;
+      --text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* TOPO VERMELHO COM TEMPO GRÁTIS E BOTÃO PARAR MÚSICA SEPARADO EMBAIXO */
+    .top-red-bar {
+      background: linear-gradient(180deg, #d91436 0%, #9e0922 100%);
+      border-bottom: 2px solid #00ff88;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .top-timer-line {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .top-music-wrap {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-music-sub {
+      background: #000000;
+      color: #00ff88;
+      border: 1.5px solid #00ff88;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* HEADER PRINCIPAL */
+    header.app-header {
+      background: linear-gradient(90deg, #00ff88 0%, #00ccff 48%, #ff00cc 100%);
+      color: #000000;
+      padding: 16px;
+      text-align: center;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    header.app-header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #000000;
+    }
+
+    .badge-gratis {
+      display: inline-block;
+      background: #000000;
+      color: #00ff88;
+      border: 2px solid #000000;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    /* FAIXA MODO GRÁTIS + PÍLULAS VERDES */
+    .modo-gratis-box {
+      padding: 12px 16px 6px;
+    }
+
+    .modo-gratis-title {
+      background: #121212;
+      border: 1.5px solid #ff00cc;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: #091b12;
+      color: #00ff88;
+      border: 1.5px solid #00ff88;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: #00ff88;
+      color: #000000;
+    }
+
+    .page {
+      display: none;
+      padding: 10px 16px 16px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #00ff88;
+      padding-right: 6px;
+    }
+
+    .card {
+      background: #0e0e0e;
+      border: 1.5px solid #00ff88;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .card-pink {
+      border-color: #ff00cc;
+    }
+
+    .card-gold {
+      border: 2px solid #ffcc00;
+      background: #141002;
+    }
+
+    .btn {
+      width: 100%;
+      background: #00ff88;
+      color: #000000;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      margin: 6px 0;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-pink {
+      background: #ff00cc;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #000000;
+      color: #00ff88;
+      border: 1.5px solid #00ff88;
+    }
+
+    .btn-heart {
+      background: #190515;
+      color: #ff00cc;
+      border: 1.5px solid #ff00cc;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      float: right;
+    }
+
+    .btn-heart.saved {
+      background: #ff00cc;
+      color: #ffffff;
+    }
+
+    .plan-card {
+      background: #000000;
+      border: 1.5px solid #00ff88;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 10px 0;
+    }
+
+    .plan-price {
+      font-size: 24px;
+      font-weight: 900;
+      color: #00ff88;
+      margin: 6px 0 10px;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #000000;
+      border: 1.5px solid #00ff88;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .qr-box img {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 10px;
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .media-row img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1.5px solid #00ff88;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid #00ff88;
+      background: #000000;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #00ff88;
+    }
+
+    /* POPUP BONITO NO CENTRO DA TELA (NÃO TELA CHEIA) */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 2500;
+    }
+
+    .popup-backdrop.open {
+      display: flex;
+    }
+
+    .popup-modal {
+      width: 100%;
+      max-width: 380px;
+      background: #0b0b0b;
+      border: 2px solid #ff00cc;
+      box-shadow: 0 0 28px rgba(255, 0, 204, 0.35), 0 0 16px rgba(0, 255, 136, 0.25);
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .popup-modal h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 900;
+      color: #00ff88;
+      text-align: center;
+    }
+
+    .popup-modal p.sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    /* BARRA INFERIOR FIXA */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #000000;
+      border-top: 2px solid #00ff88;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
+      z-index: 1000;
+    }
+
+    nav.bottom-nav button {
+      background: transparent;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 2px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    nav.bottom-nav button.active,
+    nav.bottom-nav button:hover {
+      background: #00ff88;
+      color: #000000;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00ff88;
+      color: #000000;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: none;
+      z-index: 3000;
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
+  <audio id="audioEntrada" src="agorasi.mp3" loop preload="auto"></audio>
 
-<div class="topo">
-<h1>🌴 RIO TA NA MÃO DIGITAL 👽</h1>
-<p>Seu guia turístico digital na palma da mão</p>
-<p>Hospedagens • Festas • Gastronomia • Praias • Turismo • Tatto • DESCONTOS</p>
-</div>
+  <div class="top-red-bar">
+    <div id="topTimerLabel" class="top-timer-line">TEMPO GRÁTIS: 30:00</div>
+    <div class="top-music-wrap">
+      <button id="btnPararMusica" class="btn-music-sub" type="button" onclick="toggleMusica()">PARAR MÚSICA</button>
+    </div>
+  </div>
 
-<button class="btn2" onclick="testar()">🔒 30 MINUTOS GRÁTIS PARA TESTAR</button>
+  <header class="app-header">
+    <h1 id="mainHeaderTitle">RIO TA NA MÃO DIGITAL</h1>
+    <div id="mainBadge" class="badge-gratis">30 MINUTOS GRÁTIS PARA TESTAR</div>
+  </header>
 
-<div id="tela-inicio" class="tela ativa">
-<div class="card">
-<b>👽 XANDÃO - EMBAIXADOR OFICIAL</b><br><br>
-Seu código: XANDAO10<br><br>
-<button class="btn" onclick="qr()">📱 MEU QR DE EMBAIXADOR</button>
-<p>Mostra em tela cheia pro turista escanear na praia. Sem papel!</p>
-</div>
+  <div class="modo-gratis-box">
+    <div id="modoGratisBanner" class="modo-gratis-title">VOCÊ ESTÁ NO MODO GRÁTIS</div>
+    <div class="pills-wrap">
+      <button type="button" class="pill-btn active" data-tab="tab-home" onclick="handleTabClick('tab-home')">🏠 Início</button>
+      <button type="button" class="pill-btn" data-tab="tab-festas" onclick="handleTabClick('tab-festas')">🎉 Festas</button>
+      <button type="button" class="pill-btn" data-tab="tab-guloseimas" onclick="handleTabClick('tab-guloseimas')">🍬 Guloseimas</button>
+      <button type="button" class="pill-btn" data-tab="tab-comer" onclick="handleTabClick('tab-comer')">🍽️ Onde Comer</button>
+      <button type="button" class="pill-btn" data-tab="tab-lanche" onclick="handleTabClick('tab-lanche')">🍔 Lanche</button>
+      <button type="button" class="pill-btn" data-tab="tab-tatu" onclick="handleTabClick('tab-tatu')">💉 Tatu</button>
+      <button type="button" class="pill-btn" data-tab="tab-trancista" onclick="handleTabClick('tab-trancista')">💇‍♀️ Trancista da Orla</button>
+      <button type="button" class="pill-btn" data-tab="tab-space420" onclick="handleTabClick('tab-space420')">🌿 Space 4:20</button>
+      <button type="button" class="pill-btn" data-tab="tab-praias" onclick="handleTabClick('tab-praias')">🏖️ Praias</button>
+      <button type="button" class="pill-btn" data-tab="tab-turisticos" onclick="handleTabClick('tab-turisticos')">🗽 Turísticos</button>
+      <button type="button" class="pill-btn" data-tab="tab-hospedagem" onclick="handleTabClick('tab-hospedagem')">🏠 Hospedagem</button>
+      <button type="button" class="pill-btn" data-tab="tab-quiosques" onclick="handleTabClick('tab-quiosques')">🍹 Quiosques</button>
+      <button type="button" class="pill-btn" data-tab="tab-mapa" onclick="handleTabClick('tab-mapa')">🗺️ Mapa</button>
+      <button type="button" class="pill-btn" data-tab="tab-risco" onclick="handleTabClick('tab-risco')">⚠️ Área de Risco</button>
+      <button type="button" class="pill-btn" data-tab="tab-favoritos" onclick="handleTabClick('tab-favoritos')">❤️ Favoritos</button>
+      <button type="button" class="pill-btn" data-tab="tab-perfil" onclick="handleTabClick('tab-perfil')">👤 Perfil</button>
+    </div>
+    <button type="button" class="btn btn-pink" style="margin-top:10px;" onclick="irParaPlanosDireto()">QUERO CONTINUAR - VER PLANOS</button>
+  </div>
 
-<div class="cats" id="cats"></div>
+  <div id="toast"></div>
 
-<div class="card">
-<b>🔒 VOCÊ ESTÁ NO MODO GRÁTIS</b><br><br>
-<button class="btn" onclick="verPlanos()">🔒 QUERO CONTINUAR - VER PLANOS</button><br>
-<button class="btn2" onclick="compartilhar()">📤 COMPARTILHAR APP</button>
-</div>
+  <!-- POPUP CENTRAL DE CADASTRO GRÁTIS -->
+  <div id="popupGratis" class="popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="popupTitulo">
+    <div class="popup-modal">
+      <h2 id="popupTitulo">GANHE SEU TEMPO GRÁTIS</h2>
+      <p class="sub">Preencha para conhecer o aplicativo e ganhar 30 minutos grátis</p>
+      <form onsubmit="submitPopupGratis(event)">
+        <label for="popNome">Nome *</label>
+        <input id="popNome" type="text" required placeholder="Seu nome" />
 
-<div class="card" id="conteudo">
-<b>👋 Bem-vindo!</b><br>Clica em uma abinha lá em cima pra ver.
-</div>
-</div>
+        <label for="popWhats">WhatsApp *</label>
+        <input id="popWhats" type="tel" required placeholder="21999999999" />
 
-<div id="tela-planos" class="tela">
-<div class="card">
-<b>COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA 🍹</b><br><br>
-É isso mesmo. Pelo preço de uma caipirinha na praia, você tem o melhor do Rio na palma da mão.<br><br>
-Praias • Festas • Baile Funk • Onde Comer • Hospedagem • Turísticos • Quiosques • Mapa • Passeio com Guia<br><br>
-<b>🔥 PROMOÇÃO 50% OFF - Cupom ALIEN50</b><br>
-Diário R$ 19,99 / Semanal R$ 39,99 / Mensal R$ 89,99<br><br>
-<button class="btn" onclick="liberar()">👉 CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button><br>
-<button class="btn2" onclick="voltar()">⬅ VOLTAR</button>
-</div>
-</div>
+        <label for="popEmail">E-mail *</label>
+        <input id="popEmail" type="email" required placeholder="seu@email.com" />
 
-<div id="tela-perfil" class="tela">
-<div class="card">
-<b>👤 PERFIL</b><br><br>
-<input id="nome" placeholder="Seu nome">
-<input id="zap" placeholder="Seu WhatsApp">
-<input placeholder="Idioma: Português"><br>
-<button class="btn" onclick="salvar()">💾 SALVAR PERFIL</button><br>
-<button class="btn2" onclick="verificar()">🔄 VERIFICAR PAGAMENTO AGORA</button><br>
-<input id="codigo" placeholder="Digite seu código">
-<button class="btn" onclick="liberarCodigo()">🔒 LIBERAR COM CÓDIGO</button>
-<p>Código de teste: RIO-TESTE</p>
-<button class="btn2" onclick="voltar()">⬅ VOLTAR</button>
-</div>
-</div>
+        <button type="submit" class="btn">LIBERAR MEU TEMPO GRÁTIS</button>
+      </form>
+      <button type="button" class="btn btn-outline" onclick="closePopupGratis()">FECHAR</button>
+    </div>
+  </div>
 
-<div class="rodape">
-<button onclick="ir('inicio')">🏠 Início</button>
-<button onclick="abrirCat('Festas')">🎉 Festas</button>
-<button onclick="abrirCat('Onde Comer')">🍽️ Comer</button>
-<button onclick="abrirCat('Mapa')">🗺️ Mapa</button>
-<button onclick="ir('perfil')">👤 Perfil</button>
-</div>
+  <!-- ==================== HOME ==================== -->
+  <section id="tab-home" class="page active">
+    <div class="card card-gold">
+      <p style="margin:0 0 8px;font-weight:900;color:#ffcc00;">
+        COM O MESMO VALOR DE UMA CAIPIRINHA, VOCÊ ASSINA NOSSO PLANO 🍹
+      </p>
+      <p style="margin:0;font-size:13.5px;">
+        O Rio que o turista não acha no Google. Onde comer barato, onde é festa de verdade, qual praia ir hoje, lista de bailes de favela pra curtir com segurança com a nossa guia parceira, onde se hospedar, os melhores quiosques, os pontos turísticos e mais, DESCONTOS em diversos estabelecimentos comprando pelo nosso app. Pra fechar, o mapa completo pra você não se perder.
+      </p>
+      <button type="button" class="btn btn-pink" style="margin-top:12px;" onclick="openPopupGratis()">CLIQUE AQUI E GARANTA SEU ACESSO GRÁTIS</button>
+    </div>
 
-<script>
-var categorias=["Festas","Raves / Techno","Onde Comer","Hospedagem","Tattoos / Parceiros","Artes / Artesanatos da Orla de Copa","Turísticos","Praias","Passeio com Guia","Quiosques","Mapa","Área de Risco","Favoritos","Guloseimas","Lanche","Tatu","Trancista da Orla","Doces / Lanches da Orla"];
-var div=document.getElementById("cats");
-categorias.forEach(function(c){
-var b=document.createElement("button");
-b.className="cat";b.textContent=c;
-b.onclick=function(){abrirCat(c)};
-div.appendChild(b);
-});
-function ir(t){
-document.querySelectorAll(".tela").forEach(function(e){e.classList.remove("ativa")});
-if(t=="perfil"){document.getElementById("tela-perfil").classList.add("ativa")}
-else{document.getElementById("tela-inicio").classList.add("ativa")}
-window.scrollTo(0,0);
-}
-function abrirCat(c){
-ir("inicio");
-document.getElementById("conteudo").innerHTML="<b>"+c+"</b><br><br>✅ FUNCIONOU! Você clicou em "+c+"<br><br>Em breve - novos parceiros aqui.<br><br><button class='btn' onclick=\"alert('Chamar no WhatsApp - em breve')\">📱 CHAMAR NO WHATSAPP</button>";
-window.scrollTo(0,300);
-}
-function verPlanos(){
-document.querySelectorAll(".tela").forEach(function(e){e.classList.remove("ativa")});
-document.getElementById("tela-planos").classList.add("ativa");
-}
-function voltar(){ir("inicio")}
-function testar(){alert("✅ FUNCIONOU! Seus 30 minutos grátis começaram!");verPlanos()}
-function qr(){alert("📱 QR DE EMBAIXADOR: XANDAO10 - Mostra em tela cheia pro turista escanear")}
-function compartilhar(){alert("Link copiado! Compartilha com os turistas!")}
-function salvar(){alert("✅ Perfil salvo: "+document.getElementById("nome").value)}
-function verificar(){alert("🔄 Verificando pagamento... Aguarde 10 segundos")}
-function liberar(){alert("✅ Acesso liberado! Bem-vindo ao Rio Ta Na Mão!")}
-function liberarCodigo(){
-var cod=document.getElementById("codigo").value;
-if(cod=="RIO-TESTE"){alert("✅ Código correto! Liberado!")}else{alert("❌ Código errado. Tenta RIO-TESTE")}
-}
-</script>
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://raizdigital85-del.github.io/rio-na-mao/" alt="SCAN ME QR Code" />
+      <p style="margin:10px 0 4px;font-weight:900;color:#00ff88;">SCAN ME</p>
+      <p style="margin:0;font-size:12px;color:#ffffff;">https://raizdigital85-del.github.io/rio-na-mao/</p>
+    </div>
+
+    <div id="secaoPlanos" class="card">
+      <h2 class="section-title">💰 PLANOS DE ASSINATURA</h2>
+
+      <div class="plan-card">
+        <strong>PLANO A - 1 DIA</strong>
+        <div class="plan-price">R$39,99</div>
+        <button type="button" class="btn" onclick="handleProtectedAction(() => openCheckout('A - 1 DIA', 'R$39,99', 'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07'))">ASSINAR PLANO A - R$39,99</button>
+      </div>
+
+      <div class="plan-card">
+        <strong>PLANO B - 7 DIAS</strong>
+        <div class="plan-price">R$69,99</div>
+        <button type="button" class="btn" onclick="handleProtectedAction(() => openCheckout('B - 7 DIAS', 'R$69,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05'))">ASSINAR PLANO B - R$69,99</button>
+      </div>
+
+      <div class="plan-card">
+        <strong>PLANO C - 30 DIAS</strong>
+        <div class="plan-price">R$179,99</div>
+        <button type="button" class="btn" onclick="handleProtectedAction(() => openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06'))">ASSINAR PLANO C - R$179,99</button>
+      </div>
+    </div>
+
+    <div class="card card-pink">
+      <h2 class="section-title" style="color:#ff00cc;">🔥 CUPOM RIO50 - 50% OFF</h2>
+
+      <div class="plan-card" style="border-color:#ff00cc;">
+        <strong>PLANO A (CUPOM RIO50)</strong>
+        <div class="plan-price" style="color:#ff00cc;">R$19,99</div>
+        <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openCheckout('A - RIO50', 'R$19,99', 'https://buy.stripe.com/cNicN55XwaOHbbt4Yq9EI08'))">ASSINAR COM DESCONTO - R$19,99</button>
+      </div>
+
+      <div class="plan-card" style="border-color:#ff00cc;">
+        <strong>PLANO B (CUPOM RIO50)</strong>
+        <div class="plan-price" style="color:#ff00cc;">R$34,99</div>
+        <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09'))">ASSINAR COM DESCONTO - R$34,99</button>
+      </div>
+
+      <div class="plan-card" style="border-color:#ff00cc;">
+        <strong>PLANO C (CUPOM RIO50)</strong>
+        <div class="plan-price" style="color:#ff00cc;">R$89,99</div>
+        <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openCheckout('C - RIO50', 'R$89,99', 'https://buy.stripe.com/9B64gz2Lkf4XgvN76y9EI0a'))">ASSINAR COM DESCONTO - R$89,99</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GULOSEIMAS DA ORLA DE COPA ==================== -->
+  <section id="tab-guloseimas" class="page">
+    <h2 class="section-title">GULOSEIMAS DA ORLA DE COPA</h2>
+
+    <div class="card card-pink">
+      <button id="fav-ei_quero_bolo" type="button" class="btn-heart" onclick="toggleFav('ei_quero_bolo', 'EI, QUERO BOLO')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;color:#00ff88;">EI, QUERO BOLO</h3>
+      <p style="margin:0 0 6px;">Bolos caseiros, fatias especiais, sobremesas e doces na orla de Copacabana.</p>
+      <p style="margin:0 0 10px;font-weight:900;color:#ffcc00;">Valores: Fatias a partir de R$12 • Bolos especiais sob consulta</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521981600571', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp 21 98160-0571</button>
+      <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openWhats('5511952671566', 'Olá Ei, Quero Bolo! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp 11 95267-1566</button>
+    </div>
+  </section>
+
+  <!-- ==================== FESTAS ==================== -->
+  <section id="tab-festas" class="page">
+    <h2 class="section-title">FESTAS NO RIO</h2>
+    <div class="card">
+      <button id="fav-festas_pilar" type="button" class="btn-heart" onclick="toggleFav('festas_pilar', 'Pilar - Festas & Bailes')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Pilar - Festas & Bailes Seguros</h3>
+      <p style="margin:0 0 10px;">Roteiros noturnos, Lapa e acompanhamento seguro.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero informações de Festas no Rio'))">WhatsApp Pilar (5521988906447)</button>
+    </div>
+  </section>
+
+  <!-- ==================== ONDE COMER ==================== -->
+  <section id="tab-comer" class="page">
+    <h2 class="section-title">ONDE COMER NO RIO</h2>
+    <div class="card">
+      <button id="fav-comer_mariza" type="button" class="btn-heart" onclick="toggleFav('comer_mariza', 'Mariza - Gastronomia')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Mariza - Gastronomia & Dicas Locais</h3>
+      <p style="margin:0 0 10px;">Onde comer bem e barato no Rio de Janeiro.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Quero dicas de onde comer no Rio'))">WhatsApp Mariza (5521971727383)</button>
+    </div>
+  </section>
+
+  <!-- ==================== LANCHE ==================== -->
+  <section id="tab-lanche" class="page">
+    <h2 class="section-title">LANCHE</h2>
+    <div class="card">
+      <button id="fav-lanche_denise" type="button" class="btn-heart" onclick="toggleFav('lanche_denise', 'Denise Costa - Lanches')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Denise Costa - Lanches & Sabores</h3>
+      <p style="margin:0 0 10px;">Lanches rápidos e opções para o seu dia no Rio.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521986522492', 'Olá Denise Costa! Quero pedir lanche'))">WhatsApp Denise Costa (5521986522492)</button>
+    </div>
+  </section>
+
+  <!-- ==================== TATU ==================== -->
+  <section id="tab-tatu" class="page">
+    <h2 class="section-title">TATU</h2>
+    <div class="card">
+      <button id="fav-tatu_junior" type="button" class="btn-heart" onclick="toggleFav('tatu_junior', 'Junior Rasta - Tatu')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Junior Rasta - Tatu & Arte</h3>
+      <p style="margin:0 0 10px;">Agendamento e atendimento com Junior Rasta.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5588993703979', 'Olá Junior Rasta! Vim do RIO TA NA MÃO DIGITAL'))">WhatsApp Junior Rasta (5588993703979)</button>
+    </div>
+  </section>
+
+  <!-- ==================== TRANCISTA DA ORLA ==================== -->
+  <section id="tab-trancista" class="page">
+    <h2 class="section-title">TRANCISTA DA ORLA</h2>
+    <div class="card">
+      <button id="fav-trancista_junior" type="button" class="btn-heart" onclick="toggleFav('trancista_junior', 'Junior Rasta - Trancista da Orla')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Junior Rasta - Trancista da Orla</h3>
+      <p style="margin:0 0 10px;">Tranças, estilo e atendimento na orla.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5588993703979', 'Olá! Quero falar sobre Trancista da Orla'))">WhatsApp (5588993703979)</button>
+    </div>
+  </section>
+
+  <!-- ==================== SPACE 4:20 ==================== -->
+  <section id="tab-space420" class="page">
+    <h2 class="section-title">SPACE 4:20</h2>
+    <div class="card">
+      <button id="fav-space420" type="button" class="btn-heart" onclick="toggleFav('space420', 'Space 4:20')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Space 4:20</h3>
+      <p style="margin:0 0 10px;">Parceiro oficial Space 4:20 no Rio.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá! Quero informações sobre Space 4:20'))">WhatsApp Space 4:20</button>
+    </div>
+  </section>
+
+  <!-- ==================== PRAIAS ==================== -->
+  <section id="tab-praias" class="page">
+    <h2 class="section-title">PRAIAS</h2>
+    <div class="card">
+      <button id="fav-praias_saveiros" type="button" class="btn-heart" onclick="toggleFav('praias_saveiros', 'Saveiros Tour - 15% OFF')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Saveiros Tour - 15% OFF</h3>
+      <p style="margin:0 0 10px;">Passeios marítimos e praias com 15% OFF para quem está no app.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521994656620', 'Olá Saveiros Tour! Quero meu desconto de 15% OFF'))">WhatsApp Saveiros Tour (5521994656620)</button>
+    </div>
+  </section>
+
+  <!-- ==================== TURÍSTICOS ==================== -->
+  <section id="tab-turisticos" class="page">
+    <h2 class="section-title">TURÍSTICOS</h2>
+    <div class="card">
+      <button id="fav-turisticos_pilar" type="button" class="btn-heart" onclick="toggleFav('turisticos_pilar', 'Pilar - Passeio Turístico')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Pilar - Passeio Turístico</h3>
+      <p style="margin:0 0 10px;">Roteiros pelos pontos turísticos do Rio com guia parceira.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero fazer passeio turístico no Rio'))">WhatsApp Pilar (5521988906447)</button>
+    </div>
+  </section>
+
+  <!-- ==================== HOSPEDAGEM ==================== -->
+  <section id="tab-hospedagem" class="page">
+    <h2 class="section-title">HOSPEDAGEM</h2>
+    <div class="card">
+      <button id="fav-hospedagem_mariza" type="button" class="btn-heart" onclick="toggleFav('hospedagem_mariza', 'Mariza - Hospedagem')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Mariza - Hospedagem</h3>
+      <p style="margin:0 0 10px;">Indicações de hospedagem no Rio de Janeiro.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521971727383', 'Olá Mariza! Procuro hospedagem no Rio'))">WhatsApp Mariza (5521971727383)</button>
+    </div>
+  </section>
+
+  <!-- ==================== QUIOSQUES ==================== -->
+  <section id="tab-quiosques" class="page">
+    <h2 class="section-title">QUIOSQUES</h2>
+    <div class="card">
+      <button id="fav-quiosques_nativo" type="button" class="btn-heart" onclick="toggleFav('quiosques_nativo', 'Nativo Posto 4')">❤️ FAVORITAR</button>
+      <h3 style="margin:0 0 6px;">Nativo Posto 4</h3>
+      <p style="margin:0 0 10px;">Quiosque parceiro Nativo Posto 4 na orla de Copacabana.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => openWhats('5521994656620', 'Olá! Quero ir ao Nativo Posto 4 pelo RIO TA NA MÃO DIGITAL'))">WhatsApp Nativo Posto 4</button>
+    </div>
+  </section>
+
+  <!-- ==================== MAPA ==================== -->
+  <section id="tab-mapa" class="page">
+    <h2 class="section-title">MAPA</h2>
+    <div class="card">
+      <h3 style="margin:0 0 6px;">Mapa do Rio de Janeiro</h3>
+      <p style="margin:0 0 10px;">Navegue pelas regiões e pontos parceiros do Rio.</p>
+      <button type="button" class="btn" onclick="handleProtectedAction(() => window.open('https://maps.google.com/?q=Copacabana+Posto+4+Rio+de+Janeiro', '_blank', 'noopener'))">ABRIR MAPA</button>
+    </div>
+  </section>
+
+  <!-- ==================== ÁREA DE RISCO ==================== -->
+  <section id="tab-risco" class="page">
+    <h2 class="section-title">ÁREA DE RISCO</h2>
+    <div class="card card-pink">
+      <h3 style="margin:0 0 6px;color:#ff00cc;">Cuidados e Segurança</h3>
+      <p style="margin:0 0 10px;">Evite andar sozinho em ruas desertas à noite e confirme sempre rotas com guia parceiro.</p>
+      <button type="button" class="btn btn-pink" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero orientação de rota segura no Rio'))">FALAR COM GUIA PILAR</button>
+    </div>
+  </section>
+
+  <!-- ==================== FAVORITOS ==================== -->
+  <section id="tab-favoritos" class="page">
+    <h2 class="section-title">FAVORITOS</h2>
+    <div id="favoritosContainer" class="card">
+      <p style="margin:0;">Nenhum favorito salvo ainda. Toque em ❤️ FAVORITAR nos cards.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PERFIL ==================== -->
+  <section id="tab-perfil" class="page">
+    <h2 class="section-title">PERFIL</h2>
+
+    <div class="card card-gold">
+      <h3 style="margin:0 0 6px;color:#ffcc00;">👽 XANDÃO - EMBAIXADOR OFICIAL</h3>
+      <p style="margin:0 0 8px;font-weight:900;">Código: XANDAO10</p>
+      <div class="qr-box" style="margin:8px 0 0;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10" alt="QR XANDAO10" />
+        <p style="margin:8px 0 0;font-size:12px;color:#ffcc00;font-weight:800;">https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="media-row">
+        <img src="junior-1.jpg" alt="Junior 1" onerror="this.style.display='none'" />
+        <img src="junior-2.jpg" alt="Junior 2" onerror="this.style.display='none'" />
+      </div>
+
+      <p id="statusContaTexto" style="font-weight:900;color:#00ff88;margin:8px 0;">Status: Modo gratuito</p>
+
+      <label for="perfilNome">Nome</label>
+      <input id="perfilNome" type="text" placeholder="Seu nome" />
+
+      <label for="perfilEmail">E-mail</label>
+      <input id="perfilEmail" type="email" placeholder="seu@email.com" />
+
+      <label for="perfilWhats">WhatsApp</label>
+      <input id="perfilWhats" type="tel" placeholder="21999999999" />
+
+      <label for="perfilIdioma">Idioma</label>
+      <select id="perfilIdioma" onchange="changeLang(this.value)">
+        <option value="pt">🇧🇷 PT - Português</option>
+        <option value="es">🇪🇸 ES - Español</option>
+        <option value="en">🇺🇸 EN - English</option>
+      </select>
+
+      <button type="button" class="btn" onclick="savePerfil()">SALVAR PERFIL</button>
+      <button type="button" class="btn btn-outline" onclick="verificarPagamentoAgora()">VERIFICAR PAGAMENTO AGORA</button>
+
+      <label for="codigoLiberarInput" style="margin-top:10px;">Código de liberação</label>
+      <input id="codigoLiberarInput" type="text" placeholder="Digite RIO-TESTE" />
+      <button type="button" class="btn btn-pink" onclick="liberarComCodigo()">LIBERAR COM CÓDIGO RIO-TESTE</button>
+    </div>
+  </section>
+
+  <!-- ==================== CHECKOUT / PAGAMENTO ==================== -->
+  <section id="tab-checkout" class="page">
+    <h2 class="section-title">PAGAMENTO</h2>
+    <div class="card">
+      <h3 id="checkoutPlanoNome" style="margin:0 0 6px;">PLANO</h3>
+      <p id="checkoutPlanoValor" style="font-size:22px;font-weight:900;color:#00ff88;margin:0 0 12px;"></p>
+      <a id="checkoutStripeLink" class="btn" href="#" target="_blank" rel="noopener">PAGAR COM CARTÃO (STRIPE)</a>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=PIX-RIO-MAP" alt="QR PIX" />
+        <p style="margin:8px 0 4px;font-weight:900;color:#00ff88;">Chave PIX: PIX-RIO-MAP</p>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="copiarPix()">COPIAR PIX-RIO-MAP</button>
+      <button type="button" class="btn btn-pink" onclick="confirmarPagamentoPix()">JÁ PAGUEI NO PIX - LIBERAR</button>
+      <button type="button" class="btn btn-outline" onclick="openTab('tab-home')">VOLTAR</button>
+    </div>
+  </section>
+
+  <!-- ==================== TELA DE BLOQUEIO APÓS 30 MINUTOS ==================== -->
+  <section id="tab-lock" class="page">
+    <div class="card card-pink">
+      <h2 style="margin:0 0 8px;color:#ffcc00;">⏰ SEU TEMPO GRÁTIS ACABOU!</h2>
+      <p style="margin:0 0 12px;">Escolha um plano para continuar usando o RIO TA NA MÃO DIGITAL.</p>
+
+      <div class="plan-card">
+        <strong>PLANO A - 1 DIA</strong>
+        <div class="plan-price">R$39,99</div>
+        <button type="button" class="btn" onclick="openCheckout('A - 1 DIA', 'R$39,99', 'https://buy.stripe.com/aFafZhdpYcWPfrJcqS9EI07')">ASSINAR PLANO A - R$39,99</button>
+      </div>
+
+      <div class="plan-card">
+        <strong>PLANO B - 7 DIAS</strong>
+        <div class="plan-price">R$69,99</div>
+        <button type="button" class="btn" onclick="openCheckout('B - 7 DIAS', 'R$69,99', 'https://buy.stripe.com/9B69AT5Xw9KD1AT2Qi9EI05')">ASSINAR PLANO B - R$69,99</button>
+      </div>
+
+      <div class="plan-card">
+        <strong>PLANO C - 30 DIAS</strong>
+        <div class="plan-price">R$179,99</div>
+        <button type="button" class="btn" onclick="openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06')">ASSINAR PLANO C - R$179,99</button>
+      </div>
+
+      <div class="plan-card" style="border-color:#ff00cc;">
+        <strong>CUPOM RIO50 - 50% OFF (A R$19,99 / B R$34,99 / C R$89,99)</strong>
+        <button type="button" class="btn btn-pink" onclick="openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09')">ASSINAR COM CUPOM RIO50 - R$34,99</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA INFERIOR FIXA -->
+  <nav class="bottom-nav" aria-label="Navegação inferior">
+    <button type="button" data-nav="tab-festas" onclick="handleTabClick('tab-festas')">Festas</button>
+    <button type="button" data-nav="tab-comer" onclick="handleTabClick('tab-comer')">Comer</button>
+    <button type="button" data-nav="tab-mapa" onclick="handleTabClick('tab-mapa')">Mapa</button>
+    <button type="button" data-nav="tab-favoritos" onclick="handleTabClick('tab-favoritos')">Favoritos</button>
+    <button type="button" data-nav="tab-perfil" onclick="handleTabClick('tab-perfil')">Perfil</button>
+  </nav>
+
+  <script>
+    const TRIAL_MS = 30 * 60 * 1000;
+    const KEY_USER = "rio_user_lead_v1";
+    const KEY_TIMER_START = "rio_free_timer_start_v1";
+    const KEY_PAID = "rio_vip_plan_v1";
+    const KEY_FAVS = "rio_fav_items_v1";
+    const KEY_LANG = "rio_app_lang_v1";
+    const KEY_PENDING_PAY = "rio_pending_pay_v1";
+
+    let pendingAction = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 3200);
+    }
+
+    // MÚSICA LOCAL (agorasi.mp3)
+    const audio = document.getElementById("audioEntrada");
+    function toggleMusica() {
+      const btn = document.getElementById("btnPararMusica");
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        if (btn) btn.textContent = "PARAR MÚSICA";
+        showToast("Música tocando");
+      } else {
+        audio.pause();
+        if (btn) btn.textContent = "TOCAR MÚSICA";
+        showToast("Música parada");
+      }
+    }
+
+    // ESTADO DE ACESSO / TIMER
+    function isPaidActive() {
+      return Boolean(localStorage.getItem(KEY_PAID));
+    }
+
+    function hasLeadSaved() {
+      try {
+        const u = JSON.parse(localStorage.getItem(KEY_USER) || "null");
+        return Boolean(u && u.nome && u.whats && u.email);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function hasFreeTimeStarted() {
+      return hasLeadSaved() && Number(localStorage.getItem(KEY_TIMER_START) || "0") > 0;
+    }
+
+    function isFreeTimeExpired() {
+      if (isPaidActive()) return false;
+      if (!hasFreeTimeStarted()) return false;
+      const start = Number(localStorage.getItem(KEY_TIMER_START) || "0");
+      return (Date.now() - start) >= TRIAL_MS;
+    }
+
+    function openPopupGratis() {
+      if (isPaidActive()) {
+        showToast("Acesso liberado!");
+        return;
+      }
+      if (isFreeTimeExpired()) {
+        openTab("tab-lock", true);
+        return;
+      }
+      if (hasLeadSaved()) {
+        if (!localStorage.getItem(KEY_TIMER_START)) {
+          localStorage.setItem(KEY_TIMER_START, String(Date.now()));
+        }
+        updateTimerDisplay();
+        showToast("AGORA SIM, VOCÊ PODE APROVEITAR SEU TEMPO GRÁTIS!");
+        if (typeof pendingAction === "function") {
+          const fn = pendingAction;
+          pendingAction = null;
+          fn();
+        }
+        return;
+      }
+      const modal = document.getElementById("popupGratis");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closePopupGratis() {
+      const modal = document.getElementById("popupGratis");
+      if (modal) modal.classList.remove("open");
+      pendingAction = null;
+    }
+
+    function submitPopupGratis(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const nome = (document.getElementById("popNome").value || "").trim();
+      const whats = (document.getElementById("popWhats").value || "").trim();
+      const email = (document.getElementById("popEmail").value || "").trim();
+
+      if (!nome || !whats || !email) {
+        showToast("Preencha Nome, WhatsApp e E-mail!");
+        return;
+      }
+
+      localStorage.setItem(KEY_USER, JSON.stringify({ nome, whats, email }));
+      localStorage.setItem(KEY_TIMER_START, String(Date.now()));
+      fillPerfilInputs();
+
+      const modal = document.getElementById("popupGratis");
+      if (modal) modal.classList.remove("open");
+
+      updateTimerDisplay();
+      updateStatusText();
+      showToast("AGORA SIM, VOCÊ PODE APROVEITAR SEU TEMPO GRÁTIS!");
+
+      if (typeof pendingAction === "function") {
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    }
+
+    function handleProtectedAction(actionFn) {
+      if (isPaidActive()) {
+        actionFn();
+        return;
+      }
+      if (isFreeTimeExpired()) {
+        openTab("tab-lock", true);
+        return;
+      }
+      if (!hasLeadSaved()) {
+        pendingAction = actionFn;
+        openPopupGratis();
+        return;
+      }
+      if (!localStorage.getItem(KEY_TIMER_START)) {
+        localStorage.setItem(KEY_TIMER_START, String(Date.now()));
+      }
+      actionFn();
+    }
+
+    function handleTabClick(tabId) {
+      if (isPaidActive()) {
+        openTab(tabId, true);
+        return;
+      }
+      if (isFreeTimeExpired()) {
+        openTab("tab-lock", true);
+        return;
+      }
+      if (!hasLeadSaved()) {
+        pendingAction = () => openTab(tabId, true);
+        openPopupGratis();
+        return;
+      }
+      if (!localStorage.getItem(KEY_TIMER_START)) {
+        localStorage.setItem(KEY_TIMER_START, String(Date.now()));
+      }
+      openTab(tabId, true);
+    }
+
+    function irParaPlanosDireto() {
+      openTab("tab-home", true);
+      const sec = document.getElementById("secaoPlanos");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openTab(tabId, force = false) {
+      let target = tabId;
+      if (!force && isFreeTimeExpired() && target !== "tab-lock") {
+        target = "tab-lock";
+      }
+
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      const el = document.getElementById(target) || document.getElementById("tab-home");
+      if (el) el.classList.add("active");
+
+      document.querySelectorAll(".pill-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === target);
+      });
+
+      document.querySelectorAll("nav.bottom-nav button").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-nav") === target);
+      });
+
+      if (target === "tab-favoritos") renderFavoritos();
+      if (target === "tab-perfil") {
+        fillPerfilInputs();
+        updateStatusText();
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function openCheckout(nomePlano, valorPlano, stripeUrl) {
+      localStorage.setItem(KEY_PENDING_PAY, JSON.stringify({ nomePlano, valorPlano, at: Date.now() }));
+      document.getElementById("checkoutPlanoNome").textContent = nomePlano;
+      document.getElementById("checkoutPlanoValor").textContent = valorPlano;
+      document.getElementById("checkoutStripeLink").href = stripeUrl;
+      openTab("tab-checkout", true);
+    }
+
+    function copiarPix() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("PIX-RIO-MAP").catch(() => {});
+      }
+      showToast("Chave PIX copiada: PIX-RIO-MAP");
+    }
+
+    function confirmarPagamentoPix() {
+      localStorage.setItem(KEY_PAID, "VIP");
+      updateTimerDisplay();
+      updateStatusText();
+      showToast("Acesso total liberado!");
+      openTab("tab-home", true);
+    }
+
+    function verificarPagamentoAgora() {
+      if (isPaidActive()) {
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Assinatura ativa e confirmada!");
+        return;
+      }
+      if (localStorage.getItem(KEY_PENDING_PAY)) {
+        localStorage.setItem(KEY_PAID, "VIP");
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Pagamento verificado e acesso liberado!");
+        return;
+      }
+      showToast("Nenhum pagamento confirmado ainda.");
+    }
+
+    function liberarComCodigo() {
+      const val = ((document.getElementById("codigoLiberarInput").value || "").trim()).toUpperCase();
+      if (val === "RIO-TESTE") {
+        localStorage.setItem(KEY_PAID, "RIO-TESTE");
+        updateTimerDisplay();
+        updateStatusText();
+        showToast("Acesso liberado com código RIO-TESTE!");
+        openTab("tab-home", true);
+      } else {
+        showToast("Código inválido. Use RIO-TESTE.");
+      }
+    }
+
+    function openWhats(phone, text) {
+      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+      window.open(url, "_blank", "noopener");
+    }
+
+    function toggleFav(id, titulo) {
+      let favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
+      const idx = favs.findIndex((f) => f.id === id);
+      if (idx >= 0) {
+        favs.splice(idx, 1);
+        showToast("Removido dos favoritos");
+      } else {
+        favs.push({ id, titulo });
+        showToast("Salvo nos favoritos");
+      }
+      localStorage.setItem(KEY_FAVS, JSON.stringify(favs));
+      syncFavButtons();
+      renderFavoritos();
+    }
+
+    function syncFavButtons() {
+      const favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
+      const ids = new Set(favs.map((f) => f.id));
+      document.querySelectorAll(".btn-heart").forEach((btn) => {
+        const id = btn.id.replace("fav-", "");
+        btn.classList.toggle("saved", ids.has(id));
+      });
+    }
+
+    function renderFavoritos() {
+      const box = document.getElementById("favoritosContainer");
+      if (!box) return;
+      const favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
+      if (!favs.length) {
+        box.innerHTML = "<p style='margin:0;'>Nenhum favorito salvo ainda. Toque em ❤️ FAVORITAR nos cards.</p>";
+        return;
+      }
+      box.innerHTML = favs
+        .map((f) => "<div style='padding:8px 0;border-bottom:1px solid #222;font-weight:800;'>❤️ " + f.titulo + "</div>")
+        .join("");
+    }
+
+    function savePerfil() {
+      const nome = (document.getElementById("perfilNome").value || "").trim();
+      const email = (document.getElementById("perfilEmail").value || "").trim();
+      const whats = (document.getElementById("perfilWhats").value || "").trim();
+      localStorage.setItem(KEY_USER, JSON.stringify({ nome, email, whats }));
+      updateStatusText();
+      showToast("Perfil salvo!");
+    }
+
+    function fillPerfilInputs() {
+      try {
+        const u = JSON.parse(localStorage.getItem(KEY_USER) || "{}");
+        if (u.nome) document.getElementById("perfilNome").value = u.nome;
+        if (u.email) document.getElementById("perfilEmail").value = u.email;
+        if (u.whats) document.getElementById("perfilWhats").value = u.whats;
+      } catch (_) {}
+    }
+
+    function updateStatusText() {
+      const el = document.getElementById("statusContaTexto");
+      if (!el) return;
+      if (isPaidActive()) {
+        el.textContent = "Status: ACESSO TOTAL ATIVO";
+      } else if (isFreeTimeExpired()) {
+        el.textContent = "Status: TEMPO GRÁTIS ENCERRADO";
+      } else if (hasFreeTimeStarted()) {
+        el.textContent = "Status: 30 MINUTOS GRÁTIS ATIVOS";
+      } else {
+        el.textContent = "Status: AGUARDANDO CADASTRO GRÁTIS";
+      }
+    }
+
+    function changeLang(lang) {
+      localStorage.setItem(KEY_LANG, lang);
+      applyLangTexts(lang);
+    }
+
+    function applyLangTexts(lang) {
+      const sel = document.getElementById("perfilIdioma");
+      if (sel) sel.value = lang;
+
+      const dict = {
+        pt: {
+          banner: "VOCÊ ESTÁ NO MODO GRÁTIS",
+          badge: "30 MINUTOS GRÁTIS PARA TESTAR"
+        },
+        es: {
+          banner: "ESTÁS EN MODO GRATIS",
+          badge: "30 MINUTOS GRATIS PARA PROBAR"
+        },
+        en: {
+          banner: "YOU ARE IN FREE MODE",
+          badge: "30 MINUTES FREE TRIAL"
+        }
+      }[lang] || {
+        banner: "VOCÊ ESTÁ NO MODO GRÁTIS",
+        badge: "30 MINUTOS GRÁTIS PARA TESTAR"
+      };
+
+      document.getElementById("modoGratisBanner").textContent = dict.banner;
+      document.getElementById("mainBadge").textContent = dict.badge;
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("topTimerLabel");
+      if (!el) return;
+
+      if (isPaidActive()) {
+        el.textContent = "ACESSO TOTAL ATIVO";
+        return;
+      }
+
+      if (!hasFreeTimeStarted()) {
+        el.textContent = "TEMPO GRÁTIS: 30:00";
+        return;
+      }
+
+      const start = Number(localStorage.getItem(KEY_TIMER_START) || "0");
+      const remaining = Math.max(0, TRIAL_MS - (Date.now() - start));
+      const totalSec = Math.floor(remaining / 1000);
+      const mm = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const ss = String(totalSec % 60).padStart(2, "0");
+
+      if (remaining > 0) {
+        el.textContent = "TEMPO GRÁTIS: " + mm + ":" + ss;
+      } else {
+        el.textContent = "TEMPO GRÁTIS: 00:00";
+        const activePage = document.querySelector(".page.active");
+        if (!activePage || (activePage.id !== "tab-lock" && activePage.id !== "tab-checkout")) {
+          openTab("tab-lock", true);
+        }
+      }
+    }
+
+    (function init() {
+      const savedLang = localStorage.getItem(KEY_LANG);
+      const navLang = (navigator.language || "pt").toLowerCase();
+      const activeLang = savedLang || (navLang.startsWith("es") ? "es" : (navLang.startsWith("pt") ? "pt" : "en"));
+      applyLangTexts(activeLang);
+
+      fillPerfilInputs();
+      syncFavButtons();
+      updateStatusText();
+      updateTimerDisplay();
+
+      setInterval(updateTimerDisplay, 1000);
+
+      if (isFreeTimeExpired()) {
+        openTab("tab-lock", true);
+      }
+    })();
+  </script>
 </body>
 </html>
