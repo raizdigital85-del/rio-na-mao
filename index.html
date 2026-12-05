@@ -166,6 +166,7 @@ function escolherPlano(p){ document.getElementById('planos').style.display='none
   }
 }
 function ativarGratis(){
+  try{ if(jaUsouGratis()){ document.getElementById('planos').style.display='flex'; return; } }catch(e){}
   if(!cadastroFeito){
     abrirFormulario();
     return;
@@ -179,6 +180,8 @@ function ativarGratis(){
   if(!intervalo){intervalo=setInterval(()=>{segundos--;document.getElementById('timer').innerText=formatar(segundos);if(segundos<=0){clearInterval(intervalo);alert("⏰ Seu tempo grátis acabou! Assine para continuar.");}},1000);}
   window.scrollTo(0,0);
   alert("✅ MODO GRÁTIS ATIVADO! Você tem 30 minutos.");
+  try{ marcarGratisUsado(); }catch(e){}
+try{ mostrarBoasVindas("","Aproveite seus 30 minutos grátis!"); }catch(e){}
 }
 function assinar(){
   if(!cadastroFeito){
