@@ -850,6 +850,16 @@
         const SUPABASE_URL = "https://ueeowjpktxmgdibpdtnp.supabase.co ";
     const SUPABASE_ANON_KEY = "sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2 ";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+   // --- CONTADOR QR ---
+async function registrarEntradaQR() {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  if (!ref) return;
+  if (sessionStorage.getItem('ja_contou_qr')) return;
+  sessionStorage.setItem('ja_contou_qr', '1');
+  await supabaseClient.from('rio_entradas_ref').insert([{ ref: ref }]);
+}
+registrarEntradaQR();
     const KEY_ACTIVE_WHATS = "rio_ultimo_whatsapp_v2";
     const KEY_PAID_FLAG = "rio_assinatura_paga_v2";
     const KEY_FAVS = "rio_fav_items_v2";
