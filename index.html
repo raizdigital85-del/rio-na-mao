@@ -733,8 +733,8 @@
   document.body.prepend(painel);
 
   // Busca no Supabase - tabela app_entries
-  fetch("https://SEU-PROJETO.supabase.co/rest/v1/app_entries?select=*&order=created_at.desc&limit=50", {
-    headers: { "apikey": "SUA-ANON-KEY", "Authorization": "Bearer SUA-ANON-KEY" }
+  fetch("https://ueeowjpktxmgdibpdtnp.supabase.co/rest/v1/app_entries?select=*&order=created_at.desc&limit=50", {
+    headers: { "apikey": "sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2", "Authorization": "Bearer sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2" }
   }).then(r=>r.json()).then(dados=>{
     document.getElementById("totalEntradas").textContent = dados.length;
     var hoje = new Date().toISOString().slice(0,10);
