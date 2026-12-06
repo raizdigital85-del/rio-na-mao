@@ -770,7 +770,7 @@
       </div>
 
       <div class="plan-card">
-        <strong>PLANO C - 30 DIAS</strong>
+        <strong>PLANO C - 30 DIAS</strong>f
         <div class="plan-price">R$179,99</div>
         <button type="button" class="btn" onclick="openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06')">ASSINAR PLANO C - R$179,99</button>
       </div>
@@ -835,7 +835,7 @@
         return null;
       }
     }
-
+const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
     function saveUserRecord(rec) {
       const clean = normWhats(rec.whatsapp);
       if (!clean) return;
@@ -848,6 +848,7 @@
       };
       localStorage.setItem("rio_usuario_" + clean, JSON.stringify(payload));
       localStorage.setItem(KEY_ACTIVE_WHATS, clean);
+      if (rec.ja_usou_gratis) { localStorage.setItem(DEVICE_TRIAL_KEY, "1"); }
     }
 
     function getCurrentUser() {
