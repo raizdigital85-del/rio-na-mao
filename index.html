@@ -1026,7 +1026,7 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
         existing.nome = nome;
         existing.email = email;
 
-        if (existing.tempo_restante <= 0 || existing.ja_usou_gratis) {
+        if (existing.tempo_restante <= 0) {
           existing.tempo_restante = 0;
           existing.ja_usou_gratis = true;
           timerRunning = false;
