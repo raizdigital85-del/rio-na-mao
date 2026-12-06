@@ -1687,27 +1687,78 @@ document.addEventListener('click', function(e) {
 });
 </script>
 
-
-
-<!-- PAINEL GRANDE - SO ADMIN -->
+<!-- PAINEL ADMINISTRATIVO TRAVADO - SO PRA THIAGO -->
 <div id="painel-admin" style="display:none;margin:20px 10px 40px 10px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#ff00cc,#3333ff);color:#fff;font-family:Arial;">
-  <h2 style="text-align:center;margin:0 0 15px 0;">👽 PAINEL ADMIN</h2>
-  <div style="display:flex;gap:10px;">
-    <div style="flex:1;background:rgba(0,0,0,0.35);padding:15px;border-radius:15px;text-align:center;">
-      <div style="font-size:14px;">CLIQUES WHATSAPP</div>
-      <div style="font-size:32px;font-weight:bold;">0</div>
-    </div>
-    <div style="flex:1;background:rgba(0,0,0,0.35);padding:15px;border-radius:15px;text-align:center;">
-      <div style="font-size:14px;">CLIQUES PAGAMENTO</div>
-      <div style="font-size:32px;font-weight:bold;">0</div>
-    </div>
+  <h2 style="text-align:center;margin:0 0 15px 0;">👽 PAINEL ADMINISTRATIVO</h2>
+  <div onclick="abrirPastaAdmin('cliques')" style="background:rgba(0,0,0,0.35);padding:15px;border-radius:15px;margin-bottom:10px;cursor:pointer;">
+    <div style="font-size:14px;">1 - CLIQUES DE USUÁRIOS</div>
+    <div style="font-size:12px;">WhatsApp / Parceiros / Quem clicou</div>
+    <div id="total-cliques" style="font-size:32px;font-weight:bold;">0</div>
+    <div style="font-size:12px;">👆 TOQUE PARA ABRIR</div>
+  </div>
+  <div onclick="abrirPastaAdmin('novos')" style="background:rgba(0,0,0,0.35);padding:15px;border-radius:15px;cursor:pointer;">
+    <div style="font-size:14px;">2 - NOVOS USUÁRIOS QUE ENTRARAM NO APP</div>
+    <div style="font-size:12px;">Turistas / Gringos / Clientes</div>
+    <div id="total-novos" style="font-size:32px;font-weight:bold;">0</div>
+    <div style="font-size:12px;">👆 TOQUE PARA ABRIR</div>
+  </div>
+  <div id="pasta-cliques" style="display:none;margin-top:15px;background:rgba(0,0,0,0.6);padding:15px;border-radius:15px;">
+    <b>📂 CLIQUES - QUEM CLICOU</b>
+    <div id="lista-cliques" style="margin-top:10px;font-size:13px;">Carregando...</div>
+    <button onclick="fecharPastasAdmin()" style="margin-top:10px;padding:8px 15px;border-radius:10px;border:none;">FECHAR</button>
+  </div>
+  <div id="pasta-novos" style="display:none;margin-top:15px;background:rgba(0,0,0,0.6);padding:15px;border-radius:15px;">
+    <b>📂 NOVOS USUÁRIOS - QUEM ENTROU</b>
+    <div id="lista-novos" style="margin-top:10px;font-size:13px;">Carregando...</div>
+    <button onclick="fecharPastasAdmin()" style="margin-top:10px;padding:8px 15px;border-radius:10px;border:none;">FECHAR</button>
   </div>
 </div>
 <script>
-  // SO MOSTRA SE FOR O THIAGO
-  if (document.body.innerHTML.includes('thiagowf@gmail.com')) {
-    document.getElementById('painel-admin').style.display = 'block';
+  if(document.body.innerHTML.includes('thiagowf@gmail.com')){
+    document.getElementById('painel-admin').style.display='block';
+    carregarPainelAdmin();
+  }
+  function fecharPastasAdmin(){
+    document.getElementById('pasta-cliques').style.display='none';
+    document.getElementById('pasta-novos').style.display='none';
+  }
+  function abrirPastaAdmin(tipo){
+    fecharPastasAdmin();
+    if(tipo==='cliques'){ document.getElementById('pasta-cliques').style.display='block'; } else { document.getElementById('pasta-novos').style.display='block'; }
+    carregarPainelAdmin();
+  }
+  async function carregarPainelAdmin(){
+    try{
+      const base = (typeof SUPABASE_URL !== 'undefined' ? SUPABASE_URL : window.SUPABASE_URL);
+      const key = (typeof SUPABASE_KEY !== 'undefined' ? SUPABASE_KEY : window.SUPABASE_KEY);
+      if(!base || !key) return;
+      const h = {'apikey':key,'Authorization':'Bearer '+key};
+      const r1 = await fetch(base + '/rest/v1/clicks?select=*&order=created_at.desc&limit=50',{headers:h});
+      const cliques = await r1.json();
+      if(Array.isArray(cliques)){
+        document.getElementById('total-cliques').innerText = cliques.length;
+        document.getElementById('lista-cliques').innerHTML = cliques.length ? cliques.map(c=>{
+          const data = c.created_at ? new Date(c.created_at).toLocaleString('pt-BR') : '';
+          const quem = c.email || c.nome || c.type || 'Visitante';
+          return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'<br>📌 '+(c.type||'')+'</div>';
+        }).join('') : 'Nenhum clique ainda.';
+      }
+      const r2 = await fetch(base + '/rest/v1/profiles?select=*&order=created_at.desc&limit=50',{headers:h});
+      const novos = await r2.json();
+      if(Array.isArray(novos)){
+        document.getElementById('total-novos').innerText = novos.length;
+        document.getElementById('lista-novos').innerHTML = novos.length ? novos.map(u=>{
+          const data = u.created_at ? new Date(u.created_at).toLocaleString('pt-BR') : '';
+          const quem = u.email || u.nome || u.name || 'Novo usuário';
+          return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'</div>';
+        }).join('') : 'Nenhum usuário novo ainda.';
+      }
+    }catch(e){}
   }
 </script>
+
+
+    
+
 </body>
 </html>
