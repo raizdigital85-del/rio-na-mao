@@ -438,7 +438,7 @@
       <button type="button" class="pill-btn" data-tab="tab-trancista" onclick="handleTabClick('tab-trancista')">💇‍♀️ Trancista da Orla</button>
       <button type="button" class="pill-btn" data-tab="tab-space420" onclick="handleTabClick('tab-space420')">🌿 Space 4:20</button>
       <button type="button" class="pill-btn" data-tab="tab-praias" onclick="handleTabClick('tab-praias')">🏖️ Praias</button>
-      <button type="button" class="pill-btn" data-tab="tab-turisticos" onclick="handleTabClick('tab-turisticos')">🗽 Turísticos</button>
+      <button type="button" class="pill-btn" data-tab="tab-Lugaresturisticos" onclick="handleTabClick('tab-Lugaresturisticos')">🗽 Lugares_Turísticos</button>
       <button type="button" class="pill-btn" data-tab="tab-hospedagem" onclick="handleTabClick('tab-hospedagem')">🏠 Hospedagem</button>
       <button type="button" class="pill-btn" data-tab="tab-quiosques" onclick="handleTabClick('tab-quiosques')">🍹 Quiosques</button>
       <button type="button" class="pill-btn" data-tab="tab-mapa" onclick="handleTabClick('tab-mapa')">🗺️ Mapa</button>
@@ -630,8 +630,14 @@
   </section>
 
   <!-- ==================== TURÍSTICOS ==================== -->
-  <section id="tab-turisticos" class="page">
+  <section id="tab-Lugaresturisticos" class="page">
     <h2 class="section-title">TURÍSTICOS</h2>
+    <div class="card" onclick="handleProtectedAction(() => openWhats('5521994656620', 'OLA DUDU ESTOU VINDO ATRAVÉZ DO APP RIO TA NA MÃO COM MEU DESCONTO DE 20%! QUERO SABER DOS PASSEIOS'))">
+  <button id="fav-dudu-saveiro" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFavorite(this, 'dudu-saveiro')">♡</button>
+  <h3 style="margin:0 0 6px;">🛥️ Dudu - Saveiros Tour</h3>
+  <p style="margin:0 0 10px;">Passeio de saveiro em Arraial do Cabo com as praias mais lindas do Brasil!</p>
+  <button type="button" class="btn" onclick="event.stopPropagation(); handleProtectedAction(() => openWhats('5521994656620', 'Olá Dudu! Vim pelo app Rio ta na Mão e quero saber sobre o passeio de Saveiro!'))">Chamar no WhatsApp</button>
+    </div>
     <div class="card" onclick="handleProtectedAction(() => openWhats('5521988906447', 'Olá Pilar! Quero fazer passeio turístico no Rio'))">
       <button id="fav-turisticos_pilar" type="button" class="btn-heart" onclick="event.stopPropagation(); toggleFav('turisticos_pilar', 'Pilar - Passeio Turístico')">❤️ FAVORITAR</button>
       <h3 style="margin:0 0 6px;">Pilar - Passeio Turístico</h3>
