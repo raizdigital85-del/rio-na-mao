@@ -693,6 +693,14 @@
   <!-- ==================== PERFIL ==================== -->
   <section id="tab-perfil" class="page">
     <h2 class="section-title">PERFIL</h2>
+    <button class="btn-green" onclick="document.getElementById('adminBox').style.display='block' ;renderAdmin()" >👽 PAINEL ADMIN - CLICA AQUI</button>
+<div id="adminBox" style="display:none">
+<div class="card"><p>HOJE</p><h2 id="adminHoje" style="color:#00ff88">0</h2></div>
+<div class="card"><p>ESSE MES - TOTAL</p><h2 id="adminTotal" style="color:#00ff88">0</h2></div>
+<div class="card"><p>PARCEIRO TOP</p><h2 id="adminTop" style="color:#00ff88">-</h2></div>
+<div class="card"><h3>MAIS CLICADOS</h3><div id="adminLista"></div></div>
+<button class="btn-green" onclick="limparClicks()">🗑️ ZERAR CONTAGEM</button>
+</div>
 
     <div class="card card-gold">
       <h3 style="margin:0 0 6px;color:#ffcc00;">👽 XANDÃO - EMBAIXADOR OFICIAL</h3>
@@ -1459,6 +1467,28 @@ function sairUsuario() {
         openTab("tab-home", true);
       }
     })();
+    // === PAINEL ADMIN ===
+function renderAdmin(){
+  let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');
+  let total=Object.values(c).reduce((a,b)=>a+b,0);
+  if(document.getElementById('adminTotal')) document.getElementById('adminTotal').innerText=total;
+  if(document.getElementById('adminHoje')) document.getElementById('adminHoje').innerText=total;
+  let top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'-';
+  if(document.getElementById('adminTop')) document.getElementById('adminTop').innerText=top;
+  if(document.getElementById('adminLista')) document.getElementById('adminLista').innerHTML=Object.keys(c).map(k=>'<p>'+k+': <b>'+c[k]+'</b></p>').join('')||'<p>Nenhum clique ainda</p>';
+}
+function registrarClick(nome){
+  let c=JSON.parse(localStorage.getItem('rio_clicks')||'{}');
+  c[nome]=(c[nome]||0)+1;
+  localStorage.setItem('rio_clicks',JSON.stringify(c));
+}
+function limparClicks(){ localStorage.setItem('rio_clicks','{}'); renderAdmin(); alert('Zerado!'); }
+document.addEventListener('click', function(e){
+  var a=e.target.closest('a');
+  if(!a || !a.href.includes('wa.me')) return;
+  var h=e.target.closest('.card')?.querySelector('h3');
+  registrarClick(h?h.innerText.trim():'Parceiro');
+});
   </script>
 </body>
 </html>
