@@ -468,6 +468,9 @@
 
         <button id="popupBtnSubmit" type="submit" class="btn">LIBERAR MEU TEMPO GRÁTIS</button>
       </form>
+      <label for="codigoLiberarModal" style="margin-top:12px;display:block;">Tem cupom?</label>
+<input id="codigoLiberarModal" type="text" placeholder="Digite RIO-TESTE" />
+<button type="button" class="btn btn-pink" onclick="document.getElementById('codigoLiberarInput').value=document.getElementById('codigoLiberarModal').value; liberarComCodigo()">LIBERAR COM CÓDIGO</button>
       <button type="button" class="btn btn-outline" onclick="closePopupGratis()">FECHAR</button>
     </div>
   </div>
