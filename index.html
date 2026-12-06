@@ -1490,12 +1490,23 @@ document.addEventListener('click', function(e){
 });
   </script>
 <script>
-setTimeout(function(){
+setInterval(function(){
   var nome = "";
   var inputNome = document.getElementById('perfilNome');
   if(inputNome) nome = inputNome.value || "";
-  var tudo = document.body.innerText + " " + nome;
-  if(tudo.includes('Tiago')){
+  // var tudo = document.body.innerText + " " + nome;
+// Pega tudo: texto da página + o que tá dentro das caixinhas + o que tá salvo
+let tudo = document.body.innerText + ' ' + 
+[...document.querySelectorAll('input')].map(i => i.value).join(' ') + ' ' +
+JSON.stringify(localStorage);
+
+let souEu = tudo.toLowerCase().includes('thiago') || 
+            tudo.toLowerCase().includes('tiago') || 
+            tudo.toLowerCase().includes('tdreadd');
+
+if(souEu){
+  // AQUI MOSTRA O XANDÃO E O ADMINISTRADOR
+
     var c = document.getElementById('xandaoCard');
     if(c) c.style.display = 'block';
   }
