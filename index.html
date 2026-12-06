@@ -750,7 +750,38 @@
       <button type="button" class="btn btn-outline" onclick="openTab('tab-home', true)">VOLTAR</button>
     </div>
   </section>
-
+<style>
+#tab-lock{
+  position:fixed !important;
+  inset:0 !important;
+  z-index:99999 !important;
+  background:rgba(10,0,30,.78) !important;
+  backdrop-filter:blur(6px);
+  display:none !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:16px !important;
+  overflow-y:auto !important;
+}
+#tab-lock.active, #tab-lock.show{
+  display:flex !important;
+}
+#tab-lock > div{
+  width:100% !important;
+  max-width:420px !important;
+  margin:auto !important;
+  background:linear-gradient(135deg,#7b2ff7,#ff2e88) !important;
+  border-radius:22px !important;
+  padding:20px !important;
+  box-shadow:0 20px 60px rgba(0,0,0,.5) !important;
+  text-align:center !important;
+  animation:popIn .3s ease;
+}
+@keyframes popIn{
+  from{transform:scale(.9);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
   <!-- ==================== TELA DE BLOQUEIO APÓS 30 MINUTOS ==================== -->
   <section id="tab-lock" class="page">
     <div class="card card-pink">
