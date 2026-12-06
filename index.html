@@ -707,43 +707,53 @@
   <section id="tab-perfil" class="page">
     <h2 class="section-title">PERFIL</h2>
 <button id="adminBtn" onclick="document.getElementById('adminBox').style.display='block';renderAdmin()" style="width:100%;padding:16px 12px;margin-bottom:120px; background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:800;font-size:16px;border:none;border-radius:14px;margin-top:14px;cursor:pointer;box-shadow:0 4px 14px rgba(34,197,94,.35);display:none">👽 PAINEL ADMIN - CLICA AQUI</button> <div id="adminBox" style="display:none">
-  <script>
-// PAINEL DENTRO DO PERFIL
+  
+<script>
+// PAINEL GRADIENTE DENTRO DO PERFIL - SEM ERRO
 setTimeout(()=>{
   const painel = document.createElement('div');
-  painel.style.cssText = 'border:1px solid #00ff88;border-radius:14px;padding:12px;margin:10px 0;background:#0a0a0a;';
+  painel.style.cssText = 'border-radius:16px;padding:14px;margin:10px 0;background:linear-gradient(135deg,#2b0055,#00b46a 130%);box-shadow:0 4px 20px rgba(0,255,136,0.25);';
   painel.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-      <span style="font-size:22px;">👽</span>
-      <b style="color:#00ff88;font-size:16px;">Painel</b>
-      <span style="margin-left:auto;font-size:11px;color:#888;">• admin</span>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+      <span style="font-size:24px;">👽</span>
+      <b style="color:#fff;font-size:17px;">Painel</b>
+      <span style="margin-left:auto;font-size:11px;color:#fff;opacity:0.7;">• admin</span>
     </div>
     <div style="display:flex;gap:8px;">
-      <div onclick="location.href='painel.html'" style="flex:1;border:1px solid #333;border-radius:10px;padding:12px;text-align:center;background:#111;cursor:pointer;">
-        <div style="font-size:11px;color:#aaa;">ENTRADAS NO APP</div>
-        <div id="cApp" style="font-size:26px;font-weight:bold;color:#fff;">0</div>
-        <div style="font-size:11px;color:#00ff88;">Ver painel →</div>
+      <div id="boxApp" style="flex:1;border-radius:12px;padding:12px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0.18),rgba(0,0,0,0.25));cursor:pointer;">
+        <div style="font-size:11px;color:#e0e0e0;">ENTRADAS NO APP</div>
+        <div id="cApp" style="font-size:28px;font-weight:bold;color:#fff;">0</div>
+        <div style="font-size:11px;color:#aaffdd;">Ver detalhes ↓</div>
       </div>
-      <div onclick="location.href='admin.html'" style="flex:1;border:1px solid #333;border-radius:10px;padding:12px;text-align:center;background:#111;cursor:pointer;">
-        <div style="font-size:11px;color:#aaa;">CLIQUES EM PARCEIROS</div>
-        <div id="cParc" style="font-size:26px;font-weight:bold;color:#fff;">0</div>
-        <div style="font-size:11px;color:#00ff88;">Ver painel →</div>
+      <div id="boxParc" style="flex:1;border-radius:12px;padding:12px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,0.18),rgba(0,0,0,0.25));cursor:pointer;">
+        <div style="font-size:11px;color:#e0e0e0;">CLIQUES EM PARCEIROS</div>
+        <div id="cParc" style="font-size:28px;font-weight:bold;color:#fff;">0</div>
+        <div style="font-size:11px;color:#aaffdd;">Ver detalhes ↓</div>
       </div>
-    </div>`;
+    </div>
+    <div id="detalhePainel" style="display:none;margin-top:10px;background:rgba(0,0,0,0.45);border-radius:10px;padding:10px;color:#fff;font-size:13px;"></div>`;
 
-  // cola no começo do PERFIL
   const titulo = [...document.querySelectorAll('*')].find(e=>e.textContent.trim()==='PERFIL');
   const caixa = titulo ? titulo.parentElement : document.body;
   caixa.prepend(painel);
 
-  // contadores - puxa do que já tem salvo
   let app = localStorage.getItem('visitasApp') || 0;
   let parc = localStorage.getItem('cliquesParceiros') || 0;
   document.getElementById('cApp').textContent = app;
   document.getElementById('cParc').textContent = parc;
-},500);
 
+  const detalhe = document.getElementById('detalhePainel');
+  document.getElementById('boxApp').onclick = ()=>{
+    detalhe.style.display = detalhe.style.display==='none' ? 'block' : 'none';
+    detalhe.innerHTML = '👽 <b>Entradas no App</b><br>Total: '+app+'<br>Hoje: '+app+'<br><br>Isso aqui é o resumo das entradas.';
+  };
+  document.getElementById('boxParc').onclick = ()=>{
+    detalhe.style.display = detalhe.style.display==='none' ? 'block' : 'none';
+    detalhe.innerHTML = '🤝 <b>Cliques em Parceiros</b><br>Total: '+parc+'<br>Hoje: '+parc+'<br><br>Isso aqui é o resumo dos cliques.';
+  };
+},500);
 </script>
+
                                                                                                                                                                                                                                                                                                                                                                                                                            
 <div class="card"><p>HOJE</p><h2 id="adminHoje" style="color:#00ff88">0</h2></div>
 <div class="card"><p>ESSE MES - TOTAL</p><h2 id="adminTotal" style="color:#00ff88">0</h2></div>
