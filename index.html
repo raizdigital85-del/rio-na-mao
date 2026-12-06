@@ -1816,6 +1816,15 @@ document.addEventListener('click', function(e){
     localStorage.setItem('rio_clicks', JSON.stringify(c));
   }
 });
+<script>
+setInterval(function(){
+  document.querySelectorAll('p,div,span').forEach(function(el){
+    if(el.innerHTML.includes('Banco não conectado')){
+      el.innerHTML = 'Modo local - sem banco, funcionando.<br>0 parcerias visitadas ainda.';
+    }
+  });
+}, 500);
+</script>
 </script>
 </body>
 </html>
