@@ -1509,6 +1509,14 @@ if(souEu){
 
     var c = document.getElementById('xandaoCard');
     if(c) c.style.display = 'block';
+    var botoes = [...document.querySelectorAll('button, a, div')];
+  botoes.forEach(function(b){
+    let t = (b.innerText || '').toLowerCase();
+    if(t.includes('administrador') || t.includes('painel')){
+      b.style.display = 'block';
+      b.style.visibility = 'visible';
+    }
+  });
   }
 }, 1000);
 </script>
