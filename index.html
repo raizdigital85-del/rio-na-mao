@@ -1744,7 +1744,7 @@ document.addEventListener('click', function(e) {
             return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'<br>📌 '+(c.type||'')+'</div>';
           }).join('') : 'Nenhum clique ainda. Tabela vazia.';
         }
-        let r2 = await sb.from('profiles').select('*').order('created_at',{ascending:false}).limit(50);
+        let r2 = await sb.from('rio_entradas_ref').select('*').order('created_at',{ascending:false}).limit(50);
         if(r2.data){
           document.getElementById('total-novos').innerText = r2.data.length;
           document.getElementById('lista-novos').innerHTML = r2.data.length ? r2.data.map(u=>{
