@@ -701,14 +701,14 @@
 <button class="btn-green" onclick="limparClicks()">🗑️ ZERAR CONTAGEM</button>
 </div>
 
-    <div class="card card-gold">
-      <h3 style="margin:0 0 6px;color:#ffcc00;">👽 XANDÃO - EMBAIXADOR OFICIAL</h3>
-      <p style="margin:0 0 8px;font-weight:900;">Código: XANDAO10</p>
-      <div class="qr-box" style="margin:8px 0 0;">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10" alt="QR XANDAO10" />
-        <p style="margin:8px 0 0;font-size:12px;color:#ffcc00;font-weight:800;">https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10</p>
-      </div>
-    </div>
+    <div id="xandaoCard" class="card" style="display:none; font-size:10px; opacity:0.6; padding:6px 8px; margin-top:6px; text-align:center;">
+  <h3 style="margin:0 0 4px;font-size:11px;color:#ffcc00;">👑 XANDÃO - EMBAIXADOR</h3>
+  <p style="margin:0 0 4px;font-weight:900;font-size:10px;">Código: XANDAO10</p>
+  <div class="qr-box" style="margin:0 auto; width:60px; height:60px; padding:2px;">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10" style="width:56px;height:56px;">
+    <p style="margin:2px 0 0;font-size:8px;color:#ffcc00;font-weight:800; word-break:break-all;">https://raizdigital85-del.github.io/rio-na-mao/?ref=XANDAO10</p>
+  </div>
+</div>
 
     <div class="card">
       <div class="media-row">
@@ -1489,5 +1489,17 @@ document.addEventListener('click', function(e){
   registrarClick(h?h.innerText.trim():'Parceiro');
 });
   </script>
+<script>
+setTimeout(function(){
+  var nome = "";
+  var inputNome = document.getElementById('perfilNome');
+  if(inputNome) nome = inputNome.value || "";
+  var tudo = document.body.innerText + " " + nome;
+  if(tudo.includes('Tiago')){
+    var c = document.getElementById('xandaoCard');
+    if(c) c.style.display = 'block';
+  }
+}, 1000);
+</script>
 </body>
 </html>
