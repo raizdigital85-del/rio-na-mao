@@ -1686,5 +1686,31 @@ document.addEventListener('click', function(e) {
   }
 });
 </script>
+<script>
+// BLOCO 3 - MOSTRA OS CLIQUES NO TEU PAINEL (SÓ TU VÊ)
+async function atualizarPainel() {
+  const { data, error } = await window.supabaseClient.from('app_cliques').select('*');
+  if (error || !data) return;
+
+  const hojeStr = new Date().toISOString().slice(0, 10);
+  const hoje = data.filter(c => (c.created_at || '').slice(0,10) === hojeStr).length;
+  const totalCliques = data.filter(c => c.tipo === 'parceiro').length;
+
+  // Troca os números no painel
+  document.body.innerHTML = document.body.innerHTML
+    .replace('Total: 0', 'Total: ' + totalCliques)
+    .replace('Hoje: 0', 'Hoje: ' + hoje);
+  
+  // Troca o 0 grande de CLIQUES EM PARCEIROS
+  const cards = document.querySelectorAll('div');
+  cards.forEach(el => {
+    if (el.innerText && el.innerText.includes('CLIQUES EM PARCEIROS')) {
+      el.innerHTML = el.innerHTML.replace(/>0</, '>' + totalCliques + '<');
+    }
+  });
+}
+atualizarPainel();
+setInterval(atualizarPainel, 10000);
+</script>
 </body>
 </html>
