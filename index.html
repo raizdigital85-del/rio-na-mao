@@ -1145,8 +1145,7 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
 
     function irParaPlanosDireto() {
   closePopupGratis();
-  const u = getCurrentUser();
-  if (!isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis)) {
+  if (!isPaidActive() && u && (u.tempo_restante <= 0)) {
     openTab("tab-lock", true);
     return;
   }
@@ -1164,7 +1163,7 @@ function sairUsuario() {
       closePopupGratis();
       let target = tabId;
       const u = getCurrentUser();
-      const expired = !isPaidActive() && u && (u.tempo_restante <= 0 || u.ja_usou_gratis);
+      const expired = !isPaidActive() && u && (u.tempo_restante <= 0);
 
       if (expired && target !== "tab-lock" && target !== "tab-checkout" && target !== "tab-perfil") {
   target = "tab-lock";
