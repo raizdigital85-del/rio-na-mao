@@ -1091,8 +1091,7 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
         return;
       }
 
-      if (u.tempo_restante <= 0 || u.ja_usou_gratis) {
-        timerRunning = false;
+        if (u && u.tempo_restante <= 0) {
         showToast("Seu tempo grátis acabou! Escolha um plano para continuar");
         openTab("tab-lock", true);
         return;
