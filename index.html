@@ -801,7 +801,7 @@
       </div>
 
       <div class="plan-card">
-        <strong>PLANO C - 30 DIAS</strong>f
+        <strong>PLANO C - 30 DIAS</strong>
         <div class="plan-price">R$179,99</div>
         <button type="button" class="btn" onclick="openCheckout('C - 30 DIAS', 'R$179,99', 'https://buy.stripe.com/28E7sL85EcWP2EX0Ia9EI06')">ASSINAR PLANO C - R$179,99</button>
       </div>
@@ -824,7 +824,7 @@
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const INITIAL_FREE_SEC = 10
+    const INITIAL_FREE_SEC = 60 * 30
         const SUPABASE_URL = "https://ueeowjpktxmgdibpdtnp.supabase.co ";
     const SUPABASE_ANON_KEY = "sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2 ";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
