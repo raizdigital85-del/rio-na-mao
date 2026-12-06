@@ -750,6 +750,9 @@
       </div>
       <button type="button" class="btn btn-outline" onclick="copiarPix()">COPIAR PIX-RIO-MAP</button>
       <button type="button" class="btn btn-pink" onclick="confirmarPagamentoPix()">JÁ PAGUEI NO PIX - LIBERAR</button>
+      <label for="codigoLiberarCheckout" style="margin-top:12px;display:block;">Tem cupom?</label>
+<input id="codigoLiberarCheckout" type="text" placeholder="Digite RIO-TESTE" />
+<button type="button" class="btn btn-pink" onclick="document.getElementById('codigoLiberarInput').value=document.getElementById('codigoLiberarCheckout').value; liberarComCodigo()">LIBERAR COM CÓDIGO</button>
       <button type="button" class="btn btn-outline" onclick="openTab('tab-home', true)">VOLTAR</button>
     </div>
   </section>
