@@ -1268,9 +1268,10 @@ function sairUsuario() {
     }
 
     function openWhats(phone, text) {
-      const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
-      window.open(url, "_blank", "noopener");
-    }
+  try{ registrarClique('WhatsApp - ' + phone); }catch(e){}
+  const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank", "noopener");
+}
 
     function toggleFav(id, titulo) {
       let favs = JSON.parse(localStorage.getItem(KEY_FAVS) || "[]");
@@ -1528,6 +1529,40 @@ if(souEu){
   });
   }
 }, 1000);
+  }
+
+  // === PATCH CONTAR CLIQUE - INICIO ===
+  function registrarClique(nome){
+  var hoje = new Date().toISOString().slice(0,10);
+  var cliques = JSON.parse(localStorage.getItem('rio_clicks') || '[]');
+  cliques.push({nome: nome, data: hoje, hora: Date.now()});
+  localStorage.setItem('rio_clicks', JSON.stringify(cliques));
+}
+function renderAdminFix(){
+  var cliques = JSON.parse(localStorage.getItem('rio_clicks') || '[]');
+  var hoje = new Date().toISOString().slice(0,10);
+  var h = document.getElementById('adminHoje'); if(h) h.innerText = cliques.filter(c => c.data === hoje).length;
+  var t = document.getElementById('adminTotal'); if(t) t.innerText = cliques.length;
+  var lista = document.getElementById('adminLista');
+  if(lista){
+    var cont = {};
+    cliques.forEach(c => cont[c.nome] = (cont[c.nome] || 0) + 1);
+    var top = Object.keys(cont).sort((a,b) => cont[b]-cont[a])[0] || '-';
+    var topEl = document.getElementById('adminTop'); if(topEl) topEl.innerText = top;
+    lista.innerHTML = Object.keys(cont).map(k => k + ': ' + cont[k]).join('<br>');
+  }
+}
+var _openPageOrig = openPage;
+openPage = function(name){
+  _openPageOrig(name);
+  if(name === 'admin') renderAdminFix();
+}
+
+  // === PATCH CONTAR CLIQUE - FIM ===
+
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
