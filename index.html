@@ -1728,32 +1728,46 @@ document.addEventListener('click', function(e) {
     carregarPainelAdmin();
   }
   async function carregarPainelAdmin(){
+    let sb = window.supabase || window.supabaseClient || window.sb || null;
+    let base = window.SUPABASE_URL || localStorage.getItem('SUPABASE_URL') || '';
+    document.getElementById('lista-cliques').innerHTML = 'Tentando conectar...';
+    document.getElementById('lista-novos').innerHTML = 'Tentando conectar...';
     try{
-      const base = (typeof SUPABASE_URL !== 'undefined' ? SUPABASE_URL : window.SUPABASE_URL);
-      const key = (typeof SUPABASE_KEY !== 'undefined' ? SUPABASE_KEY : window.SUPABASE_KEY);
-      if(!base || !key) return;
-      const h = {'apikey':key,'Authorization':'Bearer '+key};
-      const r1 = await fetch(base + '/rest/v1/clicks?select=*&order=created_at.desc&limit=50',{headers:h});
-      const cliques = await r1.json();
-      if(Array.isArray(cliques)){
-        document.getElementById('total-cliques').innerText = cliques.length;
-        document.getElementById('lista-cliques').innerHTML = cliques.length ? cliques.map(c=>{
-          const data = c.created_at ? new Date(c.created_at).toLocaleString('pt-BR') : '';
-          const quem = c.email || c.nome || c.type || 'Visitante';
-          return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'<br>📌 '+(c.type||'')+'</div>';
-        }).join('') : 'Nenhum clique ainda.';
-      }
-      const r2 = await fetch(base + '/rest/v1/profiles?select=*&order=created_at.desc&limit=50',{headers:h});
-      const novos = await r2.json();
-      if(Array.isArray(novos)){
-        document.getElementById('total-novos').innerText = novos.length;
-        document.getElementById('lista-novos').innerHTML = novos.length ? novos.map(u=>{
-          const data = u.created_at ? new Date(u.created_at).toLocaleString('pt-BR') : '';
-          const quem = u.email || u.nome || u.name || 'Novo usuário';
-          return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'</div>';
-        }).join('') : 'Nenhum usuário novo ainda.';
+      if(sb && sb.from){
+        let r1 = await sb.from('clicks').select('*').order('created_at',{ascending:false}).limit(50);
+        if(r1.data){
+          document.getElementById('total-cliques').innerText = r1.data.length;
+          document.getElementById('lista-cliques').innerHTML = r1.data.length ? r1.data.map(c=>{
+            let data = c.created_at ? new Date(c.created_at).toLocaleString('pt-BR') : '';
+            let quem = c.email || c.nome || c.type || 'Visitante';
+            return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'<br>📌 '+(c.type||'')+'</div>';
+          }).join('') : 'Nenhum clique ainda. Tabela vazia.';
+        }
+        let r2 = await sb.from('profiles').select('*').order('created_at',{ascending:false}).limit(50);
+        if(r2.data){
+          document.getElementById('total-novos').innerText = r2.data.length;
+          document.getElementById('lista-novos').innerHTML = r2.data.length ? r2.data.map(u=>{
+            let data = u.created_at ? new Date(u.created_at).toLocaleString('pt-BR') : '';
+            let quem = u.email || u.nome || u.name || 'Novo usuário';
+            return '<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+quem+'<br>🕒 '+data+'</div>';
+          }).join('') : 'Nenhum usuário ainda.';
+        }
+        if(r1.data || r2.data) return;
       }
     }catch(e){}
+    try{
+      let lc = JSON.parse(localStorage.getItem('cliques_admin') || '[]');
+      let ln = JSON.parse(localStorage.getItem('novos_admin') || '[]');
+      if(lc.length || ln.length){
+        document.getElementById('total-cliques').innerText = lc.length;
+        document.getElementById('lista-cliques').innerHTML = lc.map(c=>'<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+(c.quem||'Visitante')+'<br>🕒 '+(c.data||'')+'</div>').join('');
+        document.getElementById('total-novos').innerText = ln.length;
+        document.getElementById('lista-novos').innerHTML = ln.map(u=>'<div style="border-bottom:1px solid #444;padding:6px 0;">👤 '+(u.quem||'Novo')+'<br>🕒 '+(u.data||'')+'</div>').join('');
+        return;
+      }
+    }catch(e){}
+    document.getElementById('lista-cliques').innerHTML = '⚠️ Banco não conectado.<br>Tabela clicks não encontrada ou sem permissão.<br>Base achada: '+(base ? 'SIM' : 'NÃO');
+    document.getElementById('lista-novos').innerHTML = '⚠️ Banco não conectado.<br>Tabela profiles não encontrada ou sem permissão.';
   }
 </script>
 
