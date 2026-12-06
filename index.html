@@ -1795,6 +1795,27 @@ function abrirPastaAdmin(p){document.getElementById('pasta-cliques').style.displ
 function fecharPastasAdmin(){document.getElementById('pasta-cliques').style.display='none';document.getElementById('pasta-novos').style.display='none';}
 </script>
     
-
+<!-- ALTERNATIVA SEM BANCO - FUNCIONA NA HORA -->
+<script>
+window.atualizarPainelAdmin = function(){
+  let c = JSON.parse(localStorage.getItem('rio_clicks')||'[]');
+  let n = JSON.parse(localStorage.getItem('rio_novos')||'[]');
+  if(document.getElementById('total-cliques')) document.getElementById('total-cliques').innerText = c.length;
+  if(document.getElementById('total-novos')) document.getElementById('total-novos').innerText = n.length;
+  if(document.getElementById('lista-cliques')) document.getElementById('lista-cliques').innerHTML = c.length ? c.map(x=>'<p>'+x.nome+' - '+x.data+'</p>').join('') : 'Nenhum clique ainda';
+  if(document.getElementById('lista-novos')) document.getElementById('lista-novos').innerHTML = n.length ? n.map(x=>'<p>'+x.nome+' - '+x.data+'</p>').join('') : 'Ninguém entrou ainda';
+  if(document.getElementById('detalhes-admin')) document.getElementById('detalhes-admin').innerText = 'Modo local - sem banco, funcionando.';
+};
+window.mostrarCliquesAdmin = function(){ window.atualizarPainelAdmin(); document.getElementById('lista-cliques').style.display='block'; };
+window.mostrarNovosAdmin = function(){ window.atualizarPainelAdmin(); document.getElementById('lista-novos').style.display='block'; };
+document.addEventListener('click', function(e){
+  let a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]');
+  if(a){
+    let c = JSON.parse(localStorage.getItem('rio_clicks')||'[]');
+    c.push({nome: a.innerText.slice(0,30)||'Parceria', data: new Date().toLocaleString()});
+    localStorage.setItem('rio_clicks', JSON.stringify(c));
+  }
+});
+</script>
 </body>
 </html>
