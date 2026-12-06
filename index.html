@@ -1686,8 +1686,28 @@ document.addEventListener('click', function(e) {
   }
 });
 </script>
-<script>
 
+
+
+<!-- PAINEL GRANDE - SO ADMIN -->
+<div id="painel-admin" style="display:none;margin:20px 10px 40px 10px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#ff00cc,#3333ff);color:#fff;font-family:Arial;">
+  <h2 style="text-align:center;margin:0 0 15px 0;">👽 PAINEL ADMIN</h2>
+  <div style="display:flex;gap:10px;">
+    <div style="flex:1;background:rgba(0,0,0,0.35);padding:15px;border-radius:15px;text-align:center;">
+      <div style="font-size:14px;">CLIQUES WHATSAPP</div>
+      <div style="font-size:32px;font-weight:bold;">0</div>
+    </div>
+    <div style="flex:1;background:rgba(0,0,0,0.35);padding:15px;border-radius:15px;text-align:center;">
+      <div style="font-size:14px;">CLIQUES PAGAMENTO</div>
+      <div style="font-size:32px;font-weight:bold;">0</div>
+    </div>
+  </div>
+</div>
+<script>
+  // SO MOSTRA SE FOR O THIAGO
+  if (document.body.innerHTML.includes('thiagowf@gmail.com')) {
+    document.getElementById('painel-admin').style.display = 'block';
+  }
 </script>
 </body>
 </html>
