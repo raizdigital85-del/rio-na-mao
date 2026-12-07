@@ -1824,6 +1824,41 @@ setInterval(function(){
     }
   });
 }, 500);
+// === TRAVA PAINEL ADMIN - SÓ DONO - NÃO APAGAR O QUE JÁ EXISTE ===
+(function() {
+  var EMAIL_DONO = "tdreadd@hotmail.com";
+  
+  function emailLogado() {
+    // Tenta achar o email em vários lugares onde ele pode estar salvo
+    var email = "";
+    try {
+      email = localStorage.getItem("email") || localStorage.getItem("usuarioEmail") || localStorage.getItem("userEmail") || "";
+      if (!email && window.usuarioAtual && window.usuarioAtual.email) email = window.usuarioAtual.email;
+      if (!email && window.user && window.user.email) email = window.user.email;
+    } catch(e) {}
+    return (email || "").toLowerCase().trim();
+  }
+
+  function travarPainel() {
+    var email = emailLogado();
+    // Se ainda não logou, deixa quieto
+    if (!email) return;
+    
+    // Se NÃO for o dono, esconde o painel na marra
+    if (email !== EMAIL_DONO) {
+      var painel = document.getElementById("painel-admin") || document.getElementById("painelAdmin") || document.getElementById("painel") || document.querySelector("[id*='painel']");
+      if (painel) {
+        painel.style.display = "none";
+        painel.style.visibility = "hidden";
+      }
+    }
+    // Se FOR o dono, não faz nada. Deixa o código antigo que já funciona mostrar o painel.
+  }
+
+  // Roda quando abrir e de 1 em 1 segundo, pra garantir que não apareça pra cliente
+  document.addEventListener("DOMContentLoaded", travarPainel);
+  setInterval(travarPainel, 1000);
+})();
 </script>
 </script>
 </body>
