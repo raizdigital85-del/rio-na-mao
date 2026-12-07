@@ -1824,40 +1824,53 @@ setInterval(function(){
     }
   });
 }, 500);
-// === TRAVA PAINEL ADMIN - SÓ DONO - NÃO APAGAR O QUE JÁ EXISTE ===
+// === TRAVA PAINEL ADMIN V2 - SÓ DONO ===
 (function() {
   var EMAIL_DONO = "tdreadd@hotmail.com";
-  
+
   function emailLogado() {
-    // Tenta achar o email em vários lugares onde ele pode estar salvo
     var email = "";
     try {
-      email = localStorage.getItem("email") || localStorage.getItem("usuarioEmail") || localStorage.getItem("userEmail") || "";
+      // Procura em TUDO que pode ter o email salvo
+      var chaves = ["email","usuarioEmail","userEmail","user_email","emailUsuario","usuario","user"];
+      for (var i=0; i<chaves.length; i++) {
+        var v = localStorage.getItem(chaves[i]) || sessionStorage.getItem(chaves[i]);
+        if (v && v.indexOf("@") > -1) { email = v; break; }
+      }
+      if (!email) {
+        var tudo = localStorage.getItem("firebase:authUser") || "";
+        var m = tudo.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+        if (m) email = m[0];
+      }
       if (!email && window.usuarioAtual && window.usuarioAtual.email) email = window.usuarioAtual.email;
       if (!email && window.user && window.user.email) email = window.user.email;
+      if (!email && window.currentUser && window.currentUser.email) email = window.currentUser.email;
     } catch(e) {}
     return (email || "").toLowerCase().trim();
   }
 
   function travarPainel() {
     var email = emailLogado();
-    // Se ainda não logou, deixa quieto
     if (!email) return;
-    
-    // Se NÃO for o dono, esconde o painel na marra
-    if (email !== EMAIL_DONO) {
-      var painel = document.getElementById("painel-admin") || document.getElementById("painelAdmin") || document.getElementById("painel") || document.querySelector("[id*='painel']");
-      if (painel) {
-        painel.style.display = "none";
-        painel.style.visibility = "hidden";
+    if (email === EMAIL_DONO) return; // é tu, deixa aparecer
+
+    // NÃO é tu: esconde tudo que tem "Painel Administrativo" escrito
+    var todos = document.querySelectorAll("div, section, article, main");
+    for (var i=0; i<todos.length; i++) {
+      if (todos[i].innerText && todos[i].innerText.indexOf("Painel Administrativo") > -1) {
+        // Esconde só o bloco menor que contém o título, pra não esconder a tela toda
+        if (todos[i].innerText.length < 5000) {
+          todos[i].style.display = "none";
+        }
       }
     }
-    // Se FOR o dono, não faz nada. Deixa o código antigo que já funciona mostrar o painel.
+    // Também tenta pelos IDs antigos
+    var p = document.getElementById("painel-admin") || document.getElementById("painelAdmin") || document.getElementById("painel");
+    if (p) p.style.display = "none";
   }
 
-  // Roda quando abrir e de 1 em 1 segundo, pra garantir que não apareça pra cliente
   document.addEventListener("DOMContentLoaded", travarPainel);
-  setInterval(travarPainel, 1000);
+  setInterval(travarPainel, 500);
 })();
 </script>
 </script>
