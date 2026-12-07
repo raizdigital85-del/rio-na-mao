@@ -1872,6 +1872,50 @@ setInterval(function(){
   document.addEventListener("DOMContentLoaded", travarPainel);
   setInterval(travarPainel, 500);
 })();
+  // TRAVA POR APARELHO - 1 TESTE POR CELULAR
+(function() {
+  var EMAIL_DONO = "tdreadd@hotmail.com";
+  function getDeviceId() {
+    var id = localStorage.getItem("rnm_device_id");
+    if (!id) {
+      id = "aparelho-" + Date.now() + "-" + Math.floor(Math.random()*999999);
+      try { localStorage.setItem("rnm_device_id", id); } catch(e) {}
+    }
+    return id;
+  }
+  function emailAtual2() {
+    var e = "";
+    try {
+      var chaves = ["email","usuarioEmail","userEmail","user_email","emailUsuario"];
+      for (var i=0;i<chaves.length;i++) {
+        var v = localStorage.getItem(chaves[i]) || sessionStorage.getItem(chaves[i]);
+        if (v && v.indexOf("@") > -1) { e = v; break; }
+      }
+    } catch(err) {}
+    return (e||"").toLowerCase().trim();
+  }
+  var deviceId = getDeviceId();
+  if (emailAtual2() === EMAIL_DONO) {
+    try { localStorage.removeItem("rnm_trial_usado_" + deviceId); } catch(e) {}
+  }
+  if (window.openPopupGratis && !window.openPopupGratis.__travada) {
+    var original = window.openPopupGratis;
+    var nova = function() {
+      if (emailAtual2() === EMAIL_DONO) return original.apply(this, arguments);
+      var chave = "rnm_trial_usado_" + deviceId;
+      var jaUsou = false;
+      try { jaUsou = localStorage.getItem(chave) === "sim"; } catch(e) {}
+      if (jaUsou) {
+        alert("Este aparelho já usou os 30 minutos grátis. Para continuar, assine o plano.");
+        return;
+      }
+      try { localStorage.setItem(chave, "sim"); } catch(e) {}
+      return original.apply(this, arguments);
+    };
+    nova.__travada = true;
+    window.openPopupGratis = nova;
+  }
+})();
 </script>
 </script>
 </body>
