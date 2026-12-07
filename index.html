@@ -1312,31 +1312,19 @@ function sairUsuario() {
     }
 
     function confirmarPagamentoPix() {
-      localStorage.setItem(KEY_PAID_FLAG, "1");
-      timerRunning = false;
-      updateTimerDisplay();
-      updateStatusText();
-      showToast("Acesso total liberado!");
-      openTab("tab-home", true);
-    }
+  showToast("Pagamento em análise. Aguarde a confirmação automática.");
+}
 
-    function verificarPagamentoAgora() {
-      if (isPaidActive()) {
-        updateTimerDisplay();
-        updateStatusText();
-        showToast("Assinatura ativa e confirmada!");
-        return;
-      }
-      if (localStorage.getItem(KEY_PENDING_PAY)) {
-        localStorage.setItem(KEY_PAID_FLAG, "1");
-        timerRunning = false;
-        updateTimerDisplay();
-        updateStatusText();
-        showToast("Pagamento verificado e acesso liberado!");
-        return;
-      }
-      showToast("Nenhum pagamento confirmado ainda.");
-    }
+function verificarPagamentoAgora() {
+  if (isPaidActive()) {
+    updateTimerDisplay();
+    updateStatusText();
+    showToast("Assinatura ativa e confirmada!");
+    return;
+  }
+  showToast("Pagamento em análise. Aguarde a confirmação automática.");
+}
+      
 
     function liberarComCodigo() {
       const val = ((document.getElementById("codigoLiberarInput").value || "").trim()).toUpperCase();
@@ -1345,10 +1333,10 @@ function sairUsuario() {
         timerRunning = false;
         updateTimerDisplay();
         updateStatusText();
-        showToast("Acesso liberado com código RIO-TESTE!");
+        showToast("Acesso liberado !");
         openTab("tab-home", true);
       } else {
-        showToast("Código inválido. Use RIO-TESTE.");
+        showToast("Digite seu código.");
       }
     }
 
