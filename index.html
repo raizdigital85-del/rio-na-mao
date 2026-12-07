@@ -1103,7 +1103,10 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
         showToast("Preencha Nome, WhatsApp e E-mail!");
         return;
       }
-
+    if (localStorage.getItem('rio_trial_usado_global') === '1') {
+      showToast("Este aparelho já usou os 30 minutos grátis");
+      return;
+    }
       const existing = loadUserRecord(whats);
       closePopupGratis();
 
@@ -1160,6 +1163,7 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
         ja_usou_gratis: false
       };
       saveUserRecord(novoUsuario);
+          localStorage.setItem('rio_trial_usado_global', '1');
       timerRunning = true;
       lastTickMs = Date.now();
       fillPerfilInputs();
