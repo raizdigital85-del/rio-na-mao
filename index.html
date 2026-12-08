@@ -1180,6 +1180,11 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
     }
 
     function handleProtectedAction(actionFn) {
+        try {
+    const s = actionFn.toString();
+    const m = s.match(/openWhats\('([^']+)'/);
+    if (m) registrarClique('WhatsApp - ' + m[1]);
+  } catch(e) {}
       closePopupGratis();
 
       if (isPaidActive()) {
@@ -1339,7 +1344,7 @@ function verificarPagamentoAgora() {
     }
 
     function openWhats(phone, text) {
-  try{ registrarClique('WhatsApp - ' + phone); }catch(e){}
+  
   const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
   window.open(url, "_blank", "noopener");
 }
