@@ -1707,6 +1707,7 @@ document.addEventListener('click', function(e) {
 <script>
    if (localStorage.getItem('adminLogado') === 'true'){
   document.getElementById('painel-admin').style.display='block';
+     setTimeout(()=>document.body.appendChild(document.getElementById('painel-admin')), 500);
     carregarPainelAdmin();
   }
   function fecharPastasAdmin(){
