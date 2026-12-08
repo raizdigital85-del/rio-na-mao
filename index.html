@@ -726,7 +726,7 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
       <div id="listaEntradas" style="margin-top:12px;font-size:13px;max-height:200px;overflow:auto"></div>
     </div>
   `;
-  document.body.prepend(painel);
+  document.body.append(painel);
 
   // Busca no Supabase - tabela app_entries
   fetch("https://ueeowjpktxmgdibpdtnp.supabase.co/rest/v1/app_entries?select=*&order=created_at.desc&limit=50", {
