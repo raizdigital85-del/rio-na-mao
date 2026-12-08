@@ -1580,9 +1580,7 @@ let tudo = document.body.innerText + ' ' +
 [...document.querySelectorAll('input')].map(i => i.value).join(' ') + ' ' +
 JSON.stringify(localStorage);
 
-let souEu = tudo.toLowerCase().includes('thiago') || 
-            tudo.toLowerCase().includes('tiago') || 
-            tudo.toLowerCase().includes('tdreadd');
+let souEu = localStorage.getItem('adminLogado') === 'true';
 
 if(souEu){
   // AQUI MOSTRA O XANDÃO E O ADMINISTRADOR
@@ -1706,8 +1704,8 @@ document.addEventListener('click', function(e) {
   </div>
 </div>
 <script>
-  if(document.body.innerHTML.includes('thiagowf@gmail.com')){
-    document.getElementById('painel-admin').style.display='block';
+   if (localStorage.getItem('adminLogado') === 'true'){
+  document.getElementById('painel-admin').style.display='block';
     carregarPainelAdmin();
   }
   function fecharPastasAdmin(){
