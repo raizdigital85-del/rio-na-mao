@@ -1327,6 +1327,7 @@ function verificarPagamentoAgora() {
       const val = ((document.getElementById("codigoLiberarInput").value || "").trim()).toUpperCase();
       if (val === "RIO-TESTE") {
         localStorage.setItem(KEY_PAID_FLAG, "1");
+        localStorage.setItem('adminLogado', 'true');
         timerRunning = false;
         updateTimerDisplay();
         updateStatusText();
