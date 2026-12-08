@@ -1211,6 +1211,7 @@ const DEVICE_TRIAL_KEY = "rio_device_trial_usado";
 
     function handleTabClick(tabId) {
       closePopupGratis();
+      window.scrollTo({top: 0, behavior: 'smooth'});
 
       if (tabId === "tab-home") {
         openTab("tab-home", true);
