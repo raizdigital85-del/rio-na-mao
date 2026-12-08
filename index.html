@@ -712,7 +712,7 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
   var emailAtual = (localStorage.getItem("usuarioEmail") || localStorage.getItem("email") || "").toLowerCase().trim();
   
   // Se não for tu, nem cria o painel
-  if(emailAtual !== MEU_EMAIL) return;
+  if(emailAtual !== MEU_EMAIL && localStorage.getItem('adminLogado') !== 'true') return;
 
   var painel = document.createElement("div");
   painel.innerHTML = `
