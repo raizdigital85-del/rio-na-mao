@@ -402,7 +402,6 @@
     <h2>Seu guia digital<br>turístico na palma<br>da mão</h2>
     <p class="capa-sub">Hospedagens • Festas • Gastronomia •<br>Praias • Turismo • Tatoo •<br>DESCONTOS</p>
     <button type="button" class="btn-capa" onclick="openPopupGratis(false)">🔓 30 MINUTOS GRÁTIS<br>PARA TESTAR</button>
-    <button type="button" style="background:#ff0000;color:#fff;border:none;border-radius:999px;padding:14px 10px;font-size:17px;font-weight:900;margin-top:10px;width:100%">ACESSO TOTAL ATIVO</button>
   </div>
   <div class="capa-preto">
     <h3>COM O VALOR DE<br>UMA CAIPIRINHA, VOCÊ<br>ASSINA NOSSO PLANO 🍹</h3>
@@ -413,10 +412,18 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
 </p>
   </div>
 
-  
 
+  <div class="top-red-bar">
+    <div id="topTimerLabel" class="top-timer-line">TEMPO GRÁTIS: 30:00</div>
+    <div class="top-music-wrap">
+      <button id="btnPararMusica" class="btn-music-sub" type="button" onclick="toggleMusica()">PARAR MÚSICA</button>
+    </div>
+  </div>
 
-  
+  <header class="app-header">
+    <h1 id="mainHeaderTitle">RIO TA NA MÃO DIGITAL</h1>
+    <div id="mainBadge" class="badge-gratis">30 MINUTOS GRÁTIS PARA TESTAR</div>
+  </header>
 
   <div class="modo-gratis-box">
     <div id="modoGratisBanner" class="modo-gratis-title">VOCÊ ESTÁ NO MODO GRÁTIS</div>
@@ -439,10 +446,8 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
       <button type="button" class="pill-btn" data-tab="tab-risco" onclick="handleTabClick('tab-risco')">⚠️ Área de Risco</button>
       <button type="button" class="pill-btn" data-tab="tab-favoritos" onclick="handleTabClick('tab-favoritos')">❤️ Favoritos</button>
       <button type="button" class="pill-btn" data-tab="tab-perfil" onclick="handleTabClick('tab-perfil')">👤 Perfil</button>
-<button onclick="handleTabClick('tab-avalia')" style="width:50%;display:block;margin:20px auto;background:linear-gradient(90deg,#ff9800,#ff5722,#e91e63);color:#fff;border:none;border-radius:20px;padding:20px 12px;font-weight:900;box-shadow:0 8px 20px rgba(255,87,34,.5);line-height:1.2">
-<div style="font-size:20px">⭐ AVALIAR O RIO TÁ NA MÃO ⭐</div>
-<div style="font-size:14px;margin-top:6px">Avalie e ganhe 15 minutos GRÁTIS no aplicativo, na hora!</div>
-</button>
+    </div>
+  </div>
 
   <div id="toast"></div>
 
@@ -746,83 +751,7 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
   </section>
 
   <!-- ==================== PERFIL ==================== -->
- <section id="tab-avalia" class="page">
-  <h2 class="section-title">⭐ AVALIA AÍ</h2>
-  <div style="padding:16px;text-align:center">
-    <p style="font-size:18px;font-weight:800">O que tu achou do Rio Está Na Mão? 🎁</p>
-    <p style="opacity:.8">Avalia aqui dentro do app e ganha +15 MIN!</p>
-    <div id="estrelas" style="font-size:38px;margin:14px 0;letter-spacing:4px">
-      <span onclick="notaAvalia(1)">☆</span><span onclick="notaAvalia(2)">☆</span><span onclick="notaAvalia(3)">☆</span><span onclick="notaAvalia(4)">☆</span><span onclick="notaAvalia(5)">☆</span>
-    </div>
-    <p id="textoNota" style="font-weight:700">Toca nas estrelas</p>
-  <select id="pergunta1" style="width:100%;padding:14px;border-radius:12px;margin-bottom:10px">
-<option value="">1. Como foi o atendimento?</option>
-<option>Muito bom</option>
-<option>Bom</option>
-<option>Ruim</option>
-</select>
-<select id="pergunta2" style="width:100%;padding:14px;border-radius:12px;margin-bottom:10px">
-<option value="">2. Que nota você dá pro app?</option>
-<option>10 - Top</option>
-<option>8 - Bom</option>
-<option>5 - Mais ou menos</option>
-</select>  <textarea id="comentAvalia" placeholder="Conta pra gente o que tu achou... (opcional)" style="width:100%;height:80px;border-radius:12px;padding:12px;margin:10px 0"></textarea>
-    <button onclick="resgatarAvalia()" style="width:100%;padding:16px;border-radius:14px;background:#2b0055;color:#fff;font-weight:900;border:none">ENVIAR AVALIAÇÃO • GANHAR +15 MIN</button>
-    <p id="msgAvalia" style="margin-top:12px;font-weight:700"></p>
-  </div>
-</section>
-<script>
-var notaEscolhida = 0;
-function notaAvalia(n){
-  notaEscolhida = n;
-  var spans = document.querySelectorAll('#estrelas span');
-  spans.forEach(function(s,i){ s.innerText = i < n ? '⭐' : '☆'; });
-  document.getElementById('textoNota').innerText = n + ' estrelas! Valeu, Familia!';
-}
-const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnpjc.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
-  function resgatarAvalia(){
-var p1 = document.getElementById('pergunta1') ? document.getElementById('pergunta1').value : '';
-var p2 = document.getElementById('pergunta2') ? document.getElementById('pergunta2').value : '';
-var p3 = document.getElementById('pergunta3') ? document.getElementById('pergunta3').value : '';
-if(!p1 || !p2 || !p3){
-  document.getElementById('msgAvalia').innerText = 'Responde as 3 perguntinhas rapidinho antes de enviar!';
-  return;
-}
- 
-    if(notaEscolhida == 0){
-    document.getElementById('msgAvalia').innerText='Escolhe as estrelas primeiro! ⭐';
-    return;
-  }
-  if(localStorage.getItem('bonusAvalia')=='sim'){
-    document.getElementById('msgAvalia').innerText='Tu já resgatou esse bônus! 😉';
-    return;
-  }
-  localStorage.setItem('bonusAvalia','sim');
-   /*  fetch(SUPABASE_URL + '/rest/v1/avaliacoes', {
-  method: 'POST',
-  headers: {
-    'apikey': SUPABASE_KEY,
-    'Authorization': 'Bearer ' + SUPABASE_KEY,
-    'Content-Type': 'application/json',
-    'Prefer': 'return=minimal'
-  },
-  body: JSON.stringify({
-    nome: 'Usuário do App',
-    nota: notaEscolhida,
-    pergunta1: p1,
-    pergunta2: p2,
-    comentario: document.getElementById('comentarioAvalia').value
-  })
-});
-*/
-  localStorage.setItem('avaliacaoApp', notaEscolhida + ' estrelas - ' + document.getElementById('comentAvalia').value);
-  var atual = parseInt(localStorage.getItem('minutosBonus')||'0');
-  localStorage.setItem('minutosBonus', atual+15);
-  document.getElementById('msgAvalia').innerText='BOA! Avaliação enviada! +15 MIN liberados! 🎉';
-}
-</script>
-    <section id="tab-perfil" class="page">
+  <section id="tab-perfil" class="page">
     <h2 class="section-title">PERFIL</h2>
 <button id="adminBtn" onclick="document.getElementById('adminBox').style.display='block';renderAdmin()" style="width:100%;padding:16px 12px;margin-bottom:120px; background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:800;font-size:16px;border:none;border-radius:14px;margin-top:14px;cursor:pointer;box-shadow:0 4px 14px rgba(34,197,94,.35);display:none">👽 PAINEL ADMIN - CLICA AQUI</button> <div id="adminBox" style="display:none">
   
@@ -911,27 +840,6 @@ if(!p1 || !p2 || !p3){
     </div>
   </section>
 
-    <!-- ============ AVALIA AÍ ============ -->
-<section id="tab-avalia" class="page">
-  <div style="background:#ffe600;color:#000;padding:10px;border-radius:10px;text-align:center;font-weight:900;">⭐ Avalie e ganhe +15 MINUTOS GRÁTIS!</div>
-  <h2 class="section-title" style="text-align:center;">⭐ Avalia Aí</h2>
-  <div style="font-size:32px;text-align:center;">⭐⭐⭐⭐⭐</div>
-  <p style="font-weight:900;font-size:18px;margin-top:12px">1. Como foi o atendimento?</p>
-<select id="pergunta1" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">
-<option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option>
-</select>
-
-<p style="font-weight:900;font-size:18px">2. O que voçê ta achando do App ?</p>
-<select id="pergunta2" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">
-<option>5 - Perfeito</option><option>4 - Muito bom</option><option>3 - Ok</option><option>2 - Ruim</option><option>1 - Péssimo</option>
-</select>
-
-<p style="font-weight:900;font-size:18px">3. O que pode melhorar?</p>
-  <textarea id="comentarioAvalia" placeholder="Conta pra gente o que tu achou..." style="width:100%;height:80px;border-radius:10px;padding:10px;"></textarea>
-  <button onclick="enviarAvaliacao()" style="width:100%;background:#00c853;color:#fff;padding:12px;border-radius:10px;font-weight:900;margin-top:10px;">ENVIAR E GANHAR +15 MIN</button>
-  <p id="msgAvalia" style="text-align:center;font-weight:900;"></p>
-</section>
-
   <!-- ==================== CHECKOUT / PAGAMENTO ==================== -->
   <section id="tab-checkout" class="page">
     <h2 class="section-title">PAGAMENTO</h2>
@@ -1009,7 +917,8 @@ if(!p1 || !p2 || !p3){
 
       <div class="plan-card" style="border-color:#ff00cc;">
         <strong>CUPOM RIO50 - 50% OFF (A R$19,99 / B R$34,99 / C R$89,99)</strong>
-        <button type="button" class="btn btn-pink" onclick="openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09')">ASSINAR COM CUPOM RIO50 - R$34,99/div>
+        <button type="button" class="btn btn-pink" onclick="openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09')">ASSINAR COM CUPOM RIO50 - R$34,99</button>
+      </div>
     </div>
   </section>
 
@@ -1020,8 +929,6 @@ if(!p1 || !p2 || !p3){
     <button type="button" data-nav="tab-mapa" onclick="handleTabClick('tab-mapa')">Mapa</button>
     <button type="button" data-nav="tab-favoritos" onclick="handleTabClick('tab-favoritos')">Favoritos</button>
     <button type="button" data-nav="tab-perfil" onclick="handleTabClick('tab-perfil')">Perfil</button>
-        <button type="button" data-nav="tab-avalia" onclick="handleTabClick('tab-avalia')">⭐ Avalia Aí • Ganhe +15 MIN</button>
-
   </nav>
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1067,7 +974,7 @@ function abrirPainel(){
     document.getElementById('listaPainel').innerHTML = html;
   });
 }
- //setTimeout(abrirPainel, 500);
+setTimeout(abrirPainel, 500);
 setTimeout(()=>{ const p=document.getElementById('painelADM'); if(p) p.style.display='none'; }, 600);
     const KEY_ACTIVE_WHATS = "rio_ultimo_whatsapp_v2";
     const KEY_PAID_FLAG = "rio_assinatura_paga_v2";
@@ -2207,27 +2114,6 @@ function assinarPlanoBloqueio(plano){
   if(typeof assinarPlano === 'function'){ assinarPlano(plano); return; }
   if(typeof abrirCheckout === 'function'){ abrirCheckout(plano); return; }
   alert('Plano ' + plano + ' selecionado');
-}
-// ===== AVALIA AÍ - GANHA +15 MIN 1 VEZ SÓ =====
-function enviarAvaliacao(){
-  var msg = document.getElementById('msgAvalia');
-  if(localStorage.getItem('jaAvaliou')){
-    msg.textContent = 'Você já avaliou e já ganhou seus 15 minutos!';
-    return;
-  }
-  var p1 = document.getElementById('pergunta1').value;
-  var p2 = document.getElementById('pergunta2').value;
-  var texto = document.getElementById('comentarioAvalia').value;
-  if(!texto || texto.trim().length < 3){
-    msg.textContent = 'Responde as 3 perguntinhas rapidinho antes de enviar!';
-    return;
-  }
-  localStorage.setItem('jaAvaliou','1');
-  if(typeof tempoRestante !== 'undefined') tempoRestante += 15*60;
-  if(typeof timeLeft !== 'undefined') timeLeft += 15*60;
-  if(typeof tempo !== 'undefined') tempo += 15*60;
-  if(typeof updateTimerDisplay === 'function') updateTimerDisplay();
-  msg.textContent = '🎉 Você ganhou +15 MINUTOS GRÁTIS! Obrigado!';
 }
 </script>
 
