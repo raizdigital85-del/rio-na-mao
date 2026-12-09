@@ -413,12 +413,7 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
 </p>
   </div>
 
-
-  <div class="top-red-bar">
-    <div class="top-music-wrap">
-      <button id="btnPararMusica" class="btn-music-sub" type="button" onclick="toggleMusica()">PARAR MÚSICA</button>
-    </div>
-  </div>
+  
 
 
   
@@ -444,7 +439,7 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
       <button type="button" class="pill-btn" data-tab="tab-risco" onclick="handleTabClick('tab-risco')">⚠️ Área de Risco</button>
       <button type="button" class="pill-btn" data-tab="tab-favoritos" onclick="handleTabClick('tab-favoritos')">❤️ Favoritos</button>
       <button type="button" class="pill-btn" data-tab="tab-perfil" onclick="handleTabClick('tab-perfil')">👤 Perfil</button>
-    </div>
+  <button type="button" class="pill-btn" data-tab="tab-avalia" onclick="handleTabClick('tab-avalia')" style="background:linear-gradient(90deg,#ff9800,#ff5722,#e91e63);color:#fff;border:none">⭐ AVALIAR O RIO ESTÁ NA MÃO</button>  </div>
   </div>
 
   <div id="toast"></div>
@@ -881,6 +876,17 @@ function resgatarAvalia(){
   <div style="background:#ffe600;color:#000;padding:10px;border-radius:10px;text-align:center;font-weight:900;">⭐ Avalie e ganhe +15 MINUTOS GRÁTIS!</div>
   <h2 class="section-title" style="text-align:center;">⭐ Avalia Aí</h2>
   <div style="font-size:32px;text-align:center;">⭐⭐⭐⭐⭐</div>
+  <p style="font-weight:900;font-size:18px;margin-top:12px">1. Como foi o atendimento?</p>
+<select id="pergunta1" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">
+<option>Ótimo</option><option>Bom</option><option>Regular</option><option>Ruim</option>
+</select>
+
+<p style="font-weight:900;font-size:18px">2. Que nota você dá para o quiosque?</p>
+<select id="pergunta2" style="width:100%;padding:12px;border-radius:12px;margin-bottom:8px">
+<option>5 - Perfeito</option><option>4 - Muito bom</option><option>3 - Ok</option><option>2 - Ruim</option><option>1 - Péssimo</option>
+</select>
+
+<p style="font-weight:900;font-size:18px">3. O que pode melhorar?</p>
   <textarea id="comentarioAvalia" placeholder="Conta pra gente o que tu achou..." style="width:100%;height:80px;border-radius:10px;padding:10px;"></textarea>
   <button onclick="enviarAvaliacao()" style="width:100%;background:#00c853;color:#fff;padding:12px;border-radius:10px;font-weight:900;margin-top:10px;">ENVIAR E GANHAR +15 MIN</button>
   <p id="msgAvalia" style="text-align:center;font-weight:900;"></p>
