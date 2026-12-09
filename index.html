@@ -2177,9 +2177,11 @@ function enviarAvaliacao(){
     msg.textContent = 'Você já avaliou e já ganhou seus 15 minutos!';
     return;
   }
+  var p1 = document.getElementById('pergunta1').value;
+  var p2 = document.getElementById('pergunta2').value;
   var texto = document.getElementById('comentarioAvalia').value;
   if(!texto || texto.trim().length < 3){
-    msg.textContent = 'Escreve rapidinho o que tu achou antes de enviar!';
+    msg.textContent = 'Responde as 3 perguntinhas rapidinho antes de enviar!';
     return;
   }
   localStorage.setItem('jaAvaliou','1');
