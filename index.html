@@ -752,7 +752,30 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
   </section>
 
   <!-- ==================== PERFIL ==================== -->
-  <section id="tab-perfil" class="page">
+ <section id="tab-avalia"
+     <h2 class="section-title">⭐ AVALIA AÍ</h2>
+  <div style="padding:16px;text-align:center">
+    <p style="font-size:18px;font-weight:800">Avalie no Google e ganhe +15 MIN! 🎁</p>
+    <p style="opacity:.8">É rapidinho, mestrão. Avalia o Rio na Mão e libera teu bônus.</p>
+    <div style="font-size:32px;margin:12px 0">⭐⭐⭐⭐⭐</div>
+    <a href="https://www.google.com/maps/search/?api=1&query=Rio+na+M%C3%A3o+Digital" target="_blank" style="display:block;background:#fff;color:#111;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;margin:12px 0">⭐ AVALIAR NO GOOGLE AGORA</a>
+    <button onclick="resgatarAvalia()" style="width:100%;padding:16px;border-radius:14px;background:#2b0055;color:#fff;font-weight:900;border:none">JÁ AVALIEI • LIBERAR +15 MIN</button>
+    <p id="msgAvalia" style="margin-top:12px;font-weight:700"></p>
+  </div>
+</section>
+<script>
+function resgatarAvalia(){
+  if(localStorage.getItem('bonusAvalia')=='sim'){
+    document.getElementById('msgAvalia').innerText='Tu já resgatou esse bônus! 😉';
+    return;
+  }
+  localStorage.setItem('bonusAvalia','sim');
+  var atual = parseInt(localStorage.getItem('minutosBonus')||'0');
+  localStorage.setItem('minutosBonus', atual+15);
+  document.getElementById('msgAvalia').innerText='BOA! +15 MIN liberados! 🎉 Volta pra aba Início pra usar.';
+}
+</script>
+    <section id="tab-perfil" class="page">
     <h2 class="section-title">PERFIL</h2>
 <button id="adminBtn" onclick="document.getElementById('adminBox').style.display='block';renderAdmin()" style="width:100%;padding:16px 12px;margin-bottom:120px; background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-weight:800;font-size:16px;border:none;border-radius:14px;margin-top:14px;cursor:pointer;box-shadow:0 4px 14px rgba(34,197,94,.35);display:none">👽 PAINEL ADMIN - CLICA AQUI</button> <div id="adminBox" style="display:none">
   
@@ -841,6 +864,16 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
     </div>
   </section>
 
+    <!-- ============ AVALIA AÍ ============ -->
+<section id="tab-avalia" class="page">
+  <div style="background:#ffe600;color:#000;padding:10px;border-radius:10px;text-align:center;font-weight:900;">⭐ Avalie e ganhe +15 MINUTOS GRÁTIS!</div>
+  <h2 class="section-title" style="text-align:center;">⭐ Avalia Aí</h2>
+  <div style="font-size:32px;text-align:center;">⭐⭐⭐⭐⭐</div>
+  <textarea id="comentarioAvalia" placeholder="Conta pra gente o que tu achou..." style="width:100%;height:80px;border-radius:10px;padding:10px;"></textarea>
+  <button onclick="enviarAvaliacao()" style="width:100%;background:#00c853;color:#fff;padding:12px;border-radius:10px;font-weight:900;margin-top:10px;">ENVIAR E GANHAR +15 MIN</button>
+  <p id="msgAvalia" style="text-align:center;font-weight:900;"></p>
+</section>
+
   <!-- ==================== CHECKOUT / PAGAMENTO ==================== -->
   <section id="tab-checkout" class="page">
     <h2 class="section-title">PAGAMENTO</h2>
@@ -918,8 +951,7 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
 
       <div class="plan-card" style="border-color:#ff00cc;">
         <strong>CUPOM RIO50 - 50% OFF (A R$19,99 / B R$34,99 / C R$89,99)</strong>
-        <button type="button" class="btn btn-pink" onclick="openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09')">ASSINAR COM CUPOM RIO50 - R$34,99</button>
-      </div>
+        <button type="button" class="btn btn-pink" onclick="openCheckout('B - RIO50', 'R$34,99', 'https://buy.stripe.com/eVqaEX3Po4qjbbtez09EI09')">ASSINAR COM CUPOM RIO50 - R$34,99/div>
     </div>
   </section>
 
@@ -930,6 +962,8 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
     <button type="button" data-nav="tab-mapa" onclick="handleTabClick('tab-mapa')">Mapa</button>
     <button type="button" data-nav="tab-favoritos" onclick="handleTabClick('tab-favoritos')">Favoritos</button>
     <button type="button" data-nav="tab-perfil" onclick="handleTabClick('tab-perfil')">Perfil</button>
+        <button type="button" data-nav="tab-avalia" onclick="handleTabClick('tab-avalia')">⭐ Avalia Aí • Ganhe +15 MIN</button>
+
   </nav>
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2115,6 +2149,25 @@ function assinarPlanoBloqueio(plano){
   if(typeof assinarPlano === 'function'){ assinarPlano(plano); return; }
   if(typeof abrirCheckout === 'function'){ abrirCheckout(plano); return; }
   alert('Plano ' + plano + ' selecionado');
+}
+// ===== AVALIA AÍ - GANHA +15 MIN 1 VEZ SÓ =====
+function enviarAvaliacao(){
+  var msg = document.getElementById('msgAvalia');
+  if(localStorage.getItem('jaAvaliou')){
+    msg.textContent = 'Você já avaliou e já ganhou seus 15 minutos!';
+    return;
+  }
+  var texto = document.getElementById('comentarioAvalia').value;
+  if(!texto || texto.trim().length < 3){
+    msg.textContent = 'Escreve rapidinho o que tu achou antes de enviar!';
+    return;
+  }
+  localStorage.setItem('jaAvaliou','1');
+  if(typeof tempoRestante !== 'undefined') tempoRestante += 15*60;
+  if(typeof timeLeft !== 'undefined') timeLeft += 15*60;
+  if(typeof tempo !== 'undefined') tempo += 15*60;
+  if(typeof updateTimerDisplay === 'function') updateTimerDisplay();
+  msg.textContent = '🎉 Você ganhou +15 MINUTOS GRÁTIS! Obrigado!';
 }
 </script>
 
