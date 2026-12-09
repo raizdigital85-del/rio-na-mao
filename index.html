@@ -755,7 +755,18 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
       <span onclick="notaAvalia(1)">☆</span><span onclick="notaAvalia(2)">☆</span><span onclick="notaAvalia(3)">☆</span><span onclick="notaAvalia(4)">☆</span><span onclick="notaAvalia(5)">☆</span>
     </div>
     <p id="textoNota" style="font-weight:700">Toca nas estrelas</p>
-    <textarea id="comentAvalia" placeholder="Conta pra gente o que tu achou... (opcional)" style="width:100%;height:80px;border-radius:12px;padding:12px;margin:10px 0"></textarea>
+  <select id="pergunta1" style="width:100%;padding:14px;border-radius:12px;margin-bottom:10px">
+<option value="">1. Como foi o atendimento?</option>
+<option>Muito bom</option>
+<option>Bom</option>
+<option>Ruim</option>
+</select>
+<select id="pergunta2" style="width:100%;padding:14px;border-radius:12px;margin-bottom:10px">
+<option value="">2. Que nota você dá pro app?</option>
+<option>10 - Top</option>
+<option>8 - Bom</option>
+<option>5 - Mais ou menos</option>
+</select>  <textarea id="comentAvalia" placeholder="Conta pra gente o que tu achou... (opcional)" style="width:100%;height:80px;border-radius:12px;padding:12px;margin:10px 0"></textarea>
     <button onclick="resgatarAvalia()" style="width:100%;padding:16px;border-radius:14px;background:#2b0055;color:#fff;font-weight:900;border:none">ENVIAR AVALIAÇÃO • GANHAR +15 MIN</button>
     <p id="msgAvalia" style="margin-top:12px;font-weight:700"></p>
   </div>
@@ -769,6 +780,12 @@ function notaAvalia(n){
   document.getElementById('textoNota').innerText = n + ' estrelas! Valeu, mestrão!';
 }
 function resgatarAvalia(){
+  var p1 = document.getElementById('pergunta1').value;
+var p2 = document.getElementById('pergunta2').value;
+if(!p1 || !p2){
+  document.getElementById('msgAvalia').innerText = 'Responde as 3 perguntinhas rapidinho antes de enviar!';
+  return;
+}
   if(notaEscolhida == 0){
     document.getElementById('msgAvalia').innerText='Escolhe as estrelas primeiro! ⭐';
     return;
