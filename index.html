@@ -782,9 +782,10 @@ function notaAvalia(n){
 const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnpjc.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
   function resgatarAvalia(){
-  var p1 = document.getElementById('pergunta1').value;
-var p2 = document.getElementById('pergunta2').value;
-if(!p1 || !p2){
+var p1 = document.getElementById('pergunta1') ? document.getElementById('pergunta1').value : '';
+var p2 = document.getElementById('pergunta2') ? document.getElementById('pergunta2').value : '';
+var p3 = document.getElementById('pergunta3') ? document.getElementById('pergunta3').value : '';
+if(!p1 || !p2 || !p3){
   document.getElementById('msgAvalia').innerText = 'Responde as 3 perguntinhas rapidinho antes de enviar!';
   return;
 }
