@@ -752,27 +752,42 @@ Praias, Festas, Baile Funk, Onde Comer, Quiosques, Pontos Turísticos, Descontos
   </section>
 
   <!-- ==================== PERFIL ==================== -->
- <section id="tab-avalia"
-     <h2 class="section-title">⭐ AVALIA AÍ</h2>
+ <section id="tab-avalia" class="page">
+  <h2 class="section-title">⭐ AVALIA AÍ</h2>
   <div style="padding:16px;text-align:center">
-    <p style="font-size:18px;font-weight:800">Avalie no Google e ganhe +15 MIN! 🎁</p>
-    <p style="opacity:.8">É rapidinho, mestrão. Avalia o Rio na Mão e libera teu bônus.</p>
-    <div style="font-size:32px;margin:12px 0">⭐⭐⭐⭐⭐</div>
-    <a href="https://www.google.com/maps/search/?api=1&query=Rio+na+M%C3%A3o+Digital" target="_blank" style="display:block;background:#fff;color:#111;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;margin:12px 0">⭐ AVALIAR NO GOOGLE AGORA</a>
-    <button onclick="resgatarAvalia()" style="width:100%;padding:16px;border-radius:14px;background:#2b0055;color:#fff;font-weight:900;border:none">JÁ AVALIEI • LIBERAR +15 MIN</button>
+    <p style="font-size:18px;font-weight:800">O que tu achou do Rio Está Na Mão? 🎁</p>
+    <p style="opacity:.8">Avalia aqui dentro do app e ganha +15 MIN!</p>
+    <div id="estrelas" style="font-size:38px;margin:14px 0;letter-spacing:4px">
+      <span onclick="notaAvalia(1)">☆</span><span onclick="notaAvalia(2)">☆</span><span onclick="notaAvalia(3)">☆</span><span onclick="notaAvalia(4)">☆</span><span onclick="notaAvalia(5)">☆</span>
+    </div>
+    <p id="textoNota" style="font-weight:700">Toca nas estrelas</p>
+    <textarea id="comentAvalia" placeholder="Conta pra gente o que tu achou... (opcional)" style="width:100%;height:80px;border-radius:12px;padding:12px;margin:10px 0"></textarea>
+    <button onclick="resgatarAvalia()" style="width:100%;padding:16px;border-radius:14px;background:#2b0055;color:#fff;font-weight:900;border:none">ENVIAR AVALIAÇÃO • GANHAR +15 MIN</button>
     <p id="msgAvalia" style="margin-top:12px;font-weight:700"></p>
   </div>
 </section>
 <script>
+var notaEscolhida = 0;
+function notaAvalia(n){
+  notaEscolhida = n;
+  var spans = document.querySelectorAll('#estrelas span');
+  spans.forEach(function(s,i){ s.innerText = i < n ? '⭐' : '☆'; });
+  document.getElementById('textoNota').innerText = n + ' estrelas! Valeu, mestrão!';
+}
 function resgatarAvalia(){
+  if(notaEscolhida == 0){
+    document.getElementById('msgAvalia').innerText='Escolhe as estrelas primeiro! ⭐';
+    return;
+  }
   if(localStorage.getItem('bonusAvalia')=='sim'){
     document.getElementById('msgAvalia').innerText='Tu já resgatou esse bônus! 😉';
     return;
   }
   localStorage.setItem('bonusAvalia','sim');
+  localStorage.setItem('avaliacaoApp', notaEscolhida + ' estrelas - ' + document.getElementById('comentAvalia').value);
   var atual = parseInt(localStorage.getItem('minutosBonus')||'0');
   localStorage.setItem('minutosBonus', atual+15);
-  document.getElementById('msgAvalia').innerText='BOA! +15 MIN liberados! 🎉 Volta pra aba Início pra usar.';
+  document.getElementById('msgAvalia').innerText='BOA! Avaliação enviada! +15 MIN liberados! 🎉';
 }
 </script>
     <section id="tab-perfil" class="page">
