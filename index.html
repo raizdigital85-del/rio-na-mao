@@ -798,7 +798,7 @@ if(!p1 || !p2){
     return;
   }
   localStorage.setItem('bonusAvalia','sim');
-    fetch(SUPABASE_URL + '/rest/v1/avaliacoes', {
+   /*  fetch(SUPABASE_URL + '/rest/v1/avaliacoes', {
   method: 'POST',
   headers: {
     'apikey': SUPABASE_KEY,
@@ -814,6 +814,7 @@ if(!p1 || !p2){
     comentario: document.getElementById('comentarioAvalia').value
   })
 });
+*/
   localStorage.setItem('avaliacaoApp', notaEscolhida + ' estrelas - ' + document.getElementById('comentAvalia').value);
   var atual = parseInt(localStorage.getItem('minutosBonus')||'0');
   localStorage.setItem('minutosBonus', atual+15);
