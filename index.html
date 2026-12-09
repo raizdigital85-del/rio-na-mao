@@ -777,16 +777,19 @@ function notaAvalia(n){
   notaEscolhida = n;
   var spans = document.querySelectorAll('#estrelas span');
   spans.forEach(function(s,i){ s.innerText = i < n ? '⭐' : '☆'; });
-  document.getElementById('textoNota').innerText = n + ' estrelas! Valeu, mestrão!';
+  document.getElementById('textoNota').innerText = n + ' estrelas! Valeu, Familia!';
 }
-function resgatarAvalia(){
+const SUPABASE_URL = 'https://ueeowjpktxmgdibpdtnpjc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_IeXqQXJH9704bX8Ml6IM9w_rFv3Jdx2';
+  function resgatarAvalia(){
   var p1 = document.getElementById('pergunta1').value;
 var p2 = document.getElementById('pergunta2').value;
 if(!p1 || !p2){
   document.getElementById('msgAvalia').innerText = 'Responde as 3 perguntinhas rapidinho antes de enviar!';
   return;
 }
-  if(notaEscolhida == 0){
+ 
+    if(notaEscolhida == 0){
     document.getElementById('msgAvalia').innerText='Escolhe as estrelas primeiro! ⭐';
     return;
   }
@@ -795,6 +798,22 @@ if(!p1 || !p2){
     return;
   }
   localStorage.setItem('bonusAvalia','sim');
+    fetch(SUPABASE_URL + '/rest/v1/avaliacoes', {
+  method: 'POST',
+  headers: {
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=minimal'
+  },
+  body: JSON.stringify({
+    nome: 'Usuário do App',
+    nota: notaEscolhida,
+    pergunta1: p1,
+    pergunta2: p2,
+    comentario: document.getElementById('comentarioAvalia').value
+  })
+});
   localStorage.setItem('avaliacaoApp', notaEscolhida + ' estrelas - ' + document.getElementById('comentAvalia').value);
   var atual = parseInt(localStorage.getItem('minutosBonus')||'0');
   localStorage.setItem('minutosBonus', atual+15);
